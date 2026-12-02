@@ -85,6 +85,7 @@ npm run build
 
 - `npm test` läuft ohne Netz mit gespeicherten Antworten (`server/tests/fixtures`).
 - `node tests/aufnehmen.ts` ruft die Abnahmefälle live ab und erneuert die Fixtures.
+- Nachweis, was hinausgeht: Claude Code mit `BCW_NETZPROTOKOLL=/pfad/netz.jsonl` starten, danach `node tests/netzprotokoll-pruefen.ts /pfad/netz.jsonl vertrag.txt`. Das Skript meldet jede Anfrage, die Text aus dem Vertrag enthält.
 - `npm run build` erzeugt `server/dist/server.mjs`; diese Datei wird mit eingecheckt, damit Installierende nichts bauen müssen.
 - Die Spezialisten entstehen aus `scripts/agenten-erzeugen.mjs`. Änderungen dort machen, dann `node scripts/agenten-erzeugen.mjs`.
 - Version bei jeder Änderung in `.claude-plugin/plugin.json`, `server/package.json`, `server/src/http.ts`, README und CHANGELOG nachführen.
