@@ -1,7 +1,7 @@
 {
  "or_100": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:14:00.703Z",
+  "abgerufen_am": "2026-12-02T13:19:15.765Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -31,7 +31,7 @@
  },
  "or_100_abs1": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:14:00.703Z",
+  "abgerufen_am": "2026-12-02T13:19:15.765Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -53,7 +53,7 @@
  },
  "zgb_2": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_2",
-  "abgerufen_am": "2026-12-02T13:14:05.344Z",
+  "abgerufen_am": "2026-12-02T13:19:20.532Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -79,7 +79,7 @@
  },
  "or_19": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_19",
-  "abgerufen_am": "2026-12-02T13:14:00.703Z",
+  "abgerufen_am": "2026-12-02T13:19:15.765Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -105,7 +105,7 @@
  },
  "or_119": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_119",
-  "abgerufen_am": "2026-12-02T13:14:00.703Z",
+  "abgerufen_am": "2026-12-02T13:19:15.765Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -135,7 +135,7 @@
  },
  "dsg_9": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9",
-  "abgerufen_am": "2026-12-02T13:14:10.786Z",
+  "abgerufen_am": "2026-12-02T13:19:26.293Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -167,7 +167,7 @@
  },
  "or_9999": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:14:12.958Z",
+  "abgerufen_am": "2026-12-02T13:19:28.425Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Art. 9999 OR existiert in der Fassung vom 2026-10-01 nicht.",
@@ -175,7 +175,7 @@
  },
  "co_100_fr": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_100",
-  "abgerufen_am": "2026-12-02T13:14:16.606Z",
+  "abgerufen_am": "2026-12-02T13:19:32.106Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -205,7 +205,7 @@
  },
  "suche_dsg": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:14:08.957Z",
+  "abgerufen_am": "2026-12-02T13:19:24.649Z",
   "aus_cache": true,
   "verifiziert": true,
   "treffer": [
@@ -220,7 +220,7 @@
  },
  "suche_220": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:14:17.019Z",
+  "abgerufen_am": "2026-12-02T13:19:32.239Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -235,7 +235,7 @@
  },
  "suche_datenschutz": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:14:18.973Z",
+  "abgerufen_am": "2026-12-02T13:19:34.703Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -299,7 +299,7 @@
  },
  "zitat_or": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:14:00.703Z",
+  "abgerufen_am": "2026-12-02T13:19:15.765Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -346,7 +346,7 @@
  },
  "zitat_uwg": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de#art_8_a",
-  "abgerufen_am": "2026-12-02T13:14:24.780Z",
+  "abgerufen_am": "2026-12-02T13:19:40.188Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -391,7 +391,7 @@
  },
  "zitat_bge_229": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T13:14:29.128Z",
+  "abgerufen_am": "2026-12-02T13:19:44.568Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "BGE 145 III 229 wurde auf entscheidsuche.ch nicht als Entscheid gefunden. Seite 229 liegt vermutlich in BGE 145 III 225 (nächster Entscheid ab Seite 241). Als Pinpoint zitieren: «BGE 145 III 225 S. 229» und diesen Entscheid selbst prüfen.",
@@ -421,7 +421,7 @@
  },
  "zitat_bge_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T13:14:30.128Z",
+  "abgerufen_am": "2026-12-02T13:19:45.403Z",
   "aus_cache": false,
   "verifiziert": true,
   "an_quelle_geprueft": true,
@@ -453,7 +453,7 @@
  },
  "zitat_falsch": {
   "quelle": null,
-  "abgerufen_am": "2026-12-02T13:14:30.985Z",
+  "abgerufen_am": "2026-12-02T13:19:46.340Z",
   "aus_cache": false,
   "verifiziert": false,
   "an_quelle_geprueft": false,
@@ -464,7 +464,7 @@
  },
  "suche_entscheide": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T13:14:32.028Z",
+  "abgerufen_am": "2026-12-02T13:19:47.452Z",
   "aus_cache": false,
   "verifiziert": true,
   "gesamt": 4,
@@ -507,7 +507,7 @@
  },
  "entscheid_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T13:14:30.128Z",
+  "abgerufen_am": "2026-12-02T13:19:45.403Z",
   "aus_cache": true,
   "verifiziert": true,
   "zitat": "BGE 145 III 225",
@@ -523,7 +523,7 @@
  },
  "eu_psd2_73_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T13:14:33.495Z",
+  "abgerufen_am": "2026-12-02T13:19:48.810Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -544,7 +544,7 @@
  },
  "eu_dsgvo_28": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T13:14:35.295Z",
+  "abgerufen_am": "2026-12-02T13:19:50.659Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -601,7 +601,7 @@
  },
  "eu_dsgvo_999": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:14:36.400Z",
+  "abgerufen_am": "2026-12-02T13:19:51.802Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Artikel 999 existiert in CELEX 02016R0679-20160504, 32016R0679 nicht.",
@@ -609,7 +609,7 @@
  },
  "eu_psd2_64_fr": {
   "quelle": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T13:14:37.278Z",
+  "abgerufen_am": "2026-12-02T13:19:52.704Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -642,7 +642,7 @@
  },
  "eu_auslegung_psd2": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:14:38.146Z",
+  "abgerufen_am": "2026-12-02T13:19:53.525Z",
   "aus_cache": false,
   "verifiziert": true,
   "urteile": [
@@ -685,7 +685,7 @@
  },
  "eu_urteil_c287_19": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:14:39.246Z",
+  "abgerufen_am": "2026-12-02T13:19:54.766Z",
   "aus_cache": false,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -710,7 +710,7 @@
  },
  "de_bgb_280": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
-  "abgerufen_am": "2026-12-02T13:14:43.062Z",
+  "abgerufen_am": "2026-12-02T13:19:58.342Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -730,7 +730,7 @@
  },
  "de_bgb_675u": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__675u.html",
-  "abgerufen_am": "2026-12-02T13:14:43.062Z",
+  "abgerufen_am": "2026-12-02T13:19:58.342Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -750,7 +750,7 @@
  },
  "de_zag_10": {
   "quelle": "https://www.gesetze-im-internet.de/zag_2018/__10.html",
-  "abgerufen_am": "2026-12-02T13:14:44.195Z",
+  "abgerufen_am": "2026-12-02T13:19:59.675Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -802,7 +802,7 @@
  },
  "de_bgb_9999": {
   "quelle": "https://www.gesetze-im-internet.de",
-  "abgerufen_am": "2026-12-02T13:14:44.230Z",
+  "abgerufen_am": "2026-12-02T13:19:59.704Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "§ 9999 BGB existiert in der geltenden Fassung nicht.",
@@ -810,7 +810,7 @@
  },
  "at_abgb_1295": {
   "quelle": "https://www.ris.bka.gv.at/eli/jgs/1811/946/P1295/NOR12019037",
-  "abgerufen_am": "2026-12-02T13:14:44.534Z",
+  "abgerufen_am": "2026-12-02T13:20:00.009Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -834,7 +834,7 @@
  },
  "at_zadig_56": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P56/NOR40201199",
-  "abgerufen_am": "2026-12-02T13:14:45.578Z",
+  "abgerufen_am": "2026-12-02T13:20:00.965Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -866,7 +866,7 @@
  },
  "lu_psd_58": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
-  "abgerufen_am": "2026-12-02T13:14:46.823Z",
+  "abgerufen_am": "2026-12-02T13:20:02.214Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -885,7 +885,7 @@
  },
  "lu_mehrdeutig": {
   "quelle": "https://data.legilux.public.lu/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:14:48.888Z",
+  "abgerufen_am": "2026-12-02T13:20:04.267Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "«services de paiement» ist mehrdeutig: loi/2009/11/10/n1 (Loi du 10 novembre 2009 relative aux services de paiement, à l'activité d'établi); loi/2016/03/15/n3 (Loi du 15 mars 2016 relative aux produits dérivés de gré à gré, aux contrepartie). Bitte ELI-Pfad angeben.",
@@ -893,7 +893,7 @@
  },
  "eu_ifr_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32015R0751",
-  "abgerufen_am": "2026-12-02T13:14:51.144Z",
+  "abgerufen_am": "2026-12-02T13:20:06.603Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -930,7 +930,7 @@
  },
  "eu_ipr_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R0886",
-  "abgerufen_am": "2026-12-02T13:14:53.094Z",
+  "abgerufen_am": "2026-12-02T13:20:08.485Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1120,7 +1120,7 @@
  },
  "de_kwg_1": {
   "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
-  "abgerufen_am": "2026-12-02T13:14:54.877Z",
+  "abgerufen_am": "2026-12-02T13:20:09.912Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1388,7 +1388,7 @@
  },
  "at_ugb_1": {
   "quelle": "https://www.ris.bka.gv.at/eli/drgbl/1897/219/P1/NOR40069773",
-  "abgerufen_am": "2026-12-02T13:14:55.377Z",
+  "abgerufen_am": "2026-12-02T13:20:10.258Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1416,7 +1416,7 @@
  },
  "at_dsg_4": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/1999/165/A2P4/NOR40212006",
-  "abgerufen_am": "2026-12-02T13:14:56.254Z",
+  "abgerufen_am": "2026-12-02T13:20:11.137Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1456,7 +1456,7 @@
  },
  "at_zadig_50": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P50/NOR40201193",
-  "abgerufen_am": "2026-12-02T13:14:57.255Z",
+  "abgerufen_am": "2026-12-02T13:20:12.141Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1476,7 +1476,7 @@
  },
  "eu_rom1_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02008R0593-20080724",
-  "abgerufen_am": "2026-12-02T13:14:58.670Z",
+  "abgerufen_am": "2026-12-02T13:20:13.576Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1513,7 +1513,7 @@
  },
  "eu_klausel_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:01993L0013-20220528",
-  "abgerufen_am": "2026-12-02T13:15:00.566Z",
+  "abgerufen_am": "2026-12-02T13:20:15.372Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1542,7 +1542,7 @@
  },
  "eu_bruessel_25": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02012R1215-20150226",
-  "abgerufen_am": "2026-12-02T13:15:02.481Z",
+  "abgerufen_am": "2026-12-02T13:20:17.439Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1579,7 +1579,7 @@
  },
  "de_bgh_xizr26_20": {
   "quelle": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
-  "abgerufen_am": "2026-12-02T13:15:03.519Z",
+  "abgerufen_am": "2026-12-02T13:20:18.484Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1599,7 +1599,7 @@
  },
  "de_bgh_erfunden": {
   "quelle": "https://www.rechtsprechung-im-internet.de",
-  "abgerufen_am": "2026-12-02T13:15:03.626Z",
+  "abgerufen_am": "2026-12-02T13:20:18.573Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Aktenzeichen «XI ZR 999/19» ist auf rechtsprechung-im-internet.de nicht verzeichnet. Dort stehen nur Entscheide der obersten Bundesgerichte, nicht der Land- und Oberlandesgerichte.",
@@ -1607,7 +1607,7 @@
  },
  "at_ogh_8ob24_18i": {
   "quelle": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
-  "abgerufen_am": "2026-12-02T13:15:04.265Z",
+  "abgerufen_am": "2026-12-02T13:20:19.073Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1646,7 +1646,7 @@
  },
  "at_ogh_erfunden": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Judikatur",
-  "abgerufen_am": "2026-12-02T13:15:04.715Z",
+  "abgerufen_am": "2026-12-02T13:20:19.694Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Geschäftszahl «8 Ob 999/18z» ist im RIS (Justiz) nicht auffindbar.",
@@ -1654,7 +1654,7 @@
  },
  "zitat_psd2": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T13:14:33.495Z",
+  "abgerufen_am": "2026-12-02T13:19:48.810Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1708,7 +1708,7 @@
  },
  "zitat_dsgvo_buchst": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T13:14:35.295Z",
+  "abgerufen_am": "2026-12-02T13:19:50.659Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1754,7 +1754,7 @@
  },
  "zitat_bgb_307": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__307.html",
-  "abgerufen_am": "2026-12-02T13:14:43.062Z",
+  "abgerufen_am": "2026-12-02T13:19:58.342Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1807,7 +1807,7 @@
  },
  "zitat_zadig_50": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P50/NOR40201193",
-  "abgerufen_am": "2026-12-02T13:14:57.255Z",
+  "abgerufen_am": "2026-12-02T13:20:12.141Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1860,7 +1860,7 @@
  },
  "zitat_bgb_9999": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
-  "abgerufen_am": "2026-12-02T13:15:05.706Z",
+  "abgerufen_am": "2026-12-02T13:20:20.646Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "DE: § 9999 BGB existiert in der geltenden Fassung nicht. | AT: § 9999 BGB wurde im RIS per 2026-12-02 nicht gefunden.",
@@ -1893,7 +1893,7 @@
  },
  "zitat_eugh": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:14:39.246Z",
+  "abgerufen_am": "2026-12-02T13:19:54.766Z",
   "aus_cache": true,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -1938,7 +1938,7 @@
  },
  "zitat_eugh_erfunden": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:15:05.762Z",
+  "abgerufen_am": "2026-12-02T13:20:20.776Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Rechtssache C-999/19 (CELEX 62019CJ0999) ist in CELLAR nicht als Urteil in «de» vorhanden. Möglich: Es gibt sie nicht, sie endete ohne Urteil (z. B. Beschluss), oder sie liegt nur in anderen Sprachen vor.",
@@ -1966,7 +1966,7 @@
  },
  "zitat_bgh": {
   "quelle": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
-  "abgerufen_am": "2026-12-02T13:15:03.519Z",
+  "abgerufen_am": "2026-12-02T13:20:18.484Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2006,7 +2006,7 @@
  },
  "zitat_ogh": {
   "quelle": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
-  "abgerufen_am": "2026-12-02T13:15:04.265Z",
+  "abgerufen_am": "2026-12-02T13:20:19.073Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -2065,7 +2065,7 @@
  },
  "suche_eu_zahlungskonten": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:15:06.881Z",
+  "abgerufen_am": "2026-12-02T13:20:21.907Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2083,7 +2083,7 @@
  },
  "suche_de_zahlungsdienste": {
   "quelle": "https://www.gesetze-im-internet.de/gii-toc.xml",
-  "abgerufen_am": "2026-12-02T13:14:41.470Z",
+  "abgerufen_am": "2026-12-02T13:19:56.930Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2113,7 +2113,7 @@
  },
  "de_pfad_kredwg": {
   "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
-  "abgerufen_am": "2026-12-02T13:14:54.877Z",
+  "abgerufen_am": "2026-12-02T13:20:09.912Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2381,7 +2381,7 @@
  },
  "zitat_bge_150_999": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T13:15:09.231Z",
+  "abgerufen_am": "2026-12-02T13:20:24.202Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "BGE 150 III 999 wurde auf entscheidsuche.ch nicht als Entscheid gefunden. Seite 999 liegt weit hinter dem letzten bekannten Entscheid dieses Bandes (ab Seite 423). Vermutlich ist das Zitat falsch.",
@@ -2411,7 +2411,7 @@
  },
  "or_100_naechste": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:14:00.703Z",
+  "abgerufen_am": "2026-12-02T13:19:15.765Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -2441,7 +2441,7 @@
  },
  "de_bgb_stichtag": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
-  "abgerufen_am": "2026-12-02T13:14:43.062Z",
+  "abgerufen_am": "2026-12-02T13:19:58.342Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2470,7 +2470,7 @@
  },
  "eu_9546_17": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:01995L0046-20031120",
-  "abgerufen_am": "2026-12-02T13:15:11.624Z",
+  "abgerufen_am": "2026-12-02T13:20:26.512Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2504,7 +2504,7 @@
  },
  "suche_at_zahlungsdienste": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
-  "abgerufen_am": "2026-12-02T13:15:11.793Z",
+  "abgerufen_am": "2026-12-02T13:20:26.682Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -2519,7 +2519,7 @@
  },
  "pin_bge_e25": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-135-III-1_2009.html",
-  "abgerufen_am": "2026-12-02T13:15:11.910Z",
+  "abgerufen_am": "2026-12-02T13:20:26.802Z",
   "aus_cache": false,
   "verifiziert": true,
   "datum": "2009-01-01",
@@ -2554,7 +2554,7 @@
  },
  "pin_bge_e99": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-135-III-1_2009.html",
-  "abgerufen_am": "2026-12-02T13:15:11.910Z",
+  "abgerufen_am": "2026-12-02T13:20:26.802Z",
   "aus_cache": true,
   "verifiziert": false,
   "datum": "2009-01-01",
@@ -2589,7 +2589,7 @@
  },
  "pin_eugh_rn47": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:14:39.246Z",
+  "abgerufen_am": "2026-12-02T13:19:54.766Z",
   "aus_cache": true,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -2637,7 +2637,7 @@
  },
  "pin_eugh_rn999": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:14:39.246Z",
+  "abgerufen_am": "2026-12-02T13:19:54.766Z",
   "aus_cache": true,
   "verifiziert": false,
   "celex": "62019CJ0287",
@@ -2685,7 +2685,7 @@
  },
  "zitat_dsgvo_nr": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T13:14:35.295Z",
+  "abgerufen_am": "2026-12-02T13:19:50.659Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2833,5 +2833,361 @@
    "fr": "art. 4 ch. 7 DSGVO",
    "it": "art. 4 n. 7 DSGVO"
   }
+ },
+ "zitat_lu_6bis": {
+  "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
+  "abgerufen_am": "2026-12-02T13:20:02.214Z",
+  "aus_cache": true,
+  "verifiziert": true,
+  "rechtsordnung": "LU",
+  "erlass": "Loi du 10 novembre 2009 relative aux services de paiement, à l'activité d'établissement de monnaie électronique et au caractère définitif du règlement dans les systèmes de paiement et les systèmes de règlement des opérations sur titres et - portant transposition de la directive 2007/64/CE du Parlement européen et du Conseil du 13 novembre 2007 concernant les services de paiement dans le marché intérieur, modifiant les directives 97/7/CE, 2002/65/CE, 2005/60/CE, ainsi que 2006/48/CE et abrogeant la directive 97/5/CE - portant modification de: - la loi modifiée du 5 avril 1993 relative au secteur financier - la loi modifiée du 12 novembre 2004 relative à la lutte contre le blanchiment et contre le financement du terrorisme - la loi du 18 décembre 2006 sur les services financiers à distance - la loi modifiée du 15 décembre 2000 sur les services postaux et les services financiers postaux - la loi du 13 juillet 2007 relative aux marchés d'instruments financiers - la loi modifiée du 20 décembre 2002 concernant les organismes de placement collectif - la loi modifiée du 23 décembre 1998 portant création d'une commission de surveillance du secteur financier - la loi modifiée du 23 décembre 1998 relative au statut monétaire et à la Banque centrale de Luxembourg - la loi modifiée du 6 décembre 1991 sur le secteur des assurances - portant abrogation du titre VII de la loi modifiée du 14 août 2000 relative au commerce électronique.",
+  "abkuerzung": "loi/2009/11/10/n1",
+  "stand_der_fassung": "2025-04-11",
+  "artikel": "Article 34",
+  "marginalie": "La surveillance des établissements de paiement et des établissements de monnaie électronique fournissant des services de paiement ou exerçant l'activité d'émission de monnaie électronique dans plusieurs Etats membres",
+  "absaetze": [
+   {
+    "nr": "6bis",
+    "text": "La CSSF, en tant qu'autorité compétente de l'Etat membre d'accueil, peut exiger que les établissements de paiement et les établissements de monnaie électronique pour lesquels l'Etat membre d'origine est un Etat membre autre que le Luxembourg et qui ont des agents ou des succursales sur le territoire du Luxembourg, lui adressent un rapport périodique sur les activités exercées au Luxembourg.\nCes rapports sont exigés à des fins d'information ou de statistiques et, dans la mesure où les agents ou les succursales exercent des activités de prestation de services de paiement en vertu du droit d'établissement, pour vérifier le respect des titres III et IV de la présente loi. Ces agents et succursales sont soumis aux exigences de secret professionnel visées à l'article 32."
+   }
+  ],
+  "datei": "https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/xml/eli-etat-leg-loi-2009-11-10-n1-consolide-20250411-fr-xml.xml",
+  "an_quelle_geprueft": true,
+  "existiert": true,
+  "format_gueltig": true,
+  "bestandteile": {
+   "art": "gesetz",
+   "rechtsordnung": "LU",
+   "roh": "Art. 34 Abs. 6bis Loi 2009",
+   "position": 0,
+   "artikel": "34",
+   "absatz": "6bis",
+   "litera": null,
+   "ziffer": null,
+   "gesetz": "Loi 2009",
+   "normalisiert": {
+    "de": "Art. 34 Abs. 6bis Loi 2009",
+    "fr": "art. 34 al. 6bis Loi 2009",
+    "it": "art. 34 cpv. 6bis Loi 2009"
+   }
+  },
+  "grund": null,
+  "normalisiert": {
+   "de": "Art. 34 Abs. 6bis Loi 2009",
+   "fr": "art. 34 al. 6bis Loi 2009",
+   "it": "art. 34 cpv. 6bis Loi 2009"
+  }
+ },
+ "zitat_lu_lsp": {
+  "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
+  "abgerufen_am": "2026-12-02T13:20:02.214Z",
+  "aus_cache": true,
+  "verifiziert": true,
+  "rechtsordnung": "LU",
+  "erlass": "Loi du 10 novembre 2009 relative aux services de paiement, à l'activité d'établissement de monnaie électronique et au caractère définitif du règlement dans les systèmes de paiement et les systèmes de règlement des opérations sur titres et - portant transposition de la directive 2007/64/CE du Parlement européen et du Conseil du 13 novembre 2007 concernant les services de paiement dans le marché intérieur, modifiant les directives 97/7/CE, 2002/65/CE, 2005/60/CE, ainsi que 2006/48/CE et abrogeant la directive 97/5/CE - portant modification de: - la loi modifiée du 5 avril 1993 relative au secteur financier - la loi modifiée du 12 novembre 2004 relative à la lutte contre le blanchiment et contre le financement du terrorisme - la loi du 18 décembre 2006 sur les services financiers à distance - la loi modifiée du 15 décembre 2000 sur les services postaux et les services financiers postaux - la loi du 13 juillet 2007 relative aux marchés d'instruments financiers - la loi modifiée du 20 décembre 2002 concernant les organismes de placement collectif - la loi modifiée du 23 décembre 1998 portant création d'une commission de surveillance du secteur financier - la loi modifiée du 23 décembre 1998 relative au statut monétaire et à la Banque centrale de Luxembourg - la loi modifiée du 6 décembre 1991 sur le secteur des assurances - portant abrogation du titre VII de la loi modifiée du 14 août 2000 relative au commerce électronique.",
+  "abkuerzung": "loi/2009/11/10/n1",
+  "stand_der_fassung": "2025-04-11",
+  "artikel": "Article 58",
+  "marginalie": "Les autorités compétentes",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "La CSSF veille au respect des dispositions des titres III et IV par les prestataires de services de paiement visés à l'article 1er, point 37), points i) à iv) et agréés au Luxembourg, par les personnes bénéficiant d'une dérogation au titre de l'article 48, ainsi que par les succursales luxembourgeoises de prestataires de services de paiement dont l'Etat membre d'origine est un Etat membre autre que le Luxembourg et par les agents établis au Luxembourg auxquels ces prestataires de services de paiement font recours."
+   },
+   {
+    "nr": "2",
+    "text": "La CSSF veille en outre au respect des dispositions du « règlement (UE) 2021/1230 du Parlement européen et du Conseil du 14 juillet 2021 concernant les paiements transfrontaliers dans l'Union, dénommé ci-après « règlement (UE) 2021/1230 » et des dispositions du règlement (UE) n° 260/2012 du Parlement européen et du Conseil du 14 mars 2012 établissant des exigences techniques et commerciales pour les virements et les prélèvements en euros et modifiant le règlement (CE) n° 924/2009, dénommé ci-après « règlement (UE) n° 260/2012 » par les prestataires de services visés à l'article 1er, point 37), points i) à iv) et agréés au Luxembourg, par les personnes bénéficiant d'une dérogation au titre de l'article 48, ainsi que par les succursales luxembourgeoises de prestataires de services de paiement dont l'Etat membre d'origine est un Etat membre autre que le Luxembourg et par les agents établis au Luxembourg auxquels ces prestataires de services de paiement font recours."
+   },
+   {
+    "nr": "2bis",
+    "text": "La CSSF veille en outre au respect des dispositions des articles 60-1, 66, 71, 81-3, 83 et 105-1 à 105-3 par les prestataires de services de paiement visés à l'article 1er, point 37, lettre viii), ainsi que par les succursales luxembourgeoises de tels prestataires de services de paiement dont l'Etat membre d'origine est un Etat membre autre que le Luxembourg et par les agents établis au Luxembourg auxquels ces prestataires de services de paiement font recours."
+   },
+   {
+    "nr": "3",
+    "text": "Le Conseil de la concurrence est l'autorité compétente pour veiller au respect des règles de concurrence définies à l'article 57.\nLa Banque centrale du Luxembourg informe sans délai l'Inspection de la concurrence de toute violation éventuelle des règles de concurrence définies à l'article 57 constatée dans le cadre de l'exercice de sa mission visée à l'article 2, paragraphe (5) de la loi modifiée du 23 décembre 1998 relative au statut monétaire et à la Banque centrale du Luxembourg.\nPar dérogation à l'article 33 de la loi modifiée du 23 décembre 1998 relative au statut monétaire et à la Banque centrale du Luxembourg, la Banque centrale du Luxembourg est autorisée à transmettre à l'Inspection de la concurrence toute information, y compris des informations confidentielles, dont celle-ci a besoin dans l'exercice de sa mission."
+   }
+  ],
+  "datei": "https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/xml/eli-etat-leg-loi-2009-11-10-n1-consolide-20250411-fr-xml.xml",
+  "an_quelle_geprueft": true,
+  "existiert": true,
+  "format_gueltig": true,
+  "bestandteile": {
+   "art": "gesetz",
+   "rechtsordnung": "LU",
+   "roh": "Art. 58 LSP",
+   "position": 0,
+   "artikel": "58",
+   "absatz": null,
+   "litera": null,
+   "ziffer": null,
+   "gesetz": "LSP",
+   "normalisiert": {
+    "de": "Art. 58 LSP",
+    "fr": "art. 58 LSP",
+    "it": "art. 58 LSP"
+   }
+  },
+  "grund": null,
+  "normalisiert": {
+   "de": "Art. 58 LSP",
+   "fr": "art. 58 LSP",
+   "it": "art. 58 LSP"
+  }
+ },
+ "zitat_rl_emd2": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02009L0110-20180113",
+  "abgerufen_am": "2026-12-02T13:20:29.132Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "EU",
+  "erlass": "CELEX 32009L0110",
+  "celex": "02009L0110-20180113",
+  "in_kraft": true,
+  "stand_der_fassung": "konsolidiert, Stand 2018-01-13",
+  "artikel": "Artikel 3",
+  "marginalie": "Allgemeine Aufsichtsvorschriften",
+  "absaetze": [
+   {
+    "nr": "5",
+    "text": "Ungeachtet des Absatzes 4 des vorliegenden Artikels emittieren E-Geld-Institute elektronisches Geld nicht über Agenten. E-Geld-Institute sind befugt, Zahlungsdienste gemäß Artikel 6 Absatz 1 Buchstabe a der vorliegenden Richtlinie über Agenten zu erbringen, wenn die Voraussetzungen des Artikels 19 der Richtlinie (EU) 2015/2366 erfüllt sind."
+   }
+  ],
+  "datei": "http://publications.europa.eu/resource/celex/02009L0110-20180113",
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß).",
+  "an_quelle_geprueft": true,
+  "existiert": true,
+  "format_gueltig": true,
+  "bestandteile": {
+   "art": "gesetz",
+   "rechtsordnung": "EU",
+   "roh": "Art. 3 Abs. 5 RL 2009/110/EG",
+   "position": 0,
+   "artikel": "3",
+   "absatz": "5",
+   "litera": null,
+   "ziffer": null,
+   "gesetz": "RL 2009/110/EG",
+   "normalisiert": {
+    "de": "Art. 3 Abs. 5 RL 2009/110/EG",
+    "fr": "art. 3 al. 5 RL 2009/110/EG",
+    "it": "art. 3 cpv. 5 RL 2009/110/EG"
+   }
+  },
+  "grund": null,
+  "normalisiert": {
+   "de": "Art. 3 Abs. 5 RL 2009/110/EG",
+   "fr": "art. 3 al. 5 RL 2009/110/EG",
+   "it": "art. 3 cpv. 5 RL 2009/110/EG"
+  }
+ },
+ "zitat_vo_sepa": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02012R0260-20240408",
+  "abgerufen_am": "2026-12-02T13:20:31.053Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "EU",
+  "erlass": "CELEX 32012R0260",
+  "celex": "02012R0260-20240408",
+  "in_kraft": true,
+  "stand_der_fassung": "konsolidiert, Stand 2024-04-08",
+  "artikel": "Artikel 1",
+  "marginalie": "Gegenstand und Anwendungsbereich",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "In dieser Verordnung werden Vorschriften für auf Euro lautende Überweisungen und Lastschriften innerhalb der Union festgelegt, bei denen entweder der Zahlungsdienstleister des Zahlers und der Zahlungsdienstleister des Zahlungsempfängers oder der einzige am Zahlungsvorgang beteiligte Zahlungsdienstleister auf dem Gebiet der Union ansässig ist."
+   }
+  ],
+  "datei": "http://publications.europa.eu/resource/celex/02012R0260-20240408",
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß).",
+  "an_quelle_geprueft": true,
+  "existiert": true,
+  "format_gueltig": true,
+  "bestandteile": {
+   "art": "gesetz",
+   "rechtsordnung": "EU",
+   "roh": "Art. 1 Abs. 1 VO 260/2012",
+   "position": 0,
+   "artikel": "1",
+   "absatz": "1",
+   "litera": null,
+   "ziffer": null,
+   "gesetz": "VO 260/2012",
+   "normalisiert": {
+    "de": "Art. 1 Abs. 1 VO 260/2012",
+    "fr": "art. 1 al. 1 VO 260/2012",
+    "it": "art. 1 cpv. 1 VO 260/2012"
+   }
+  },
+  "grund": null,
+  "normalisiert": {
+   "de": "Art. 1 Abs. 1 VO 260/2012",
+   "fr": "art. 1 al. 1 VO 260/2012",
+   "it": "art. 1 cpv. 1 VO 260/2012"
+  }
+ },
+ "de_pfad_zag2018": {
+  "quelle": "https://www.gesetze-im-internet.de/zag_2018/__1.html",
+  "abgerufen_am": "2026-12-02T13:19:59.675Z",
+  "aus_cache": true,
+  "verifiziert": true,
+  "rechtsordnung": "DE",
+  "erlass": "Gesetz über die Beaufsichtigung von Zahlungsdiensten",
+  "abkuerzung": "zag_2018",
+  "stand_der_fassung": "2026-07-02",
+  "artikel": "§ 1",
+  "marginalie": "Begriffsbestimmungen",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Zahlungsdienstleister sind 1.\nUnternehmen, die gewerbsmäßig oder in einem Umfang, der einen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert, Zahlungsdienste erbringen, ohne Zahlungsdienstleister im Sinne der Nummern 2 bis 5 zu sein (Zahlungsinstitute);2.\nE-Geld-Institute im Sinne des Absatzes 2 Satz 1 Nummer 1, die im Inland zum Geschäftsbetrieb nach diesem Gesetz zugelassen sind, sofern sie Zahlungsdienste erbringen;3.\nCRR-Kreditinstitute im Sinne des § 1 Absatz 3d Satz 1 des Kreditwesengesetzes, die im Inland zum Geschäftsbetrieb zugelassen sind, einschließlich Zweigstellen nach § 53 Absatz 1 des Kreditwesengesetzes, die im Inland zum Erbringen sowohl des Einlagengeschäfts im Sinne des § 1 Absatz 1 Satz 2 Nummer 1 des Kreditwesengesetzes als auch des Kreditgeschäfts im Sinne des § 1 Absatz 1 Satz 2 Nummer 2 des Kreditwesengesetzes zugelassen sind, sowie die in Artikel 2 Absatz 5 Nummer 5 der Richtlinie 2013/36/EU des Europäischen Parlaments und des Rates vom 26. Juni 2013 über den Zugang zur Tätigkeit von Kreditinstituten und die Beaufsichtigung von Kreditinstituten und Wertpapierfirmen, zur Änderung der Richtlinie 2002/87/EG und zur Aufhebung der Richtlinien 2006/48/EG und 2006/49/EG (ABl. L 176 vom 27.6.2013, S. 338; L 208 vom 2.8.2013, S. 73; L 20 vom 25.1.2017, S. 1; L 203 vom 26.6.2020, S. 95), die zuletzt durch die Richtlinie (EU) 2019/2034 (ABl. L 314 vom 5.12.2019, S. 64) geändert worden ist, namentlich genannten Unternehmen, sofern sie Zahlungsdienste erbringen;4.\ndie Europäische Zentralbank, die Deutsche Bundesbank sowie andere Zentralbanken in der Europäischen Union oder den anderen Vertragsstaaten des Abkommens über den Europäischen Wirtschaftsraum, soweit sie außerhalb ihrer Eigenschaft als Währungsbehörde oder andere Behörde Zahlungsdienste erbringen;5.\nder Bund, die Länder, die Gemeinden und Gemeindeverbände sowie die Träger bundes- oder landesmittelbarer Verwaltung, einschließlich der öffentlichen Schuldenverwaltung, der Sozialversicherungsträger und der Bundesagentur für Arbeit, soweit sie außerhalb ihres hoheitlichen Handelns Zahlungsdienste erbringen.Zahlungsdienste sind 1.\ndie Dienste, mit denen Bareinzahlungen auf ein Zahlungskonto ermöglicht werden, sowie alle für die Führung eines Zahlungskontos erforderlichen Vorgänge (Einzahlungsgeschäft);2.\ndie Dienste, mit denen Barauszahlungen von einem Zahlungskonto ermöglicht werden, sowie alle für die Führung eines Zahlungskontos erforderlichen Vorgänge (Auszahlungsgeschäft);3.\ndie Ausführung von Zahlungsvorgängen einschließlich der Übermittlung von Geldbeträgen auf ein Zahlungskonto beim Zahlungsdienstleister des Nutzers oder bei einem anderen Zahlungsdienstleister durch a)\ndie Ausführung von Lastschriften einschließlich einmaliger Lastschriften (Lastschriftgeschäft),b)\ndie Ausführung von Zahlungsvorgängen mittels einer Zahlungskarte oder eines ähnlichen Zahlungsinstruments (Zahlungskartengeschäft),c)\ndie Ausführung von Überweisungen einschließlich Daueraufträgen (Überweisungsgeschäft),jeweils ohne Kreditgewährung (Zahlungsgeschäft);4.\ndie Ausführung von Zahlungsvorgängen im Sinne der Nummer 3, die durch einen Kreditrahmen für einen Zahlungsdienstnutzer im Sinne des § 3 Absatz 4 gedeckt sind (Zahlungsgeschäft mit Kreditgewährung);5.\ndie Ausgabe von Zahlungsinstrumenten oder die Annahme und Abrechnung von Zahlungsvorgängen (Akquisitionsgeschäft);6.\ndie Dienste, bei denen ohne Einrichtung eines Zahlungskontos auf den Namen des Zahlers oder des Zahlungsempfängers ein Geldbetrag des Zahlers nur zur Übermittlung eines entsprechenden Betrags an einen Zahlungsempfänger oder an einen anderen, im Namen des Zahlungsempfängers handelnden Zahlungsdienstleister entgegengenommen wird oder bei dem der Geldbetrag im Namen des Zahlungsempfängers entgegengenommen und diesem verfügbar gemacht wird (Finanztransfergeschäft);7.\nZahlungsauslösedienste;8.\nKontoinformationsdienste."
+   },
+   {
+    "nr": "2",
+    "text": "E-Geld-Emittenten sind 1.\nUnternehmen, die das E-Geld-Geschäft betreiben, ohne E-Geld-Emittenten im Sinne der Nummern 2 bis 4 zu sein (E-Geld-Institute);2.\nCRR-Kreditinstitute im Sinne des § 1 Absatz 3d Satz 1 des Kreditwesengesetzes, die im Inland zum Geschäftsbetrieb zugelassen sind, einschließlich Zweigstellen nach § 53 Absatz 1 des Kreditwesengesetzes, die im Inland zum Erbringen sowohl des Einlagengeschäfts im Sinne des § 1 Absatz 1 Satz 2 Nummer 1 des Kreditwesengesetzes als auch des Kreditgeschäfts im Sinne des § 1 Absatz 1 Satz 2 Nummer 2 des Kreditwesengesetzes zugelassen sind, sowie die in Artikel 2 Absatz 5 Nummer 5 der Richtlinie 2013/36/EU namentlich genannten Unternehmen, sofern sie das E-Geld-Geschäft betreiben;3.\ndie Europäische Zentralbank, die Deutsche Bundesbank sowie andere Zentralbanken in der Europäischen Union oder den anderen Vertragsstaaten des Abkommens über den Europäischen Wirtschaftsraum, soweit sie außerhalb ihrer Eigenschaft als Währungsbehörde oder anderer Behörde das E-Geld-Geschäft betreiben;4.\nder Bund, die Länder, die Gemeinden und Gemeindeverbände sowie die Träger bundes- oder landesmittelbarer Verwaltung, einschließlich der öffentlichen Schuldenverwaltung, der Sozialversicherungsträger und der Bundesagentur für Arbeit, soweit sie außerhalb ihres hoheitlichen Handelns das E-Geld-Geschäft betreiben.E-Geld-Geschäft ist die Ausgabe von E-Geld. E-Geld ist jeder elektronisch, darunter auch magnetisch, gespeicherte monetäre Wert in Form einer Forderung an den Emittenten, der gegen Zahlung eines Geldbetrags ausgestellt wird, um damit Zahlungsvorgänge im Sinne des § 675f Absatz 4 Satz 1 des Bürgerlichen Gesetzbuchs durchzuführen, und der auch von anderen natürlichen oder juristischen Personen als dem Emittenten angenommen wird. Kein E-Geld ist ein monetärer Wert, 1.\nder auf Instrumenten im Sinne des § 2 Absatz 1 Nummer 10 gespeichert ist oder2.\nder nur für Zahlungsvorgänge nach § 2 Absatz 1 Nummer 11 eingesetzt wird."
+   },
+   {
+    "nr": "3",
+    "text": "Institute im Sinne dieses Gesetzes sind Zahlungsinstitute und E-Geld-Institute."
+   },
+   {
+    "nr": "4",
+    "text": "Herkunftsmitgliedstaat ist der Mitgliedstaat der Europäischen Union (Mitgliedstaat) oder anderer Vertragsstaat des Abkommens über den Europäischen Wirtschaftsraum, in dem sich der Sitz des Instituts befindet, oder, wenn das Institut nach dem für ihn geltenden nationalen Recht keinen Sitz hat, der Mitgliedstaat oder Vertragsstaat, in dem sich seine Hauptverwaltung befindet. Aufnahmemitgliedstaat ist jeder andere Mitgliedstaat oder Vertragsstaat, in dem das Institut einen Agenten oder eine Zweigniederlassung hat oder im Wege des grenzüberschreitenden Dienstleistungsverkehrs tätig ist."
+   },
+   {
+    "nr": "5",
+    "text": "Zweigniederlassung ist eine Geschäftsstelle, die nicht die Hauptverwaltung ist und die einen Teil eines Instituts bildet, keine eigene Rechtspersönlichkeit hat und unmittelbar sämtliche oder einen Teil der Geschäfte betreibt, die mit der Tätigkeit eines Instituts verbunden sind. Alle Geschäftsstellen eines Instituts mit Hauptverwaltung in einem anderen Mitgliedstaat, die sich in einem Mitgliedstaat befinden, gelten als eine einzige Zweigniederlassung."
+   },
+   {
+    "nr": "6",
+    "text": "Gruppe ist ein Verbund von Unternehmen, die untereinander durch eine in Artikel 22 Absatz 1, 2 oder 7 der Richtlinie 2013/34/EU des Europäischen Parlaments und des Rates vom 26. Juni 2013 über den Jahresabschluss, den konsolidierten Abschluss und damit verbundene Berichte von Unternehmen bestimmter Rechtsformen und zur Änderung der Richtlinie 2006/43/EG des Europäischen Parlaments und des Rates und zur Aufhebung der Richtlinien 78/660/EWG und 83/349/EWG des Rates (ABl. L 182 vom 29.6.2013, S. 19; L 369 vom 24.12.2014, S. 79), die zuletzt durch die Richtlinie 2014/102/EU geändert worden ist (ABl. L 334 vom 21.11.2014, S. 86), genannte Beziehung verbunden sind, oder Unternehmen im Sinne der Artikel 4, 5, 6 und 7 der Delegierten Verordnung (EU) Nr. 241/2014 der Kommission vom 7. Januar 2014 zur Ergänzung der Verordnung (EU) Nr. 575/2013 des Europäischen Parlaments und des Rates im Hinblick auf technische Regulierungsstandards für die Eigenmittelanforderungen an Institute (ABl. L 74 vom 14.3.2014, S. 8), die zuletzt durch die Delegierte Verordnung (EU) 2015/923 (ABl. L 150 vom 17.6.2015, S. 1) geändert worden ist, die untereinander durch eine in Artikel 10 Absatz 1 oder Artikel 113 Absatz 6 oder 7 der Verordnung (EU) Nr. 575/2013 des Europäischen Parlaments und des Rates vom 26. Juni 2013 über Aufsichtsanforderungen an Kreditinstitute und Wertpapierfirmen und zur Änderung der Verordnung (EU) Nr. 648/2012 (ABl. L 176 vom 27.6.2013, S. 1; L 208 vom 2.8.2013, S. 68; L 321 vom 30.11.2013, S. 6; L 193 vom 21.7.2015, S. 166), die zuletzt durch die Verordnung (EU) 2016/1014 (ABl. L 171 vom 29.6.2016, S. 153) geändert worden ist, genannte Beziehung verbunden sind."
+   },
+   {
+    "nr": "7",
+    "text": "Eine bedeutende Beteiligung im Sinne dieses Gesetzes ist eine qualifizierte Beteiligung gemäß Artikel 4 Absatz 1 Nummer 36 der Verordnung (EU) Nr. 575/2013 in der jeweils geltenden Fassung. Für das Bestehen und die Berechnung einer bedeutenden Beteiligung gilt § 1 Absatz 9 Satz 2 und 3 des Kreditwesengesetzes entsprechend."
+   },
+   {
+    "nr": "8",
+    "text": "Geschäftsleiter im Sinne dieses Gesetzes sind diejenigen natürlichen Personen, die nach Gesetz, Satzung oder Gesellschaftsvertrag zur Führung der Geschäfte und zur Vertretung eines Instituts in der Rechtsform einer juristischen Person oder Personenhandelsgesellschaft berufen sind. In Ausnahmefällen kann die Bundesanstalt für Finanzdienstleistungsaufsicht (Bundesanstalt) auch eine andere mit der Führung der Geschäfte betraute und zur Vertretung ermächtigte Person widerruflich als Geschäftsleiter bestimmen, wenn sie zuverlässig ist und die erforderliche fachliche Eignung hat. Beruht die Bestimmung einer Person als Geschäftsleiter auf einem Antrag des Instituts, so ist sie auf Antrag des Instituts oder des Geschäftsleiters zu widerrufen."
+   },
+   {
+    "nr": "9",
+    "text": "Agent im Sinne dieses Gesetzes ist jede natürliche oder juristische Person, die als selbständiger Gewerbetreibender im Namen eines Instituts Zahlungsdienste ausführt. Die Handlungen des Agenten werden dem Institut zugerechnet."
+   },
+   {
+    "nr": "10",
+    "text": "E-Geld-Agent im Sinne dieses Gesetzes ist jede natürliche oder juristische Person, die als selbständiger Gewerbetreibender im Namen eines E-Geld-Instituts beim Vertrieb und Rücktausch von E-Geld tätig ist."
+   },
+   {
+    "nr": "10a",
+    "text": "Auslagerungsunternehmen im Sinne dieses Gesetzes sind Unternehmen, auf die ein Institut Aktivitäten und Prozesse zur Durchführung von Zahlungsdiensten, des E-Geld-Geschäfts sowie von sonstigen institutstypischen Dienstleistungen ausgelagert hat, sowie deren Subunternehmen bei Weiterverlagerungen von Aktivitäten und Prozessen, die für die Durchführung von Zahlungsdiensten, des E-Geld-Geschäfts sowie von sonstigen institutstypischen Dienstleistungen wesentlich sind."
+   },
+   {
+    "nr": "11",
+    "text": "Zahlungssystem ist ein System zur Übertragung von Geldbeträgen auf der Grundlage von formalen und standardisierten Regeln und einheitlichen Vorschriften für die Verarbeitung, das Clearing oder die Verrechnung von Zahlungsvorgängen."
+   },
+   {
+    "nr": "12",
+    "text": "Elektronische Kommunikationsnetze sind Übertragungssysteme und Vermittlungs- und Leitwegeinrichtungen sowie anderweitige Ressourcen einschließlich der nicht aktiven Netzbestandteile, die die Übertragung von Signalen über Kabel, Funk, optische oder andere elektromagnetische Einrichtungen ermöglichen, einschließlich Satellitennetze, feste (leitungs- und paketvermittelte, einschließlich Internet) und mobile terrestrische Netze, Stromleitungssysteme, soweit sie zur Signalübertragung genutzt werden, Netze für Hör- und Fernsehfunk sowie Kabelfernsehnetze, unabhängig von der Art der übertragenen Informationen."
+   },
+   {
+    "nr": "13",
+    "text": "Elektronische Kommunikationsdienste sind Dienste, die gewöhnlich gegen Entgelt erbracht werden und die ganz oder überwiegend in der Übertragung von Signalen über elektronische Kommunikationsnetze bestehen, einschließlich von Telekommunikations- und Übertragungsdiensten in Rundfunknetzen, jedoch ausgenommen von Diensten, die Inhalte über elektronische Kommunikationsnetze und -dienste anbieten oder eine redaktionelle Kontrolle über sie ausüben. Keine elektronischen Kommunikationsdienste in diesem Sinne sind Dienste der Informationsgesellschaft im Sinne des Artikels 1 der Richtlinie (EU) 2015/1535 des Europäischen Parlaments und des Rates vom 9. September 2015 über ein Informationsverfahren auf dem Gebiet der technischen Vorschriften und der Vorschriften für die Dienste der Informationsgesellschaft (ABl. L 241 vom 17.9.2015, S. 1), die nicht ganz oder überwiegend in der Übertragung von Signalen über elektronische Kommunikationsnetze bestehen."
+   },
+   {
+    "nr": "14",
+    "text": "Durchschnittlicher E-Geld-Umlauf ist der durchschnittliche Gesamtbetrag der am Ende jedes Kalendertages über die vergangenen sechs Kalendermonate bestehenden, aus der Ausgabe von E-Geld erwachsenden finanziellen Verbindlichkeiten, der am ersten Kalendertag jedes Kalendermonats berechnet wird und für diesen Kalendermonat gilt."
+   },
+   {
+    "nr": "15",
+    "text": "Zahler ist eine natürliche oder juristische Person, die Inhaber eines Zahlungskontos ist und die Ausführung eines Zahlungsauftrags von diesem Zahlungskonto gestattet oder, falls kein Zahlungskonto vorhanden ist, eine natürliche oder juristische Person, die den Zahlungsauftrag erteilt."
+   },
+   {
+    "nr": "15a",
+    "text": "Zahlungsvorgang ist jede Bereitstellung, Übermittlung oder Abhebung eines Geldbetrags, unabhängig von der zugrunde liegenden Rechtsbeziehung zwischen Zahler und Zahlungsempfänger."
+   },
+   {
+    "nr": "16",
+    "text": "Zahlungsempfänger ist die natürliche oder juristische Person, die den Geldbetrag, der Gegenstand eines Zahlungsvorgangs ist, als Empfänger erhalten soll."
+   },
+   {
+    "nr": "17",
+    "text": "Zahlungskonto ist ein auf den Namen eines oder mehrerer Zahlungsdienstnutzer lautendes Konto, das für die Ausführung von Zahlungsvorgängen genutzt wird."
+   },
+   {
+    "nr": "18",
+    "text": "Kontoführender Zahlungsdienstleister ist ein Zahlungsdienstleister, der für einen Zahler ein Zahlungskonto bereitstellt und führt."
+   },
+   {
+    "nr": "19",
+    "text": "Fernzahlungsvorgang im Sinne dieses Gesetzes ist ein Zahlungsvorgang, der über das Internet oder mittels eines Geräts, das für die Fernkommunikation verwendet werden kann, ausgelöst wird."
+   },
+   {
+    "nr": "20",
+    "text": "Zahlungsinstrument ist jedes personalisierte Instrument oder Verfahren, dessen Verwendung zwischen dem Zahlungsdienstnutzer und dem Zahlungsdienstleister vereinbart wurde und das zur Erteilung eines Zahlungsauftrags verwendet wird."
+   },
+   {
+    "nr": "21",
+    "text": "Lastschrift ist ein Zahlungsvorgang zur Belastung des Zahlungskontos des Zahlers, bei dem der Zahlungsvorgang vom Zahlungsempfänger aufgrund der Zustimmung des Zahlers gegenüber dem Zahlungsempfänger, dessen Zahlungsdienstleister oder seinem eigenen Zahlungsdienstleister ausgelöst wird."
+   },
+   {
+    "nr": "22",
+    "text": "Überweisung ist ein auf Veranlassung des Zahlers ausgelöster Zahlungsvorgang zur Erteilung einer Gutschrift auf dem Zahlungskonto des Zahlungsempfängers zulasten des Zahlungskontos des Zahlers in Ausführung eines oder mehrerer Zahlungsvorgänge durch den Zahlungsdienstleister, der das Zahlungskonto des Zahlers führt."
+   },
+   {
+    "nr": "23",
+    "text": "Authentifizierung ist ein Verfahren, mit dessen Hilfe der Zahlungsdienstleister die Identität eines Zahlungsdienstnutzers oder die berechtigte Verwendung eines bestimmten Zahlungsinstruments, einschließlich der Verwendung der personalisierten Sicherheitsmerkmale des Nutzers, überprüfen kann."
+   },
+   {
+    "nr": "24",
+    "text": "Starke Kundenauthentifizierung ist eine Authentifizierung, die so ausgestaltet ist, dass die Vertraulichkeit der Authentifizierungsdaten geschützt ist und die unter Heranziehung von mindestens zwei der folgenden, in dem Sinne voneinander unabhängigen Elementen geschieht, dass die Nichterfüllung eines Kriteriums die Zuverlässigkeit der anderen nicht in Frage stellt: 1.\nKategorie Wissen, also etwas, das nur der Nutzer weiß,2.\nKategorie Besitz, also etwas, das nur der Nutzer besitzt oder3.\nKategorie Inhärenz, also etwas, das der Nutzer ist."
+   },
+   {
+    "nr": "25",
+    "text": "Personalisierte Sicherheitsmerkmale sind personalisierte Merkmale, die der Zahlungsdienstleister einem Zahlungsdienstnutzer zum Zwecke der Authentifizierung bereitstellt."
+   },
+   {
+    "nr": "26",
+    "text": "Sensible Zahlungsdaten sind Daten, einschließlich personalisierter Sicherheitsmerkmale, die für betrügerische Handlungen verwendet werden können. Für die Tätigkeiten von Zahlungsauslösedienstleistern und Kontoinformationsdienstleistern stellen der Name des Kontoinhabers und die Kontonummer keine sensiblen Zahlungsdaten dar."
+   },
+   {
+    "nr": "27",
+    "text": "Digitale Inhalte sind Waren oder Dienstleistungen, die in digitaler Form hergestellt und bereitgestellt werden, deren Nutzung oder Verbrauch auf ein technisches Gerät beschränkt ist und die in keiner Weise die Nutzung oder den Verbrauch von Waren oder Dienstleistungen in physischer Form einschließen."
+   },
+   {
+    "nr": "28",
+    "text": "Zahlungsmarke ist jeder reale oder digitale Name, jeder reale oder digitale Begriff, jedes reale oder digitale Zeichen, jedes reale oder digitale Symbol oder jede Kombination davon, mittels dessen oder derer bezeichnet werden kann, unter welchem Zahlungskartensystem kartengebundene Zahlungsvorgänge ausgeführt werden."
+   },
+   {
+    "nr": "29",
+    "text": "Eigenmittel sind Mittel im Sinne des Artikels 4 Absatz 1 Nummer 118 der Verordnung (EU) Nr. 575/2013 des Europäischen Parlaments und des Rates vom 26. Juni 2013 über Aufsichtsanforderungen an Kreditinstitute und Wertpapierfirmen und zur Änderung der Verordnung (EU) Nr. 648/2012 (ABl. L 176 vom 27.6.2013, S. 1; L 208 vom 2.8.2013, S. 68; ABl. L 321 vom 30.11.2013, S. 6; L 193 vom 21.7.2015, S. 166), die zuletzt durch die Verordnung (EU) 2016/1014 (ABl. L 171 vom 29.6.2016, S. 153) geändert worden ist, wobei mindestens 75 Prozent des Kernkapitals in Form von hartem Kernkapital nach Artikel 50 der genannten Verordnung gehalten werden müssen und das Ergänzungskapital höchstens ein Drittel des harten Kernkapitals betragen muss."
+   },
+   {
+    "nr": "30",
+    "text": "Anfangskapital im Sinne dieses Gesetzes ist das aus Bestandteilen gemäß Artikel 26 Absatz 1 Satz 1 Buchstabe a bis e der Verordnung (EU) Nr. 575/2013 bestehende harte Kernkapital."
+   },
+   {
+    "nr": "31",
+    "text": "Sichere Aktiva mit niedrigem Risiko im Sinne dieses Gesetzes sind Aktiva, die unter eine der Kategorien nach Artikel 336 Absatz 1 der Verordnung (EU) Nr. 575/2013 fallen, für die die Eigenmittelanforderung für das spezifische Risiko nicht höher als 1,6 Prozent ist, wobei jedoch andere qualifizierte Positionen gemäß Artikel 336 Absatz 4 der Verordnung (EU) Nr. 575/2013 ausgeschlossen sind. Sichere Aktiva mit niedrigem Risiko im Sinne dieses Gesetzes sind auch Anteile an einem Organismus für gemeinsame Anlagen in Wertpapieren, der ausschließlich in die in Satz 1 genannten Aktiva investiert."
+   },
+   {
+    "nr": "32",
+    "text": "Bargeldabhebungsdienst ist die Ausgabe von Bargeld über Geldausgabeautomaten für einen oder mehrere Kartenemittenten, ohne einen eigenen Rahmenvertrag mit dem Geld abhebenden Kunden geschlossen zu haben."
+   },
+   {
+    "nr": "33",
+    "text": "Zahlungsauslösungsdienst ist ein Dienst, bei dem auf Veranlassung des Zahlungsdienstnutzers ein Zahlungsauftrag in Bezug auf ein bei einem anderen Zahlungsdienstleister geführtes Zahlungskonto ausgelöst wird."
+   },
+   {
+    "nr": "34",
+    "text": "Kontoinformationsdienst ist ein Online-Dienst zur Mitteilung konsolidierter Informationen über ein Zahlungskonto oder mehrere Zahlungskonten des Zahlungsdienstnutzers bei einem oder mehreren anderen Zahlungsdienstleistern."
+   },
+   {
+    "nr": "35",
+    "text": "Annahme und Abrechnung von Zahlungsvorgängen (Akquisitionsgeschäft) beinhaltet einen Zahlungsdienst, der die Übertragung von Geldbeträgen zum Zahlungsempfänger bewirkt und bei dem der Zahlungsdienstleister mit dem Zahlungsempfänger eine vertragliche Vereinbarung über die Annahme und die Verarbeitung von Zahlungsvorgängen schließt. Die Ausgabe von Zahlungsinstrumenten beinhaltet alle Dienste, bei denen ein Zahlungsdienstleister eine vertragliche Vereinbarung mit dem Zahler schließt, um einem Zahler ein Zahlungsinstrument zur Auslösung und Verarbeitung der Zahlungsvorgänge des Zahlers zur Verfügung zu stellen."
+   }
+  ],
+  "datei": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+  "hinweis": "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt."
  }
 }

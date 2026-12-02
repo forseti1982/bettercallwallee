@@ -31,20 +31,25 @@ function pfad(schluessel: string): string {
 const laufend = new Map<string, Promise<CacheTreffer<unknown>>>();
 
 /** Liefert den Cache-Wert, wenn jünger als ttl, sonst ruft holen() auf und speichert. */
-export function gecacht<T>(schluessel: string, ttl: number, holen: () => Promise<T>): Promise<CacheTreffer<T>> {
+/**
+ * ttlLeer: kürzere Lebensdauer für «leere» Ergebnisse (keine Treffer), damit z. B. ein neu publizierter
+ * Entscheid nicht wochenlang als «nicht existent» gilt. istLeer entscheidet, was leer ist.
+ */
+export function gecacht<T>(schluessel: string, ttl: number, holen: () => Promise<T>, leer?: { istLeer: (w: T) => boolean; ttl: number }): Promise<CacheTreffer<T>> {
   const k = `${cacheOrdner()}\u0000${schluessel}`;
   const vorhanden = laufend.get(k);
   if (vorhanden) return vorhanden as Promise<CacheTreffer<T>>;
-  const p = gecachtEinzeln(schluessel, ttl, holen).finally(() => laufend.delete(k));
+  const p = gecachtEinzeln(schluessel, ttl, holen, leer).finally(() => laufend.delete(k));
   laufend.set(k, p);
   return p;
 }
 
-async function gecachtEinzeln<T>(schluessel: string, ttl: number, holen: () => Promise<T>): Promise<CacheTreffer<T>> {
+async function gecachtEinzeln<T>(schluessel: string, ttl: number, holen: () => Promise<T>, leer?: { istLeer: (w: T) => boolean; ttl: number }): Promise<CacheTreffer<T>> {
   const datei = pfad(schluessel);
   try {
     const roh = JSON.parse(await readFile(datei, "utf8")) as { abgerufen_am: string; wert: T };
-    if (Date.now() - Date.parse(roh.abgerufen_am) < ttl) {
+    const gueltig = leer && leer.istLeer(roh.wert) ? leer.ttl : ttl;
+    if (Date.now() - Date.parse(roh.abgerufen_am) < gueltig) {
       return { wert: roh.wert, abgerufen_am: roh.abgerufen_am, aus_cache: true };
     }
   } catch {

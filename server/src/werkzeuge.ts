@@ -115,7 +115,9 @@ export function werkzeuge(abruf: Abrufer) {
           };
         }
         if (ro === "DE" || ro === "AT" || ro === "LU") {
-          const { artikel, absatz } = ro === "LU" ? { artikel: a.artikel.replace(/\s*(?:Abs\.|al\.|para\.?)\s*(\d+[a-z]?)$|\s*\((\d+[a-z]?)\)$/i, ""), absatz: /(?:Abs\.|al\.|para\.?)\s*(\d+[a-z]?)$|\((\d+[a-z]?)\)$/i.exec(a.artikel)?.slice(1).find(Boolean) } : artikelUndAbsatz(a.artikel);
+          // LU: Artikel wie «3-1», Absätze wie «6bis»
+          const luAbs = /(?:Abs\.|al\.|para\.?)\s*(\d+(?:[a-z]|bis|ter|quater)?)$|\((\d+(?:[a-z]|bis|ter|quater)?)\)$/i;
+          const { artikel, absatz } = ro === "LU" ? { artikel: a.artikel.replace(new RegExp(`\\s*${luAbs.source}`, "i"), ""), absatz: luAbs.exec(a.artikel)?.slice(1).find(Boolean) } : artikelUndAbsatz(a.artikel);
           const r = ro === "DE" ? await deArtikelHolen(abruf, a.gesetz, artikel) : ro === "AT" ? await atArtikelHolen(abruf, a.gesetz, artikel, stichtag) : await luArtikelHolen(abruf, a.gesetz, artikel, stichtag);
           const w = r.wert;
           let absaetze = w.artikel.absaetze;
@@ -183,11 +185,13 @@ export function werkzeuge(abruf: Abrufer) {
       if (z.art === "gesetz" && z.rechtsordnung !== "CH") {
         // EU: an CELLAR; «§»: zuerst DE, dann AT. Gefunden ist nur, was die Quelle liefert.
         const art = [z.artikel, z.absatz && `Abs. ${z.absatz}`].filter(Boolean).join(" ");
-        const versuche: Rechtsordnung[] = z.rechtsordnung === "EU" ? ["EU"] : ["DE", "AT"];
+        const versuche: Rechtsordnung[] = z.rechtsordnung === "EU" ? ["EU"] : z.rechtsordnung === "LU" ? ["LU"] : ["DE", "AT"];
         const fehlerJe: string[] = [];
         let letzte: Antwort | null = null;
         for (const ro of versuche) {
-          const r = await this.artikel_holen({ rechtsordnung: ro, gesetz: z.gesetz.replace(/\s+(19|20)\d{2}$/, ""), artikel: art });
+          // Jahreszahl nur bei DE/AT abschneiden («ZaDiG 2018» → «ZaDiG»), nicht bei «Loi 2009»
+          const gesetz = ro === "DE" || ro === "AT" ? z.gesetz.replace(/\s+(19|20)\d{2}$/, "") : z.gesetz;
+          const r = await this.artikel_holen({ rechtsordnung: ro, gesetz, artikel: art });
           if (!r.fehler) return { ...r, an_quelle_geprueft: true, existiert: true, ...basis, normalisiert: z.normalisiert };
           fehlerJe.push(`${ro}: ${r.fehler}`);
           letzte = r;

@@ -1,7 +1,7 @@
 // Rechtsprechung über die offene Schnittstelle von entscheidsuche.ch
 // (Elasticsearch über https://entscheidsuche.ch/_search.php, Dokumente unter /docs/).
 
-import { gecacht, TTL_URTEIL } from "./cache.ts";
+import { gecacht, STUNDE, TTL_URTEIL } from "./cache.ts";
 import { zuText } from "./akn.ts";
 import { QuellenFehler, type Abrufer } from "./http.ts";
 
@@ -114,10 +114,12 @@ export async function entscheideSuchen(abruf: Abrufer, p: SuchParameter) {
   // Zuerst müssen alle Begriffe vorkommen. Ergibt das nichts und sind es mehrere
   // Begriffe, genügt einer; die Antwort sagt das (suchmodus «oder»).
   let suchmodus: "und" | "oder" = "und";
-  let r = await gecacht(`es:suche:${JSON.stringify(koerper("and"))}`, TTL_URTEIL, () => suchen(abruf, koerper("and")));
+  // Leere Ergebnisse nur 6 Stunden cachen, damit Neues bald gefunden wird
+  const leer = { istLeer: (w: { total: number }) => w.total === 0, ttl: 6 * STUNDE };
+  let r = await gecacht(`es:suche:${JSON.stringify(koerper("and"))}`, TTL_URTEIL, () => suchen(abruf, koerper("and")), leer);
   if (r.wert.total === 0 && p.suchbegriffe.trim().split(/\s+/).length > 1) {
     suchmodus = "oder";
-    r = await gecacht(`es:suche:${JSON.stringify(koerper("or"))}`, TTL_URTEIL, () => suchen(abruf, koerper("or")));
+    r = await gecacht(`es:suche:${JSON.stringify(koerper("or"))}`, TTL_URTEIL, () => suchen(abruf, koerper("or")), leer);
   }
   return { ...r, wert: { gesamt: r.wert.total, suchmodus, treffer: r.wert.quellen.map((q) => zuTreffer(q)) } };
 }
@@ -138,7 +140,8 @@ export async function entscheidHolen(abruf: Abrufer, angabe: string, ab = 0, max
     _source: ["id", "date", "reference", "title", "abstract", "attachment.content_url", "attachment.content_type"],
     query: { bool: { must: [{ match_phrase: { reference: referenz } }], filter: bge ? [{ term: { hierarchy: "CH_BGE" } }] : [] } },
   };
-  const such = await gecacht(`es:entscheid:${referenz}`, TTL_URTEIL, () => suchen(abruf, body));
+  // Keine Treffer nur 6 Stunden cachen: ein neu publizierter Entscheid soll bald gefunden werden.
+  const such = await gecacht(`es:entscheid:${referenz}`, TTL_URTEIL, () => suchen(abruf, body), { istLeer: (w) => w.quellen.length === 0, ttl: 6 * STUNDE });
   const q = such.wert.quellen.find((x) => x.reference?.some((r) => r === referenz)) ?? null;
   if (!q) {
     const hinweis = bge ? await bgeSeiteZuordnen(abruf, referenz).catch(() => null) : null;

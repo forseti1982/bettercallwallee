@@ -26,7 +26,7 @@ async function json<T>(abruf: Abrufer, url: string, wer: string): Promise<T> {
 }
 
 function nurStichwort(s: string): string {
-  if (!/^[\p{L}\p{N} .\-]{1,40}$/u.test(s)) throw new Error(`«${s}» enthält unzulässige Zeichen.`);
+  if (!/^[\p{L}\p{N} ._\-]{1,40}$/u.test(s)) throw new Error(`«${s}» enthält unzulässige Zeichen.`);
   return s.trim();
 }
 
@@ -40,7 +40,7 @@ function paragraphNr(s: string): string {
 function absaetzeAus(teile: string[]): { nr: string; text: string }[] {
   const out: { nr: string; text: string }[] = [];
   for (const t of teile.map((x) => x.trim()).filter(Boolean)) {
-    const m = /^\((\d+[a-z]?)\)\s*([\s\S]*)$/.exec(t);
+    const m = /^\((\d+(?:[a-z]|bis|ter|quater|quinquies|sexies)?)\)\s*([\s\S]*)$/.exec(t);
     if (m) out.push({ nr: m[1], text: m[2].trim() });
     else if (out.length) out[out.length - 1].text += "\n" + t;
     else out.push({ nr: "", text: t });
@@ -205,6 +205,11 @@ export async function atArtikelHolen(abruf: Abrufer, gesetz: string, paragraph: 
 // Luxemburgische Gesetze haben kaum Abkürzungen: Auflösung über ELI-Pfad oder Stichworte im Titel.
 
 export const LU_SPARQL = "https://data.legilux.public.lu/sparqlendpoint";
+
+/** Gebräuchliche, nicht amtliche Kurzbezeichnungen luxemburgischer Gesetze (ELI am 02.12.2026 geprüft). */
+export const LU_KURZ: Record<string, string> = {
+  "LOI 2009": "loi/2009/11/10/n1", LSP: "loi/2009/11/10/n1", "LOI DU 10 NOVEMBRE 2009": "loi/2009/11/10/n1",
+};
 const LU_ELI = "http://data.legilux.public.lu/eli/etat/leg/";
 
 async function luSparql(abruf: Abrufer, abfrage: string): Promise<Record<string, { value: string }>[]> {
@@ -222,7 +227,7 @@ export async function luArtikelHolen(abruf: Abrufer, gesetz: string, artikel: st
   const g = gesetz.trim();
   let werk: string;
   let titel = "";
-  const eli = /((?:loi|rgd|code|agd|rmin)\/\d{4}\/\d{2}\/\d{2}\/[a-z]\d+)/i.exec(g);
+  const eli = /((?:loi|rgd|code|agd|rmin)\/\d{4}\/\d{2}\/\d{2}\/[a-z]\d+)/i.exec(LU_KURZ[g.toUpperCase().replace(/\s+/g, " ")] ?? g);
   if (eli) {
     werk = LU_ELI + eli[1].toLowerCase();
   } else {

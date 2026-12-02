@@ -550,3 +550,36 @@ describe("Testrunden 12 und 13: Fassung von Urteilen und österreichischen Norme
     assert.match(String(r.wortlaut_in_kraft_seit), /^\d{4}-\d{2}-\d{2}$/);
   });
 });
+
+describe("Testrunde 16: LU- und Richtlinienzitate, Pfade, Cache für leere Ergebnisse", () => {
+  test("LU: «Art. 34 Abs. 6bis Loi 2009» und «Art. 58 LSP» werden in Legilux gefunden", async () => {
+    const a = await w.zitat_pruefen({ zitat: "Art. 34 Abs. 6bis Loi 2009" });
+    assert.equal(a.existiert, true, String(a.fehler));
+    assert.deepEqual((a.absaetze as { nr: string }[]).map((x) => x.nr), ["6bis"]);
+    const b = await w.zitat_pruefen({ zitat: "Art. 58 LSP" });
+    assert.equal(b.rechtsordnung, "LU");
+  });
+  test("Richtlinien und Verordnungen mit Nummer werden an CELLAR geprüft", async () => {
+    for (const zitat of ["Art. 3 Abs. 5 RL 2009/110/EG", "Art. 1 Abs. 1 VO 260/2012"]) {
+      const r = await w.zitat_pruefen({ zitat });
+      assert.equal(r.existiert, true, `${zitat}: ${r.fehler}`);
+      assert.equal(r.rechtsordnung, "EU");
+    }
+  });
+  test("DE-Pfad mit Unterstrich (zag_2018) ist zulässig", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "DE", gesetz: "zag_2018", artikel: "1" });
+    assert.equal(r.verifiziert, true, String(r.fehler));
+  });
+  test("leere Ergebnisse verfallen nach der kürzeren Frist, Treffer nicht", async () => {
+    const { gecacht } = await import("../src/cache.ts");
+    let n = 0;
+    const leer = { istLeer: (x: number[]) => x.length === 0, ttl: 0 };
+    await gecacht("test:leer", 3600_000, async () => { n++; return [] as number[]; }, leer);
+    await gecacht("test:leer", 3600_000, async () => { n++; return [] as number[]; }, leer);
+    assert.equal(n, 2);
+    let m = 0;
+    await gecacht("test:voll", 3600_000, async () => { m++; return [1]; }, leer);
+    await gecacht("test:voll", 3600_000, async () => { m++; return [1]; }, leer);
+    assert.equal(m, 1);
+  });
+});

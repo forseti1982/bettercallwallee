@@ -3,7 +3,7 @@
 
 import { euKurz } from "./eu-kurz.ts";
 
-export type ZitatRechtsordnung = "CH" | "EU" | "DE/AT";
+export type ZitatRechtsordnung = "CH" | "EU" | "DE/AT" | "LU";
 
 export interface GesetzesZitat {
   art: "gesetz";
@@ -41,7 +41,7 @@ const GESETZ_RE = new RegExp(
   String.raw`(?:\s?(?:UAbs\.|Unterabs\.)\s?\d+)?` +
   String.raw`(?:\s?(?:lit\.|Bst\.|Buchst\.|let\.|lett\.)\s?([a-z]{1,2}))?` +
   String.raw`(?:\s?(?:Ziff\.|ch\.|n\.|Nr\.)\s?(\d+))?` +
-  String.raw`\s(?:des\s|der\s|du\s|de\s(?:la\s)?|del(?:la)?\s)?((?:SR\s\d+(?:\.\d+)*)|Rom\s(?:II|I)(?:-VO)?|Brüssel\s(?:Ia|I)(?:-VO)?|[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9]{0,9}(?:-[A-Za-zÄÖÜäöü]+)?)(?![\wÄÖÜäöü])`,
+  String.raw`\s(?:des\s|der\s|du\s|de\s(?:la\s)?|del(?:la)?\s)?((?:SR\s\d+(?:\.\d+)*)|Rom\s(?:II|I)(?:-VO)?|Brüssel\s(?:Ia|I)(?:-VO)?|(?:RL|VO|Richtlinie|Verordnung)\s(?:\((?:EU|EG|EWG)\)\s)?(?:Nr\.\s)?\d{2,4}\/\d{1,4}(?:\/(?:EU|EG|EWG))?|Loi\s(?:du\s\d{1,2}\s[a-zéèêûôàç]+\s)?\d{4}|LSP|[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9]{0,9}(?:-[A-Za-zÄÖÜäöü]+)?)(?![\wÄÖÜäöü])`,
   "g",
 );
 // § 307 BGB, § 675u Abs. 1 Satz 2 BGB, § 50 Abs. 1 Z 2 ZaDiG
@@ -72,7 +72,7 @@ export function zitateExtrahieren(text: string): Zitat[] {
   for (const m of text.matchAll(GESETZ_RE)) {
     const gesetz = m[5];
     // Erlassabkürzungen haben mindestens zwei Grossbuchstaben (OR, GwG, SchKG, CO, LugÜ).
-    const kollision = /^(Rom|Brüssel)\s/.test(gesetz);
+    const kollision = /^(Rom|Brüssel|RL|VO|Richtlinie|Verordnung|Loi)\s/.test(gesetz) || gesetz === "LSP";
     if (KEIN_GESETZ.has(gesetz) || (!gesetz.startsWith("SR") && !kollision && (gesetz.match(/\p{Lu}/gu) ?? []).length < 2)) continue;
     const artikel = sauber(m[1])!;
     const absatz = sauber(m[2]);
@@ -83,7 +83,7 @@ export function zitateExtrahieren(text: string): Zitat[] {
     const mitte = { de: teile("Abs.", "lit.", "Ziff."), fr: teile("al.", "let.", "ch."), it: teile("cpv.", "lett.", "n.") };
     const norm = (pre: string, mi: string) => [pre, artikel, mi, gesetz].filter(Boolean).join(" ");
     treffer.push({
-      art: "gesetz", rechtsordnung: euKurz(gesetz) ? "EU" : "CH", roh: m[0], position: m.index!, artikel, absatz, litera, ziffer, gesetz,
+      art: "gesetz", rechtsordnung: euKurz(gesetz) || /^(RL|VO|Richtlinie|Verordnung)\s/.test(gesetz) ? "EU" : /^(Loi\s|LSP$)/.test(gesetz) ? "LU" : "CH", roh: m[0], position: m.index!, artikel, absatz, litera, ziffer, gesetz,
       // Die Abkürzung bleibt wie gegeben; die Übersetzung (OR → CO) liefert erst die Prüfung an der Quelle.
       normalisiert: { de: norm("Art.", mitte.de), fr: norm("art.", mitte.fr), it: norm("art.", mitte.it) },
     });

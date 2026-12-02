@@ -88,4 +88,10 @@ export const FALLE = [
   { name: "pin_eugh_rn47", werkzeug: "zitat_pruefen", eingabe: { zitat: "C-287/19 Rn. 47" } },
   { name: "pin_eugh_rn999", werkzeug: "zitat_pruefen", eingabe: { zitat: "C-287/19 Rn. 999" } },
   { name: "zitat_dsgvo_nr", werkzeug: "zitat_pruefen", eingabe: { zitat: "Art. 4 Nr. 7 DSGVO" } },
+  // Testrunde 16: LU- und Richtlinienzitate, Pfade
+  { name: "zitat_lu_6bis", werkzeug: "zitat_pruefen", eingabe: { zitat: "Art. 34 Abs. 6bis Loi 2009" } },
+  { name: "zitat_lu_lsp", werkzeug: "zitat_pruefen", eingabe: { zitat: "Art. 58 LSP" } },
+  { name: "zitat_rl_emd2", werkzeug: "zitat_pruefen", eingabe: { zitat: "Art. 3 Abs. 5 RL 2009/110/EG" } },
+  { name: "zitat_vo_sepa", werkzeug: "zitat_pruefen", eingabe: { zitat: "Art. 1 Abs. 1 VO 260/2012" } },
+  { name: "de_pfad_zag2018", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "zag_2018", artikel: "1" } },
 ] as const;
