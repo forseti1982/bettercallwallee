@@ -1,7 +1,7 @@
 {
  "or_100": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:19:15.765Z",
+  "abgerufen_am": "2026-12-02T13:22:24.878Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -31,7 +31,7 @@
  },
  "or_100_abs1": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:19:15.765Z",
+  "abgerufen_am": "2026-12-02T13:22:24.878Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -53,7 +53,7 @@
  },
  "zgb_2": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_2",
-  "abgerufen_am": "2026-12-02T13:19:20.532Z",
+  "abgerufen_am": "2026-12-02T13:22:29.866Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -79,7 +79,7 @@
  },
  "or_19": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_19",
-  "abgerufen_am": "2026-12-02T13:19:15.765Z",
+  "abgerufen_am": "2026-12-02T13:22:24.878Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -105,7 +105,7 @@
  },
  "or_119": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_119",
-  "abgerufen_am": "2026-12-02T13:19:15.765Z",
+  "abgerufen_am": "2026-12-02T13:22:24.878Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -135,7 +135,7 @@
  },
  "dsg_9": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9",
-  "abgerufen_am": "2026-12-02T13:19:26.293Z",
+  "abgerufen_am": "2026-12-02T13:22:35.740Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -167,7 +167,7 @@
  },
  "or_9999": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:19:28.425Z",
+  "abgerufen_am": "2026-12-02T13:22:37.756Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Art. 9999 OR existiert in der Fassung vom 2026-10-01 nicht.",
@@ -175,7 +175,7 @@
  },
  "co_100_fr": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_100",
-  "abgerufen_am": "2026-12-02T13:19:32.106Z",
+  "abgerufen_am": "2026-12-02T13:22:41.049Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -205,7 +205,7 @@
  },
  "suche_dsg": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:19:24.649Z",
+  "abgerufen_am": "2026-12-02T13:22:33.908Z",
   "aus_cache": true,
   "verifiziert": true,
   "treffer": [
@@ -220,7 +220,7 @@
  },
  "suche_220": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:19:32.239Z",
+  "abgerufen_am": "2026-12-02T13:22:41.908Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -235,7 +235,7 @@
  },
  "suche_datenschutz": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:19:34.703Z",
+  "abgerufen_am": "2026-12-02T13:22:43.928Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -299,7 +299,7 @@
  },
  "zitat_or": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:19:15.765Z",
+  "abgerufen_am": "2026-12-02T13:22:24.878Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -346,7 +346,7 @@
  },
  "zitat_uwg": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de#art_8_a",
-  "abgerufen_am": "2026-12-02T13:19:40.188Z",
+  "abgerufen_am": "2026-12-02T13:22:49.728Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -391,7 +391,7 @@
  },
  "zitat_bge_229": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T13:19:44.568Z",
+  "abgerufen_am": "2026-12-02T13:22:55.407Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "BGE 145 III 229 wurde auf entscheidsuche.ch nicht als Entscheid gefunden. Seite 229 liegt vermutlich in BGE 145 III 225 (nächster Entscheid ab Seite 241). Als Pinpoint zitieren: «BGE 145 III 225 S. 229» und diesen Entscheid selbst prüfen.",
@@ -421,7 +421,7 @@
  },
  "zitat_bge_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T13:19:45.403Z",
+  "abgerufen_am": "2026-12-02T13:22:55.930Z",
   "aus_cache": false,
   "verifiziert": true,
   "an_quelle_geprueft": true,
@@ -453,7 +453,7 @@
  },
  "zitat_falsch": {
   "quelle": null,
-  "abgerufen_am": "2026-12-02T13:19:46.340Z",
+  "abgerufen_am": "2026-12-02T13:22:56.491Z",
   "aus_cache": false,
   "verifiziert": false,
   "an_quelle_geprueft": false,
@@ -464,7 +464,7 @@
  },
  "suche_entscheide": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T13:19:47.452Z",
+  "abgerufen_am": "2026-12-02T13:22:57.689Z",
   "aus_cache": false,
   "verifiziert": true,
   "gesamt": 4,
@@ -507,7 +507,7 @@
  },
  "entscheid_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T13:19:45.403Z",
+  "abgerufen_am": "2026-12-02T13:22:55.930Z",
   "aus_cache": true,
   "verifiziert": true,
   "zitat": "BGE 145 III 225",
@@ -523,7 +523,7 @@
  },
  "eu_psd2_73_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T13:19:48.810Z",
+  "abgerufen_am": "2026-12-02T13:22:59.122Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -544,7 +544,7 @@
  },
  "eu_dsgvo_28": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T13:19:50.659Z",
+  "abgerufen_am": "2026-12-02T13:23:00.916Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -601,7 +601,7 @@
  },
  "eu_dsgvo_999": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:19:51.802Z",
+  "abgerufen_am": "2026-12-02T13:23:01.969Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Artikel 999 existiert in CELEX 02016R0679-20160504, 32016R0679 nicht.",
@@ -609,7 +609,7 @@
  },
  "eu_psd2_64_fr": {
   "quelle": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T13:19:52.704Z",
+  "abgerufen_am": "2026-12-02T13:23:02.981Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -642,7 +642,7 @@
  },
  "eu_auslegung_psd2": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:19:53.525Z",
+  "abgerufen_am": "2026-12-02T13:23:03.794Z",
   "aus_cache": false,
   "verifiziert": true,
   "urteile": [
@@ -685,7 +685,7 @@
  },
  "eu_urteil_c287_19": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:19:54.766Z",
+  "abgerufen_am": "2026-12-02T13:23:04.971Z",
   "aus_cache": false,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -710,7 +710,7 @@
  },
  "de_bgb_280": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
-  "abgerufen_am": "2026-12-02T13:19:58.342Z",
+  "abgerufen_am": "2026-12-02T13:23:08.566Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -730,7 +730,7 @@
  },
  "de_bgb_675u": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__675u.html",
-  "abgerufen_am": "2026-12-02T13:19:58.342Z",
+  "abgerufen_am": "2026-12-02T13:23:08.566Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -750,7 +750,7 @@
  },
  "de_zag_10": {
   "quelle": "https://www.gesetze-im-internet.de/zag_2018/__10.html",
-  "abgerufen_am": "2026-12-02T13:19:59.675Z",
+  "abgerufen_am": "2026-12-02T13:23:09.985Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -802,7 +802,7 @@
  },
  "de_bgb_9999": {
   "quelle": "https://www.gesetze-im-internet.de",
-  "abgerufen_am": "2026-12-02T13:19:59.704Z",
+  "abgerufen_am": "2026-12-02T13:23:10.017Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "§ 9999 BGB existiert in der geltenden Fassung nicht.",
@@ -810,7 +810,7 @@
  },
  "at_abgb_1295": {
   "quelle": "https://www.ris.bka.gv.at/eli/jgs/1811/946/P1295/NOR12019037",
-  "abgerufen_am": "2026-12-02T13:20:00.009Z",
+  "abgerufen_am": "2026-12-02T13:23:10.313Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -834,7 +834,7 @@
  },
  "at_zadig_56": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P56/NOR40201199",
-  "abgerufen_am": "2026-12-02T13:20:00.965Z",
+  "abgerufen_am": "2026-12-02T13:23:11.272Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -866,7 +866,7 @@
  },
  "lu_psd_58": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
-  "abgerufen_am": "2026-12-02T13:20:02.214Z",
+  "abgerufen_am": "2026-12-02T13:23:13.516Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -885,7 +885,7 @@
  },
  "lu_mehrdeutig": {
   "quelle": "https://data.legilux.public.lu/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:20:04.267Z",
+  "abgerufen_am": "2026-12-02T13:23:15.624Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "«services de paiement» ist mehrdeutig: loi/2009/11/10/n1 (Loi du 10 novembre 2009 relative aux services de paiement, à l'activité d'établi); loi/2016/03/15/n3 (Loi du 15 mars 2016 relative aux produits dérivés de gré à gré, aux contrepartie). Bitte ELI-Pfad angeben.",
@@ -893,7 +893,7 @@
  },
  "eu_ifr_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32015R0751",
-  "abgerufen_am": "2026-12-02T13:20:06.603Z",
+  "abgerufen_am": "2026-12-02T13:23:18.119Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -930,7 +930,7 @@
  },
  "eu_ipr_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R0886",
-  "abgerufen_am": "2026-12-02T13:20:08.485Z",
+  "abgerufen_am": "2026-12-02T13:23:19.845Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1120,7 +1120,7 @@
  },
  "de_kwg_1": {
   "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
-  "abgerufen_am": "2026-12-02T13:20:09.912Z",
+  "abgerufen_am": "2026-12-02T13:23:21.244Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1388,7 +1388,7 @@
  },
  "at_ugb_1": {
   "quelle": "https://www.ris.bka.gv.at/eli/drgbl/1897/219/P1/NOR40069773",
-  "abgerufen_am": "2026-12-02T13:20:10.258Z",
+  "abgerufen_am": "2026-12-02T13:23:21.506Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1416,7 +1416,7 @@
  },
  "at_dsg_4": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/1999/165/A2P4/NOR40212006",
-  "abgerufen_am": "2026-12-02T13:20:11.137Z",
+  "abgerufen_am": "2026-12-02T13:23:22.467Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1456,7 +1456,7 @@
  },
  "at_zadig_50": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P50/NOR40201193",
-  "abgerufen_am": "2026-12-02T13:20:12.141Z",
+  "abgerufen_am": "2026-12-02T13:23:23.473Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1476,7 +1476,7 @@
  },
  "eu_rom1_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02008R0593-20080724",
-  "abgerufen_am": "2026-12-02T13:20:13.576Z",
+  "abgerufen_am": "2026-12-02T13:23:24.783Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1513,7 +1513,7 @@
  },
  "eu_klausel_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:01993L0013-20220528",
-  "abgerufen_am": "2026-12-02T13:20:15.372Z",
+  "abgerufen_am": "2026-12-02T13:23:26.688Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1542,7 +1542,7 @@
  },
  "eu_bruessel_25": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02012R1215-20150226",
-  "abgerufen_am": "2026-12-02T13:20:17.439Z",
+  "abgerufen_am": "2026-12-02T13:23:28.681Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1579,7 +1579,7 @@
  },
  "de_bgh_xizr26_20": {
   "quelle": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
-  "abgerufen_am": "2026-12-02T13:20:18.484Z",
+  "abgerufen_am": "2026-12-02T13:23:30.057Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1599,7 +1599,7 @@
  },
  "de_bgh_erfunden": {
   "quelle": "https://www.rechtsprechung-im-internet.de",
-  "abgerufen_am": "2026-12-02T13:20:18.573Z",
+  "abgerufen_am": "2026-12-02T13:23:30.137Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Aktenzeichen «XI ZR 999/19» ist auf rechtsprechung-im-internet.de nicht verzeichnet. Dort stehen nur Entscheide der obersten Bundesgerichte, nicht der Land- und Oberlandesgerichte.",
@@ -1607,7 +1607,7 @@
  },
  "at_ogh_8ob24_18i": {
   "quelle": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
-  "abgerufen_am": "2026-12-02T13:20:19.073Z",
+  "abgerufen_am": "2026-12-02T13:23:30.652Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1646,7 +1646,7 @@
  },
  "at_ogh_erfunden": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Judikatur",
-  "abgerufen_am": "2026-12-02T13:20:19.694Z",
+  "abgerufen_am": "2026-12-02T13:23:31.213Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Geschäftszahl «8 Ob 999/18z» ist im RIS (Justiz) nicht auffindbar.",
@@ -1654,7 +1654,7 @@
  },
  "zitat_psd2": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T13:19:48.810Z",
+  "abgerufen_am": "2026-12-02T13:22:59.122Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1708,7 +1708,7 @@
  },
  "zitat_dsgvo_buchst": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T13:19:50.659Z",
+  "abgerufen_am": "2026-12-02T13:23:00.916Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1754,7 +1754,7 @@
  },
  "zitat_bgb_307": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__307.html",
-  "abgerufen_am": "2026-12-02T13:19:58.342Z",
+  "abgerufen_am": "2026-12-02T13:23:08.566Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1807,7 +1807,7 @@
  },
  "zitat_zadig_50": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P50/NOR40201193",
-  "abgerufen_am": "2026-12-02T13:20:12.141Z",
+  "abgerufen_am": "2026-12-02T13:23:23.473Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1860,7 +1860,7 @@
  },
  "zitat_bgb_9999": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
-  "abgerufen_am": "2026-12-02T13:20:20.646Z",
+  "abgerufen_am": "2026-12-02T13:23:32.228Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "DE: § 9999 BGB existiert in der geltenden Fassung nicht. | AT: § 9999 BGB wurde im RIS per 2026-12-02 nicht gefunden.",
@@ -1893,7 +1893,7 @@
  },
  "zitat_eugh": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:19:54.766Z",
+  "abgerufen_am": "2026-12-02T13:23:04.971Z",
   "aus_cache": true,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -1938,7 +1938,7 @@
  },
  "zitat_eugh_erfunden": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:20:20.776Z",
+  "abgerufen_am": "2026-12-02T13:23:32.283Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Rechtssache C-999/19 (CELEX 62019CJ0999) ist in CELLAR nicht als Urteil in «de» vorhanden. Möglich: Es gibt sie nicht, sie endete ohne Urteil (z. B. Beschluss), oder sie liegt nur in anderen Sprachen vor.",
@@ -1966,7 +1966,7 @@
  },
  "zitat_bgh": {
   "quelle": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
-  "abgerufen_am": "2026-12-02T13:20:18.484Z",
+  "abgerufen_am": "2026-12-02T13:23:30.057Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2006,7 +2006,7 @@
  },
  "zitat_ogh": {
   "quelle": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
-  "abgerufen_am": "2026-12-02T13:20:19.073Z",
+  "abgerufen_am": "2026-12-02T13:23:30.652Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -2065,7 +2065,7 @@
  },
  "suche_eu_zahlungskonten": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:20:21.907Z",
+  "abgerufen_am": "2026-12-02T13:23:50.549Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2083,7 +2083,7 @@
  },
  "suche_de_zahlungsdienste": {
   "quelle": "https://www.gesetze-im-internet.de/gii-toc.xml",
-  "abgerufen_am": "2026-12-02T13:19:56.930Z",
+  "abgerufen_am": "2026-12-02T13:23:07.203Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2113,7 +2113,7 @@
  },
  "de_pfad_kredwg": {
   "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
-  "abgerufen_am": "2026-12-02T13:20:09.912Z",
+  "abgerufen_am": "2026-12-02T13:23:21.244Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2381,7 +2381,7 @@
  },
  "zitat_bge_150_999": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T13:20:24.202Z",
+  "abgerufen_am": "2026-12-02T13:23:52.913Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "BGE 150 III 999 wurde auf entscheidsuche.ch nicht als Entscheid gefunden. Seite 999 liegt weit hinter dem letzten bekannten Entscheid dieses Bandes (ab Seite 423). Vermutlich ist das Zitat falsch.",
@@ -2411,7 +2411,7 @@
  },
  "or_100_naechste": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:19:15.765Z",
+  "abgerufen_am": "2026-12-02T13:22:24.878Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -2441,7 +2441,7 @@
  },
  "de_bgb_stichtag": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
-  "abgerufen_am": "2026-12-02T13:19:58.342Z",
+  "abgerufen_am": "2026-12-02T13:23:08.566Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2470,7 +2470,7 @@
  },
  "eu_9546_17": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:01995L0046-20031120",
-  "abgerufen_am": "2026-12-02T13:20:26.512Z",
+  "abgerufen_am": "2026-12-02T13:23:55.367Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2504,7 +2504,7 @@
  },
  "suche_at_zahlungsdienste": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
-  "abgerufen_am": "2026-12-02T13:20:26.682Z",
+  "abgerufen_am": "2026-12-02T13:23:55.535Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -2519,7 +2519,7 @@
  },
  "pin_bge_e25": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-135-III-1_2009.html",
-  "abgerufen_am": "2026-12-02T13:20:26.802Z",
+  "abgerufen_am": "2026-12-02T13:23:55.696Z",
   "aus_cache": false,
   "verifiziert": true,
   "datum": "2009-01-01",
@@ -2554,7 +2554,7 @@
  },
  "pin_bge_e99": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-135-III-1_2009.html",
-  "abgerufen_am": "2026-12-02T13:20:26.802Z",
+  "abgerufen_am": "2026-12-02T13:23:55.696Z",
   "aus_cache": true,
   "verifiziert": false,
   "datum": "2009-01-01",
@@ -2589,7 +2589,7 @@
  },
  "pin_eugh_rn47": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:19:54.766Z",
+  "abgerufen_am": "2026-12-02T13:23:04.971Z",
   "aus_cache": true,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -2637,7 +2637,7 @@
  },
  "pin_eugh_rn999": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:19:54.766Z",
+  "abgerufen_am": "2026-12-02T13:23:04.971Z",
   "aus_cache": true,
   "verifiziert": false,
   "celex": "62019CJ0287",
@@ -2685,7 +2685,7 @@
  },
  "zitat_dsgvo_nr": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T13:19:50.659Z",
+  "abgerufen_am": "2026-12-02T13:23:00.916Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2836,7 +2836,7 @@
  },
  "zitat_lu_6bis": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
-  "abgerufen_am": "2026-12-02T13:20:02.214Z",
+  "abgerufen_am": "2026-12-02T13:23:13.516Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -2880,7 +2880,7 @@
  },
  "zitat_lu_lsp": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
-  "abgerufen_am": "2026-12-02T13:20:02.214Z",
+  "abgerufen_am": "2026-12-02T13:23:13.516Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -2936,7 +2936,7 @@
  },
  "zitat_rl_emd2": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02009L0110-20180113",
-  "abgerufen_am": "2026-12-02T13:20:29.132Z",
+  "abgerufen_am": "2026-12-02T13:23:57.798Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2982,7 +2982,7 @@
  },
  "zitat_vo_sepa": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02012R0260-20240408",
-  "abgerufen_am": "2026-12-02T13:20:31.053Z",
+  "abgerufen_am": "2026-12-02T13:23:59.899Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -3028,7 +3028,7 @@
  },
  "de_pfad_zag2018": {
   "quelle": "https://www.gesetze-im-internet.de/zag_2018/__1.html",
-  "abgerufen_am": "2026-12-02T13:19:59.675Z",
+  "abgerufen_am": "2026-12-02T13:23:09.985Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -3189,5 +3189,36 @@
   ],
   "datei": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
   "hinweis": "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt."
+ },
+ "lu_aml_2": {
+  "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2004/11/12/n1/consolide/20260808/fr/html",
+  "abgerufen_am": "2026-12-02T13:24:02.171Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "LU",
+  "erlass": "Loi du 12 novembre 2004 relative à la lutte contre le blanchiment et contre le financement du terrorisme portant transposition de la directive 2001/97/CE du Parlement européen et du Conseil du 4 décembre 2001 modifiant la directive 91/308/CEE du Conseil relative à la prévention de l'utilisation du système financier aux fins du blanchiment de capitaux et modifiant: 1. le Code pénal; 2. le Code d'instruction criminelle; 3. la loi modifiée du 7 mars 1980 sur l'organisation judiciaire; 4. la loi modifiée du 23 décembre 1998 portant création d'une commission de surveillance du secteur financier; 5. la loi modifiée du 5 avril 1993 relative au secteur financier; 6. la loi modifiée du 6 décembre 1991 sur le secteur des assurances; 7. la loi modifiée du 9 décembre 1976 relative à l'organisation du notariat; 8. la loi modifiée du 10 août 1991 sur la profession d'avocat; 9. la loi modifiée du 28 juin 1984 portant organisation de la profession de réviseurs d'entreprises; 10. la loi du 10 juin 1999 portant organisation de la profession d'expert-comptable; 11. la loi modifiée du 20 avril 1977 relative à l'exploitation des jeux de hasard et des paris relatifs aux épreuves sportives; 12. la loi générale des impôts («Abgabenordnung»).",
+  "abkuerzung": "loi/2004/11/12/n1",
+  "stand_der_fassung": "2026-08-08",
+  "artikel": "Art. 2",
+  "marginalie": "Champ d’application",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Le présent titre s’applique aux personnes morales ou physiques suivantes:\nles établissements de crédit et professionnels du secteur financier (PSF) agréés ou autorisés à exercer leur activité au Luxembourg en vertu de la loi modifiée du 5 avril 1993 relative au secteur financier et les établissements de paiement et les établissements de monnaie électronique agréés ou autorisés à exercer leur activité au Luxembourg en vertu de la loi du 10 novembre 2009 relative aux services de paiement, ainsi que les agents liés tels que définis à l’article 1 er de la loi modifiée du 5 avril 1993 relative au secteur financier et les agents tels que définis à l’article 1 er de la loi du 10 novembre 2009 relative aux services de paiement établis au Luxembourg ;\nles personnes physiques et morales bénéficiant d’une dérogation conformément à l’article 48 ou 48-1 de la loi du 10 novembre 2009 relative aux services de paiement ;\nles entreprises d’assurances agréées ou autorisées à exercer leur activité au Luxembourg en vertu de la loi modifiée du 7 décembre 2015 sur le secteur des assurances, pour ce qui concerne des opérations relevant de l’annexe II de la loi modifiée du 7 décembre 2015 sur le secteur des assurances et les intermédiaires d’assurances agréés ou autorisés à exercer leur activité au Luxembourg en vertu de la loi modifiée du 7 décembre 2015 sur le secteur des assurances, lorsqu’ils s’occupent d’assurance vie et d’autres services liés à des placements ;\nLes professionnels du secteur de l’assurance agréés à exercer leur activité au Luxembourg en vertu de la loi modifiée du 7 décembre 2015 sur le secteur des assurances ;\nles fonds de pension sous la surveillance prudentielle du Commissariat aux assurances ;\nles organismes de placement collectif et les sociétés d’investissement en capital à risque qui commercialisent leurs parts, titres ou parts d’intérêts et qui sont visés par la loi modifiée du 17 décembre 2010 concernant les organismes de placement collectif ou par la loi du 13 février 2007 relative aux fonds d’investissement spécialisés ou par la loi du 15 juin 2004 relative à la société d’investissement en capital à risque (SICAR) ;\nles sociétés de gestion visées par la loi modifiée du 17 décembre 2010 concernant les organismes de placement collectif et les gestionnaires de fonds d’investissement alternatifs régis par la loi modifiée du 12 juillet 2013 relative aux gestionnaires de fonds d’investissement alternatifs ;\nles fonds de pension sous la surveillance prudentielle de la Commission de surveillance du secteur financier ;\nles gestionnaires et conseillers des organismes de placement collectif, des sociétés d’investissement à capital à risque et des fonds de pension ;\nles organismes de titrisation lorsqu’ils exercent des activités de prestataire de service aux sociétés et aux fiducies ;\nes entreprises d’assurance, de réassurance et leurs intermédiaires lorsqu’ils réalisent des opérations de crédit ou de caution ;\ntoute personne exerçant l’activité de Family Office au sens de la loi du 21 décembre 2012 relative à l’activité de Family Office ;\nles autres établissements financiers qui exercent leurs activités au Luxembourg ;\nles réviseurs d’entreprises, réviseurs d’entreprises agréés, cabinets de révision et cabinets de révision agréés au sens de la loi modifiée du 23 juillet 2016 relative à la profession de l’audit ;\nles experts-comptables au sens de la loi du 10 juin 1999 portant organisation de la profession d’expert-comptable ;\nles professionnels de la comptabilité au sens de l’article 2 paragraphe (2) point d) de la loi du 10 juin 1999 portant organisation de la profession d’expert-comptable ;\nles agents immobiliers, au sens de la loi modifiée du 2 septembre 2011 réglementant l’accès aux professions d’artisan, de commerçant, d’industriel ainsi qu’à certaines professions libérales, établis ou agissant au Luxembourg, y compris lorsqu’ils agissent en qualité d’intermédiaires pour la location de biens immeubles, mais uniquement en ce qui concerne les transactions pour lesquelles le loyer mensuel est d’un montant égal ou supérieur à 10.000 euros ;\nles promoteurs immobiliers au sens de la loi modifiée du 2 septembre 2011 réglementant l’accès aux professions d’artisan, de commerçant, d’industriel ainsi qu’à certaines professions libérales, établis ou agissant au Luxembourg, y compris lorsqu’ils sont en leur qualité d’intermédiaire impliqués dans des opérations concernant l’achat ou la vente de biens immeubles ;\nles notaires au sens de la loi modifiée du 9 décembre 1976 relative à l’organisation du notariat ;\nles huissiers de justice au sens de la loi modifiée du 4 décembre 1990 portant organisation du service des huissiers de justice lorsqu’ils procèdent aux prisées et ventes publiques de meubles, effets mobiliers et récoltes ;\nles avocats au sens de la loi modifiée du 10 août 1991 sur la profession d’avocat, lorsqu’ils :\nassistent leur client dans la préparation ou la réalisation de transactions concernant :\nl’achat et la vente de biens immeubles ou d’entreprises commerciales,\nla gestion de fonds, de titres ou d’autres actifs, appartenant au client,\nl’ouverture ou la gestion de comptes bancaires ou d’épargne ou de portefeuilles,\nl’organisation des apports nécessaires à la constitution, à la gestion ou à la direction de sociétés,\nla constitution, la domiciliation, la gestion ou la direction de fiducies, de sociétés ou de structures similaires,\nou agissent au nom de leur client et pour le compte de celui-ci dans toute transaction financière ou immobilière ;\nou fournissent l’un des services de prestataire de services aux sociétés et fiducies ;\nou exercent une activité de Family Office ;\nou agissent en tant que dépositaires d’actions au porteur.\nles personnes, autres que celles énumérées ci-dessus, qui :\nexercent au titre d’une relation d’affaires au Luxembourg l’activité de conseil fiscal ;\nexercent au titre d’une relation d’affaires au Luxembourg l’une des activités décrites au point 12, lettres a) et b) ; ou\ns’engagent à fournir, directement ou par le truchement d’autres personnes auxquelles elles sont liées, une aide matérielle, une assistance ou des conseils en matière fiscale comme activité économique ou professionnelle principale ;\nles personnes autres que celles énumérées ci-dessus qui exercent au titre d’une relation d’affaires au Luxembourg l’activité d’un prestataire de services aux sociétés et fiducies ;\nles prestataires de services de jeux d’argent et de hasard régis par la loi modifiée du 20 avril 1977 relative à l’exploitation des jeux de hasard et des paris relatifs aux épreuves sportives qui agissent dans l’exercice de leur activité professionnelle ;\nles opérateurs en zone franche autorisés à exercer leur activité en vertu d’un agrément de l’Administration des douanes et accises dans l’enceinte de la zone franche douanière communautaire du type contrôle I sise dans la commune de Niederanven section B Senningen au lieu dit Parishaff L-2315 Senningerberg (Hoehenhof).\nd'autres personnes négociant des biens, seulement dans la mesure où les paiements sont effectués ou reçus en espèces pour un montant de 10.000 euros au moins, que les transactions ou séries de transactions soient effectuées en une fois ou sous la forme d'opérations fractionnées qui apparaissent liées ;\nles personnes qui négocient des œuvres d’art ou agissent en qualité d’intermédiaires dans le commerce des œuvres d’art, y compris lorsque celui-ci est réalisé par des galeries d’art et des maisons de vente aux enchères, lorsque la valeur de la transaction ou d’une série de transactions liées est d’un montant égal ou supérieur à 10.000 euros ;\nles personnes qui entreposent ou négocient des œuvres d’art ou agissent en qualité d’intermédiaires dans le commerce des œuvres d’art quand celui-ci est réalisé dans des ports francs, lorsque la valeur de la transaction ou d’une série de transactions liées est d’un montant égal ou supérieur à 10.000 euros ;\nles prestataires de services sur crypto-actifs."
+   },
+   {
+    "nr": "2",
+    "text": "Le champ d’application du présent titre et partant la notion de professionnel comprend également les succursales au Luxembourg de professionnels étrangers ainsi que les professionnels de droit étranger qui fournissent des prestations de service au Luxembourg sans y établir de succursale."
+   }
+  ],
+  "datei": "https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2004/11/12/n1/consolide/20260808/fr/xml/eli-etat-leg-loi-2004-11-12-n1-consolide-20260808-fr-xml.xml"
+ },
+ "lu_lsf_ohne_datei": {
+  "quelle": "https://data.legilux.public.lu/sparqlendpoint",
+  "abgerufen_am": "2026-12-02T13:24:04.957Z",
+  "aus_cache": false,
+  "verifiziert": false,
+  "fehler": "Legilux verzeichnet für loi/1993/04/05/n1 eine konsolidierte Fassung (20260711), stellt aber keine Textdatei bereit. Wortlaut nicht abrufbar; auf legilux.public.lu im Browser prüfen.",
+  "rechtsordnung": "LU"
  }
 }

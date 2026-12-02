@@ -583,3 +583,16 @@ describe("Testrunde 16: LU- und Richtlinienzitate, Pfade, Cache für leere Ergeb
     assert.equal(m, 1);
   });
 });
+
+describe("Testrunde 17: Luxemburg Geldwäsche und Finanzsektor", () => {
+  test("Loi AML (2004) mit Artikelkennung «art_2»", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "LU", gesetz: "Loi AML", artikel: "2", stichtag: STICHTAG });
+    assert.equal(r.verifiziert, true, String(r.fehler));
+    assert.match(String(r.erlass), /blanchiment/);
+  });
+  test("Finanzsektorgesetz: Fassung ohne Textdatei wird ehrlich gemeldet", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "LU", gesetz: "LSF", artikel: "1", stichtag: STICHTAG });
+    assert.equal(r.verifiziert, false);
+    assert.match(String(r.fehler), /keine Textdatei/);
+  });
+});

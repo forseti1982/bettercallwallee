@@ -94,4 +94,7 @@ export const FALLE = [
   { name: "zitat_rl_emd2", werkzeug: "zitat_pruefen", eingabe: { zitat: "Art. 3 Abs. 5 RL 2009/110/EG" } },
   { name: "zitat_vo_sepa", werkzeug: "zitat_pruefen", eingabe: { zitat: "Art. 1 Abs. 1 VO 260/2012" } },
   { name: "de_pfad_zag2018", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "zag_2018", artikel: "1" } },
+  // Testrunde 17: Luxemburg Geldwäsche und Finanzsektor
+  { name: "lu_aml_2", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "LU", gesetz: "Loi AML", artikel: "2", stichtag: STICHTAG } },
+  { name: "lu_lsf_ohne_datei", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "LU", gesetz: "LSF", artikel: "1", stichtag: STICHTAG } },
 ] as const;

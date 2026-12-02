@@ -209,6 +209,8 @@ export const LU_SPARQL = "https://data.legilux.public.lu/sparqlendpoint";
 /** Gebräuchliche, nicht amtliche Kurzbezeichnungen luxemburgischer Gesetze (ELI am 02.12.2026 geprüft). */
 export const LU_KURZ: Record<string, string> = {
   "LOI 2009": "loi/2009/11/10/n1", LSP: "loi/2009/11/10/n1", "LOI DU 10 NOVEMBRE 2009": "loi/2009/11/10/n1",
+  "LOI DU 12 NOVEMBRE 2004": "loi/2004/11/12/n1", "LOI AML": "loi/2004/11/12/n1",
+  "LOI DU 5 AVRIL 1993": "loi/1993/04/05/n1", LSF: "loi/1993/04/05/n1",
 };
 const LU_ELI = "http://data.legilux.public.lu/eli/etat/leg/";
 
@@ -243,12 +245,27 @@ export async function luArtikelHolen(abruf: Abrufer, gesetz: string, artikel: st
     werk = t.wert[0].werk.value;
     titel = t.wert[0].titel.value;
   }
+  // Fassungen über die Adresse erkennen: nicht alle sind als jolux:Consolidation typisiert (z. B. loi/1993/04/05/n1)
   const k = await gecacht(`lu:kons:${werk}:${stichtag}`, TTL_GESETZ, () => luSparql(abruf, `SELECT ?k ?f WHERE {
-  ?k jolux:isMemberOf <${werk}> ; a jolux:Consolidation .
+  ?k jolux:isMemberOf <${werk}> . FILTER(CONTAINS(STR(?k), "/consolide/"))
   FILTER(STRAFTER(STR(?k), "/consolide/") <= "${stichtag.replace(/-/g, "")}")
   BIND(IRI(CONCAT(STR(?k), "/fr/xml")) AS ?man) ?man jolux:isExemplifiedBy ?f .
 } ORDER BY DESC(?k) LIMIT 1`));
-  if (k.wert.length === 0) throw new Error(`Zu ${werk.replace(LU_ELI, "")} gibt es per ${stichtag} keine konsolidierte Fassung.`);
+  if (k.wert.length === 0) {
+    // Unterscheiden: gar keine Fassung oder Fassung ohne Textdatei (z. B. loi/1993/04/05/n1 am 02.12.2026)
+    const ohneDatei = await luSparql(abruf, `SELECT (MAX(STRAFTER(STR(?k), "/consolide/")) AS ?d) WHERE {
+  ?k jolux:isMemberOf <${werk}> . FILTER(CONTAINS(STR(?k), "/consolide/"))
+  FILTER(STRAFTER(STR(?k), "/consolide/") <= "${stichtag.replace(/-/g, "")}") }`).catch(() => []);
+    const d = ohneDatei[0]?.d?.value;
+    throw new Error(d
+      ? `Legilux verzeichnet für ${werk.replace(LU_ELI, "")} eine konsolidierte Fassung (${d}), stellt aber keine Textdatei bereit. Wortlaut nicht abrufbar; auf legilux.public.lu im Browser prüfen.`
+      : `Zu ${werk.replace(LU_ELI, "")} gibt es per ${stichtag} keine konsolidierte Fassung.`);
+  }
+  const kuenftig = await gecacht(`lu:naechste:${werk}:${stichtag}`, TTL_GESETZ, () => luSparql(abruf, `SELECT (MIN(STRAFTER(STR(?k), "/consolide/")) AS ?d) WHERE {
+  ?k jolux:isMemberOf <${werk}> . FILTER(CONTAINS(STR(?k), "/consolide/"))
+  FILTER(STRAFTER(STR(?k), "/consolide/") > "${stichtag.replace(/-/g, "")}")
+}`)).catch(() => null);
+  const naechste = kuenftig?.wert[0]?.d?.value;
   const datei = k.wert[0].f.value.replace(/^http:/, "https:");
   const stand = /\/consolide\/(\d{4})(\d{2})(\d{2})/.exec(k.wert[0].k.value)!;
   const xml = await gecacht(`lu:xml:${datei}`, TTL_GESETZ, async () => {
@@ -257,7 +274,8 @@ export async function luArtikelHolen(abruf: Abrufer, gesetz: string, artikel: st
     return res.text;
   });
   const nr = artikel.trim().replace(/^(?:Art(?:icle)?\.?\s*)/i, "").toLowerCase();
-  const ids = nr === "1" || nr === "1er" ? ["article_1er", "article_1"] : [`article_${nr}`];
+  // Beide Kennungsformen kommen vor: «article_2» (loi 2009) und «art_2» (loi 2004)
+  const ids = (nr === "1" || nr === "1er" ? ["1er", "1"] : [nr]).flatMap((x) => [`article_${x}`, `art_${x}`]);
   let block: string | null = null;
   for (const id of ids) {
     const i = xml.wert.indexOf(`<article id="${id}"`);
@@ -279,6 +297,7 @@ export async function luArtikelHolen(abruf: Abrufer, gesetz: string, artikel: st
       artikel: { nummer, marginalie: ueberschrift ? zuText(ueberschrift).replace(/\.$/, "") : null, absaetze: absaetzeAus(teile.length ? teile : [zuText(sauber.replace(/<num>[\s\S]*?<\/num>/, ""))]) },
       link: `https://legilux.public.lu/eli/etat/leg/${werk.replace(LU_ELI, "")}/consolide/${stand[1]}${stand[2]}${stand[3]}/fr/html`,
       datei,
+      naechste_fassung: naechste && /^\d{8}$/.test(naechste) ? `${naechste.slice(0, 4)}-${naechste.slice(4, 6)}-${naechste.slice(6)}` : null,
     },
   };
 }

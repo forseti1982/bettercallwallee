@@ -132,6 +132,7 @@ export function werkzeuge(abruf: Abrufer) {
             ...(ro === "AT" ? { stand_der_fassung: `geltende Fassung am ${stichtag}`, wortlaut_in_kraft_seit: w.stand } : { stand_der_fassung: w.stand }),
             artikel: w.artikel.nummer, marginalie: w.artikel.marginalie, absaetze, datei: w.datei,
             ...(ro === "DE" && { hinweis: "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt." }),
+            ...(ro === "LU" && (w as { naechste_fassung?: string | null }).naechste_fassung && { naechste_fassung: (w as { naechste_fassung?: string }).naechste_fassung, hinweis: `Ab ${(w as { naechste_fassung?: string }).naechste_fassung} gilt eine neue konsolidierte Fassung. Mit diesem Stichtag prüfen, ob sich der Artikel ändert.` }),
             ...(ro === "DE" && a.stichtag && a.stichtag !== heute() && { warnung: `gesetze-im-internet.de führt nur die aktuelle Fassung. Der Stichtag ${a.stichtag} wurde nicht berücksichtigt; für frühere oder künftige Fassungen das Bundesgesetzblatt prüfen.` }),
           };
         }
