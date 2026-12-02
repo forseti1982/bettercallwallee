@@ -1,6 +1,6 @@
 # Änderungen
 
-## 0.1.0 (02.12.2026, Entwurf)
+## 0.1.0 (02.12.2026, final, von Martin Bitzer freigegeben)
 
 - MCP-Server mit sieben Werkzeugen: `gesetz_suchen`, `artikel_holen`, `zitate_extrahieren`, `zitat_pruefen`, `entscheide_suchen`, `entscheid_holen`, `status`
 - Bundesrecht aus Fedlex (alle geltenden Erlasse, de/fr/it, Stichtag wählbar)
