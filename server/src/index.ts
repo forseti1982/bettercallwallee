@@ -19,9 +19,9 @@ const sprache = z.enum(["de", "fr", "it"]).optional().describe("Sprache der Fass
 const lesend = { readOnlyHint: true, openWorldHint: true };
 
 server.registerTool("gesetz_suchen", {
-  title: "Bundeserlass suchen (Fedlex)",
-  description: "Findet geltende Bundeserlasse nach SR-Nummer (z. B. «220»), Abkürzung (OR, ZGB, DSG, CO, LPD) oder Stichwort im Titel. Liefert SR-Nummer, Titel, Abkürzung und Link. Nur Stichworte senden, nie Vertragstext.",
-  inputSchema: { suchbegriff: z.string().min(1).max(80), sprache },
+  title: "Erlass suchen (CH, EU, DE)",
+  description: "Findet geltende Erlasse. CH (Standard, Fedlex): SR-Nummer, Abkürzung (OR, ZGB, DSG, CO, LPD) oder Stichwort im Titel. EU (CELLAR): Stichworte im deutschen Titel geltender Verordnungen und Richtlinien, liefert CELEX. DE (gesetze-im-internet.de): Stichworte im Titel, liefert Pfad. Nur Stichworte senden, nie Vertragstext.",
+  inputSchema: { suchbegriff: z.string().min(1).max(80), sprache, rechtsordnung: z.enum(["CH", "EU", "DE"]).optional().describe("Standard CH") },
   annotations: lesend,
 }, async (a) => antwort(await w.gesetz_suchen(a)));
 

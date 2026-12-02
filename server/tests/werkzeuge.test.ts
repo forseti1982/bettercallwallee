@@ -426,3 +426,21 @@ describe("Testrunde 2: Zitate über alle Rechtsordnungen", () => {
     }
   });
 });
+
+describe("Testrunde 3: Suche über Rechtsordnungen", () => {
+  test("EU-Titelsuche findet die Zahlungskonten-Richtlinie", async () => {
+    const r = await w.gesetz_suchen({ rechtsordnung: "EU", suchbegriff: "Zahlungskonten" });
+    assert.ok((r.treffer as { celex: string }[]).some((t) => t.celex === "32014L0092"));
+  });
+  test("DE-Titelsuche findet das ZAG mit Pfad, Pfad ist direkt abrufbar", async () => {
+    const r = await w.gesetz_suchen({ rechtsordnung: "DE", suchbegriff: "Zahlungsdienste" });
+    assert.ok((r.treffer as { pfad: string }[]).some((t) => t.pfad === "zag_2018"));
+    const k = await w.artikel_holen({ rechtsordnung: "DE", gesetz: "kredwg", artikel: "1" });
+    assert.equal(k.erlass, "Gesetz über das Kreditwesen");
+  });
+  test("unzulässige Zeichen in der EU-Suche gehen nicht ins Netz", async () => {
+    const r = await w.gesetz_suchen({ rechtsordnung: "EU", suchbegriff: 'x" } ; DROP' });
+    assert.ok(r.fehler);
+    assert.equal(abgefragt.length, 0);
+  });
+});

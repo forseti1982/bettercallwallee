@@ -239,3 +239,21 @@ export async function euUrteilHolen(abruf: Abrufer, eingabe: string, sprache: Eu
     },
   };
 }
+
+/** Titelsuche nach geltenden EU-Verordnungen und -Richtlinien (deutscher Titel, Volltextindex von CELLAR). */
+export async function euSuchen(abruf: Abrufer, begriff: string) {
+  const woerter = begriff.trim().split(/\s+/).filter(Boolean);
+  if (!woerter.length || woerter.length > 6 || !woerter.every((w) => /^[\p{L}\p{N}-]{2,40}$/u.test(w))) {
+    throw new Error("Suchbegriff: ein bis sechs Wörter aus Buchstaben, Ziffern oder Bindestrich.");
+  }
+  const ausdruck = woerter.map((w) => `\\"${w}\\"`).join(" AND ");
+  return gecacht(`eu:suche:${woerter.join(" ").toLowerCase()}`, TTL_GESETZ, async () => {
+    const z = await sparql(abruf, `SELECT DISTINCT ?celex ?titel WHERE {
+  ?w cdm:resource_legal_id_celex ?celex ; cdm:resource_legal_in-force "true"^^xsd:boolean .
+  ?e cdm:expression_belongs_to_work ?w ; cdm:expression_title ?titel ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/DEU> .
+  ?titel bif:contains "${ausdruck}" .
+  FILTER(REGEX(STR(?celex), "^3[0-9]{4}[RL][0-9]{4}$"))
+} LIMIT 20`);
+    return z.map((r) => ({ celex: r.celex.value, titel: r.titel.value.replace(/\s+/g, " ").slice(0, 300) }));
+  });
+}

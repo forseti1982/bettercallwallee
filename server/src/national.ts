@@ -59,9 +59,18 @@ async function deVerzeichnis(abruf: Abrufer): Promise<string[]> {
   const r = await gecacht("de:toc", TTL_GESETZ, async () => {
     const res = await abruf(`${DE_GII}/gii-toc.xml`);
     if (res.status !== 200) throw new QuellenFehler(`gesetze-im-internet.de antwortet mit HTTP ${res.status}.`);
-    return [...res.text.matchAll(/gesetze-im-internet\.de\/([^/<]+)\/xml\.zip/g)].map((m) => m[1]);
+    return [...res.text.matchAll(/<title>([^<]*)<\/title>\s*<link>[^<]*gesetze-im-internet\.de\/([^/<]+)\/xml\.zip/g)].map((m) => [m[2], zuText(m[1])] as [string, string]);
   });
-  return r.wert;
+  return r.wert.map(([p]) => p);
+}
+
+/** Titelsuche im amtlichen Gesamtverzeichnis; liefert Pfad und Titel. Der Pfad ist in artikel_holen verwendbar. */
+export async function deSuchen(abruf: Abrufer, begriff: string) {
+  const woerter = begriff.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!woerter.length || !woerter.every((w) => /^[\p{L}\p{N}-]{2,40}$/u.test(w))) throw new Error("Suchbegriff: Wörter aus Buchstaben, Ziffern oder Bindestrich.");
+  await deVerzeichnis(abruf);
+  const r = await gecacht("de:toc", TTL_GESETZ, async () => [] as [string, string][]);
+  return { ...r, wert: r.wert.filter(([, t]) => woerter.every((w) => t.toLowerCase().includes(w))).slice(0, 20).map(([pfad, titel]) => ({ pfad, titel })) };
 }
 
 /** Pfade, deren amtliche Abkürzung in der Teilliste genau «abk» lautet. */
@@ -98,7 +107,8 @@ export async function deArtikelHolen(abruf: Abrufer, gesetz: string, paragraph: 
     });
     const jurabk = zuText(/<jurabk>([\s\S]*?)<\/jurabk>/.exec(x.wert)?.[1] ?? "");
     const amtabk = zuText(/<amtabk>([\s\S]*?)<\/amtabk>/.exec(x.wert)?.[1] ?? "");
-    if ([jurabk, amtabk].some((a) => a.toLowerCase() === abk.toLowerCase())) { gesetzXml = x; slug = s; break; }
+    // Treffer, wenn die Abkürzung passt oder ausdrücklich der Pfad angegeben wurde (z. B. «kredwg» aus gesetz_suchen)
+    if ([jurabk, amtabk].some((a) => a.toLowerCase() === abk.toLowerCase()) || s === abk.toLowerCase()) { gesetzXml = x; slug = s; break; }
   }
   if (!gesetzXml) throw new Error(`Kein deutsches Bundesgesetz mit der Abkürzung «${abk}» gefunden.`);
   const titel = zuText(/<langue>([\s\S]*?)<\/langue>/.exec(gesetzXml.wert)?.[1] ?? abk);

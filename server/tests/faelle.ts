@@ -70,4 +70,8 @@ export const FALLE = [
   { name: "zitat_eugh_erfunden", werkzeug: "zitat_pruefen", eingabe: { zitat: "C-999/19" } },
   { name: "zitat_bgh", werkzeug: "zitat_pruefen", eingabe: { zitat: "XI ZR 26/20" } },
   { name: "zitat_ogh", werkzeug: "zitat_pruefen", eingabe: { zitat: "8 Ob 24/18i" } },
+  // Testrunde 3: Suche über Rechtsordnungen
+  { name: "suche_eu_zahlungskonten", werkzeug: "gesetz_suchen", eingabe: { rechtsordnung: "EU", suchbegriff: "Zahlungskonten" } },
+  { name: "suche_de_zahlungsdienste", werkzeug: "gesetz_suchen", eingabe: { rechtsordnung: "DE", suchbegriff: "Zahlungsdienste" } },
+  { name: "de_pfad_kredwg", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "kredwg", artikel: "1" } },
 ] as const;
