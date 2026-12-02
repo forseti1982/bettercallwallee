@@ -26,16 +26,36 @@ server.registerTool("gesetz_suchen", {
 }, async (a) => antwort(await w.gesetz_suchen(a)));
 
 server.registerTool("artikel_holen", {
-  title: "Gesetzesartikel im Wortlaut (Fedlex)",
-  description: "Holt einen Artikel eines Bundeserlasses im amtlichen Wortlaut aus der am Stichtag geltenden Fassung, mit Absätzen, Marginalie, Stand und Link. Artikel z. B. «100», «100 Abs. 1», «8a».",
+  title: "Gesetzesartikel im Wortlaut (CH, EU, DE, AT)",
+  description: "Holt einen Artikel im amtlichen Wortlaut aus der am Stichtag geltenden Fassung, mit Absätzen, Titel, Stand und Link. rechtsordnung: CH (Fedlex, Standard), EU (CELLAR; gesetz = DSGVO, PSD2, CELEX oder «Verordnung (EU) 2016/679»), DE (gesetze-im-internet.de; Abkürzung wie BGB, ZAG, GwG), AT (RIS; Abkürzung wie ABGB, ZaDiG). Artikel z. B. «100», «100 Abs. 1», «675u».",
   inputSchema: {
-    gesetz: z.string().min(1).max(40).describe("Abkürzung oder SR-Nummer, z. B. «OR» oder «220»"),
+    rechtsordnung: z.enum(["CH", "EU", "DE", "AT"]).optional().describe("Standard CH"),
+    gesetz: z.string().min(1).max(60).describe("Abkürzung, SR-Nummer oder EU-Bezeichnung"),
     artikel: z.string().min(1).max(40),
-    sprache,
+    sprache: z.enum(["de", "fr", "it", "en"]).optional().describe("Sprache der Fassung, Standard de; en nur EU"),
     stichtag: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("JJJJ-MM-TT, Standard heute"),
   },
   annotations: lesend,
 }, async (a) => antwort(await w.artikel_holen(a)));
+
+server.registerTool("eu_rechtsprechung", {
+  title: "EuGH-Urteile zu einem EU-Rechtsakt (CELLAR)",
+  description: "Listet Urteile des Gerichtshofs der EU, die einen Rechtsakt auslegen, laut den amtlichen Metadaten (z. B. «PSD2», «DSGVO», CELEX). Mit Rechtssache, ECLI, Datum und Link.",
+  inputSchema: { rechtsakt: z.string().min(1).max(60) },
+  annotations: lesend,
+}, async (a) => antwort(await w.eu_rechtsprechung(a)));
+
+server.registerTool("eu_urteil_holen", {
+  title: "EuGH-Urteil im Wortlaut (CELLAR)",
+  description: "Holt ein Urteil des Gerichtshofs der EU nach Rechtssache («C-287/19») oder CELEX: Kopf, Tenor, Volltext seitenweise, Link und Quellenangabe.",
+  inputSchema: {
+    rechtssache: z.string().min(1).max(40),
+    sprache: z.enum(["de", "fr", "it", "en"]).optional(),
+    ab_zeichen: z.number().int().min(0).optional(),
+    max_zeichen: z.number().int().min(0).max(50000).optional(),
+  },
+  annotations: lesend,
+}, async (a) => antwort(await w.eu_urteil_holen(a)));
 
 server.registerTool("zitate_extrahieren", {
   title: "Zitate im Text finden (lokal)",

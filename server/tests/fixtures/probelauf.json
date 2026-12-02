@@ -1,9 +1,10 @@
 {
  "or_100": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T09:14:21.505Z",
+  "abgerufen_am": "2026-12-02T11:25:22.023Z",
   "aus_cache": false,
   "verifiziert": true,
+  "rechtsordnung": "CH",
   "erlass": "Bundesgesetz vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht) (SR 220)",
   "abkuerzung": "OR",
   "sr": "220",
@@ -28,9 +29,10 @@
  },
  "or_100_abs1": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T09:14:21.505Z",
+  "abgerufen_am": "2026-12-02T11:25:22.023Z",
   "aus_cache": true,
   "verifiziert": true,
+  "rechtsordnung": "CH",
   "erlass": "Bundesgesetz vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht) (SR 220)",
   "abkuerzung": "OR",
   "sr": "220",
@@ -47,9 +49,10 @@
  },
  "zgb_2": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_2",
-  "abgerufen_am": "2026-12-02T09:14:25.309Z",
+  "abgerufen_am": "2026-12-02T11:25:26.068Z",
   "aus_cache": false,
   "verifiziert": true,
+  "rechtsordnung": "CH",
   "erlass": "Schweizerisches Zivilgesetzbuch vom 10. Dezember 1907 (SR 210)",
   "abkuerzung": "ZGB",
   "sr": "210",
@@ -70,9 +73,10 @@
  },
  "or_19": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_19",
-  "abgerufen_am": "2026-12-02T09:14:21.505Z",
+  "abgerufen_am": "2026-12-02T11:25:22.023Z",
   "aus_cache": true,
   "verifiziert": true,
+  "rechtsordnung": "CH",
   "erlass": "Bundesgesetz vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht) (SR 220)",
   "abkuerzung": "OR",
   "sr": "220",
@@ -93,9 +97,10 @@
  },
  "or_119": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_119",
-  "abgerufen_am": "2026-12-02T09:14:21.505Z",
+  "abgerufen_am": "2026-12-02T11:25:22.023Z",
   "aus_cache": true,
   "verifiziert": true,
+  "rechtsordnung": "CH",
   "erlass": "Bundesgesetz vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht) (SR 220)",
   "abkuerzung": "OR",
   "sr": "220",
@@ -120,9 +125,10 @@
  },
  "dsg_9": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9",
-  "abgerufen_am": "2026-12-02T09:14:30.170Z",
+  "abgerufen_am": "2026-12-02T11:25:30.856Z",
   "aus_cache": false,
   "verifiziert": true,
+  "rechtsordnung": "CH",
   "erlass": "Bundesgesetz vom 25. September 2020 über den Datenschutz (Datenschutzgesetz, DSG) (SR 235.1)",
   "abkuerzung": "DSG",
   "sr": "235.1",
@@ -151,16 +157,18 @@
  },
  "or_9999": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T09:14:31.046Z",
+  "abgerufen_am": "2026-12-02T11:25:31.888Z",
   "aus_cache": false,
   "verifiziert": false,
-  "fehler": "Art. 9999 OR existiert in der Fassung vom 2026-10-01 nicht."
+  "fehler": "Art. 9999 OR existiert in der Fassung vom 2026-10-01 nicht.",
+  "rechtsordnung": "CH"
  },
  "co_100_fr": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_100",
-  "abgerufen_am": "2026-12-02T09:14:34.871Z",
+  "abgerufen_am": "2026-12-02T11:25:35.272Z",
   "aus_cache": false,
   "verifiziert": true,
+  "rechtsordnung": "CH",
   "erlass": "Loi fédérale du 30 mars 1911 complétant le Code civil suisse (Livre cinquième: Droit des obligations) (SR 220)",
   "abkuerzung": "CO",
   "sr": "220",
@@ -185,7 +193,7 @@
  },
  "suche_dsg": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T09:14:28.196Z",
+  "abgerufen_am": "2026-12-02T11:25:28.917Z",
   "aus_cache": true,
   "verifiziert": true,
   "treffer": [
@@ -200,7 +208,7 @@
  },
  "suche_220": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T09:14:35.017Z",
+  "abgerufen_am": "2026-12-02T11:25:35.909Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -215,7 +223,7 @@
  },
  "suche_datenschutz": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T09:14:37.103Z",
+  "abgerufen_am": "2026-12-02T11:25:38.125Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -279,9 +287,10 @@
  },
  "zitat_or": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T09:14:21.505Z",
+  "abgerufen_am": "2026-12-02T11:25:22.023Z",
   "aus_cache": true,
   "verifiziert": true,
+  "rechtsordnung": "CH",
   "erlass": "Bundesgesetz vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht) (SR 220)",
   "abkuerzung": "OR",
   "sr": "220",
@@ -322,9 +331,10 @@
  },
  "zitat_uwg": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de#art_8_a",
-  "abgerufen_am": "2026-12-02T09:14:43.011Z",
+  "abgerufen_am": "2026-12-02T11:25:43.922Z",
   "aus_cache": false,
   "verifiziert": true,
+  "rechtsordnung": "CH",
   "erlass": "Bundesgesetz vom 19. Dezember 1986 gegen den unlauteren Wettbewerb (UWG) (SR 241)",
   "abkuerzung": "UWG",
   "sr": "241",
@@ -365,7 +375,7 @@
  },
  "zitat_bge_229": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T09:14:45.251Z",
+  "abgerufen_am": "2026-12-02T11:25:46.124Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "BGE 145 III 229 wurde auf entscheidsuche.ch nicht gefunden. Das heisst nicht sicher, dass es den Entscheid nicht gibt; bei BGE kann es sich um eine Seitenangabe innerhalb eines anderen Entscheids handeln.",
@@ -395,7 +405,7 @@
  },
  "zitat_bge_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T09:14:46.231Z",
+  "abgerufen_am": "2026-12-02T11:25:47.038Z",
   "aus_cache": false,
   "verifiziert": true,
   "an_quelle_geprueft": true,
@@ -427,7 +437,7 @@
  },
  "zitat_falsch": {
   "quelle": null,
-  "abgerufen_am": "2026-12-02T09:14:47.211Z",
+  "abgerufen_am": "2026-12-02T11:25:47.919Z",
   "aus_cache": false,
   "verifiziert": false,
   "an_quelle_geprueft": false,
@@ -438,10 +448,11 @@
  },
  "suche_entscheide": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T09:14:49.328Z",
+  "abgerufen_am": "2026-12-02T11:25:49.032Z",
   "aus_cache": false,
   "verifiziert": true,
   "gesamt": 4,
+  "suchmodus": "und",
   "treffer": [
    {
     "zitat": "BGE 107 II 161",
@@ -480,7 +491,7 @@
  },
  "entscheid_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T09:14:46.231Z",
+  "abgerufen_am": "2026-12-02T11:25:47.038Z",
   "aus_cache": true,
   "verifiziert": true,
   "zitat": "BGE 145 III 225",
@@ -493,5 +504,336 @@
   "weiter_ab": 3000,
   "hinweis": null,
   "quellenangabe": "Quelle: entscheidsuche.ch (https://entscheidsuche.ch), offene Schnittstelle. Massgeblich ist der amtlich publizierte Entscheid."
+ },
+ "eu_psd2_73_1": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
+  "abgerufen_am": "2026-12-02T11:25:50.413Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "EU",
+  "erlass": "CELEX 32015L2366",
+  "celex": "02015L2366-20250117",
+  "in_kraft": true,
+  "stand_der_fassung": "konsolidiert, Stand 2025-01-17",
+  "artikel": "Artikel 73",
+  "marginalie": "Haftung des Zahlungsdienstleisters für nicht autorisierte Zahlungsvorgänge",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Die Mitgliedstaaten stellen unbeschadet des Artikels 71 sicher, dass im Falle eines nicht autorisierten Zahlungsvorgangs der Zahlungsdienstleister des Zahlers diesem den Betrag des nicht autorisierten Zahlungsvorgangs unverzüglich, auf jeden Fall spätestens bis zum Ende des folgenden Geschäftstags erstattet, nachdem er von dem Zahlungsvorgang Kenntnis erhalten hat oder dieser ihm angezeigt wurde, es sei denn, er hat berechtigte Gründe für den Verdacht, dass Betrug vorliegt, und teilt der zuständigen nationalen Behörde diese Gründe schriftlich mit. Der Zahlungsdienstleister des Zahlers bringt gegebenenfalls das belastete Zahlungskonto wieder auf den Stand, auf dem es sich ohne den nicht autorisierten Zahlungsvorgang befunden hätte. Dabei wird sichergestellt, dass der Betrag auf dem Zahlungskonto des Zahlers spätestens zum Datum der Belastung des Kontos wertgestellt wird."
+   }
+  ],
+  "datei": "http://publications.europa.eu/resource/celex/02015L2366-20250117",
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß)."
+ },
+ "eu_dsgvo_28": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
+  "abgerufen_am": "2026-12-02T11:25:52.315Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "EU",
+  "erlass": "CELEX 32016R0679",
+  "celex": "02016R0679-20160504",
+  "in_kraft": true,
+  "stand_der_fassung": "konsolidiert, Stand 2016-05-04",
+  "artikel": "Artikel 28",
+  "marginalie": "Auftragsverarbeiter",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Erfolgt eine Verarbeitung im Auftrag eines Verantwortlichen, so arbeitet dieser nur mit Auftragsverarbeitern, die hinreichend Garantien dafür bieten, dass geeignete technische und organisatorische Maßnahmen so durchgeführt werden, dass die Verarbeitung im Einklang mit den Anforderungen dieser Verordnung erfolgt und den Schutz der Rechte der betroffenen Person gewährleistet."
+   },
+   {
+    "nr": "2",
+    "text": "Der Auftragsverarbeiter nimmt keinen weiteren Auftragsverarbeiter ohne vorherige gesonderte oder allgemeine schriftliche Genehmigung des Verantwortlichen in Anspruch. Im Fall einer allgemeinen schriftlichen Genehmigung informiert der Auftragsverarbeiter den Verantwortlichen immer über jede beabsichtigte Änderung in Bezug auf die Hinzuziehung oder die Ersetzung anderer Auftragsverarbeiter, wodurch der Verantwortliche die Möglichkeit erhält, gegen derartige Änderungen Einspruch zu erheben."
+   },
+   {
+    "nr": "3",
+    "text": "Die Verarbeitung durch einen Auftragsverarbeiter erfolgt auf der Grundlage eines Vertrags oder eines anderen Rechtsinstruments nach dem Unionsrecht oder dem Recht der Mitgliedstaaten, der bzw. das den Auftragsverarbeiter in Bezug auf den Verantwortlichen bindet und in dem Gegenstand und Dauer der Verarbeitung, Art und Zweck der Verarbeitung, die Art der personenbezogenen Daten, die Kategorien betroffener Personen und die Pflichten und Rechte des Verantwortlichen festgelegt sind. Dieser Vertrag bzw. dieses andere Rechtsinstrument sieht insbesondere vor, dass der Auftragsverarbeiter\na)\ndie personenbezogenen Daten nur auf dokumentierte Weisung des Verantwortlichen — auch in Bezug auf die Übermittlung personenbezogener Daten an ein Drittland oder eine internationale Organisation — verarbeitet, sofern er nicht durch das Recht der Union oder der Mitgliedstaaten, dem der Auftragsverarbeiter unterliegt, hierzu verpflichtet ist; in einem solchen Fall teilt der Auftragsverarbeiter dem Verantwortlichen diese rechtlichen Anforderungen vor der Verarbeitung mit, sofern das betreffende Recht eine solche Mitteilung nicht wegen eines wichtigen öffentlichen Interesses verbietet;\nb)\ngewährleistet, dass sich die zur Verarbeitung der personenbezogenen Daten befugten Personen zur Vertraulichkeit verpflichtet haben oder einer angemessenen gesetzlichen Verschwiegenheitspflicht unterliegen;\nc)\nalle gemäß Artikel 32 erforderlichen Maßnahmen ergreift;\nd)\ndie in den Absätzen 2 und 4 genannten Bedingungen für die Inanspruchnahme der Dienste eines weiteren Auftragsverarbeiters einhält;\ne)\nangesichts der Art der Verarbeitung den Verantwortlichen nach Möglichkeit mit geeigneten technischen und organisatorischen Maßnahmen dabei unterstützt, seiner Pflicht zur Beantwortung von Anträgen auf Wahrnehmung der in Kapitel III genannten Rechte der betroffenen Person nachzukommen;\nf)\nunter Berücksichtigung der Art der Verarbeitung und der ihm zur Verfügung stehenden Informationen den Verantwortlichen bei der Einhaltung der in den Artikeln 32 bis 36 genannten Pflichten unterstützt;\ng)\nnach Abschluss der Erbringung der Verarbeitungsleistungen alle personenbezogenen Daten nach Wahl des Verantwortlichen entweder löscht oder zurückgibt und die vorhandenen Kopien löscht, sofern nicht nach dem Unionsrecht oder dem Recht der Mitgliedstaaten eine Verpflichtung zur Speicherung der personenbezogenen Daten besteht;\nh)\ndem Verantwortlichen alle erforderlichen Informationen zum Nachweis der Einhaltung der in diesem Artikel niedergelegten Pflichten zur Verfügung stellt und Überprüfungen — einschließlich Inspektionen –, die vom Verantwortlichen oder einem anderen von diesem beauftragten Prüfer durchgeführt werden, ermöglicht und dazu beiträgt.\nMit Blick auf Unterabsatz 1 Buchstabe h informiert der Auftragsverarbeiter den Verantwortlichen unverzüglich, falls er der Auffassung ist, dass eine Weisung gegen diese Verordnung oder gegen andere Datenschutzbestimmungen der Union oder der Mitgliedstaaten verstößt."
+   },
+   {
+    "nr": "4",
+    "text": "Nimmt der Auftragsverarbeiter die Dienste eines weiteren Auftragsverarbeiters in Anspruch, um bestimmte Verarbeitungstätigkeiten im Namen des Verantwortlichen auszuführen, so werden diesem weiteren Auftragsverarbeiter im Wege eines Vertrags oder eines anderen Rechtsinstruments nach dem Unionsrecht oder dem Recht des betreffenden Mitgliedstaats dieselben Datenschutzpflichten auferlegt, die in dem Vertrag oder anderen Rechtsinstrument zwischen dem Verantwortlichen und dem Auftragsverarbeiter gemäß Absatz 3 festgelegt sind, wobei insbesondere hinreichende Garantien dafür geboten werden muss, dass die geeigneten technischen und organisatorischen Maßnahmen so durchgeführt werden, dass die Verarbeitung entsprechend den Anforderungen dieser Verordnung erfolgt. Kommt der weitere Auftragsverarbeiter seinen Datenschutzpflichten nicht nach, so haftet der erste Auftragsverarbeiter gegenüber dem Verantwortlichen für die Einhaltung der Pflichten jenes anderen Auftragsverarbeiters."
+   },
+   {
+    "nr": "5",
+    "text": "Die Einhaltung genehmigter Verhaltensregeln gemäß Artikel 40 oder eines genehmigten Zertifizierungsverfahrens gemäß Artikel 42 durch einen Auftragsverarbeiter kann als Faktor herangezogen werden, um hinreichende Garantien im Sinne der Absätze 1 und 4 des vorliegenden Artikels nachzuweisen."
+   },
+   {
+    "nr": "6",
+    "text": "Unbeschadet eines individuellen Vertrags zwischen dem Verantwortlichen und dem Auftragsverarbeiter kann der Vertrag oder das andere Rechtsinstrument im Sinne der Absätze 3 und 4 des vorliegenden Artikels ganz oder teilweise auf den in den Absätzen 7 und 8 des vorliegenden Artikels genannten Standardvertragsklauseln beruhen, auch wenn diese Bestandteil einer dem Verantwortlichen oder dem Auftragsverarbeiter gemäß den Artikeln 42 und 43 erteilten Zertifizierung sind."
+   },
+   {
+    "nr": "7",
+    "text": "Die Kommission kann im Einklang mit dem Prüfverfahren gemäß Artikel 93 Absatz 2 Standardvertragsklauseln zur Regelung der in den Absätzen 3 und 4 des vorliegenden Artikels genannten Fragen festlegen."
+   },
+   {
+    "nr": "8",
+    "text": "Eine Aufsichtsbehörde kann im Einklang mit dem Kohärenzverfahren gemäß Artikel 63 Standardvertragsklauseln zur Regelung der in den Absätzen 3 und 4 des vorliegenden Artikels genannten Fragen festlegen."
+   },
+   {
+    "nr": "9",
+    "text": "Der Vertrag oder das andere Rechtsinstrument im Sinne der Absätze 3 und 4 ist schriftlich abzufassen, was auch in einem elektronischen Format erfolgen kann."
+   },
+   {
+    "nr": "10",
+    "text": "Unbeschadet der Artikel 82, 83 und 84 gilt ein Auftragsverarbeiter, der unter Verstoß gegen diese Verordnung die Zwecke und Mittel der Verarbeitung bestimmt, in Bezug auf diese Verarbeitung als Verantwortlicher.\n<div"
+   }
+  ],
+  "datei": "http://publications.europa.eu/resource/celex/02016R0679-20160504",
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß)."
+ },
+ "eu_dsgvo_999": {
+  "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
+  "abgerufen_am": "2026-12-02T11:25:52.322Z",
+  "aus_cache": false,
+  "verifiziert": false,
+  "fehler": "Artikel 999 existiert in CELEX 02016R0679-20160504 nicht.",
+  "rechtsordnung": "EU"
+ },
+ "eu_psd2_64_fr": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02015L2366-20250117",
+  "abgerufen_am": "2026-12-02T11:25:53.333Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "EU",
+  "erlass": "CELEX 32015L2366",
+  "celex": "02015L2366-20250117",
+  "in_kraft": true,
+  "stand_der_fassung": "konsolidiert, Stand 2025-01-17",
+  "artikel": "Article 64",
+  "marginalie": "Consentement et retrait du consentement",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Les États membres veillent à ce qu’une opération de paiement ne soit réputée autorisée que si le payeur a donné son consentement à l’exécution de l’opération de paiement. Une opération de paiement peut être autorisée par le payeur avant ou, si le payeur et le prestataire de services de paiement en ont convenu ainsi, après son exécution."
+   },
+   {
+    "nr": "2",
+    "text": "Le consentement à l’exécution d’une opération de paiement ou d’une série d’opérations de paiement est donné sous la forme convenue entre le payeur et le prestataire de services de paiement. Le consentement à l’exécution d’une opération de paiement peut aussi être donné par l’intermédiaire du bénéficiaire ou du prestataire de services d’initiation de paiement.\nEn l’absence de consentement, l’opération de paiement est réputée non autorisée."
+   },
+   {
+    "nr": "3",
+    "text": "Le consentement peut être retiré par le payeur à tout moment, mais pas après le moment d’irrévocabilité conformément à l’article 80. Le consentement à l’exécution d’une série d’opérations de paiement peut aussi être retiré, auquel cas toute opération de paiement postérieure est réputée non autorisée."
+   },
+   {
+    "nr": "4",
+    "text": "La procédure de consentement fait l’objet d’un accord entre le payeur et le ou les prestataires de services de paiement concernés.\n<div"
+   }
+  ],
+  "datei": "http://publications.europa.eu/resource/celex/02015L2366-20250117",
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß)."
+ },
+ "eu_auslegung_psd2": {
+  "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
+  "abgerufen_am": "2026-12-02T11:25:54.095Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "urteile": [
+   {
+    "celex": "62022CJ0661",
+    "ecli": "ECLI:EU:C:2024:148",
+    "datum": "2024-02-22",
+    "rechtssache": "C-661/22",
+    "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62022CJ0661"
+   },
+   {
+    "celex": "62020CJ0484",
+    "ecli": "ECLI:EU:C:2021:975",
+    "datum": "2021-12-02",
+    "rechtssache": "C-484/20",
+    "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62020CJ0484"
+   },
+   {
+    "celex": "62019CJ0287",
+    "ecli": "ECLI:EU:C:2020:897",
+    "datum": "2020-11-11",
+    "rechtssache": "C-287/19",
+    "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287"
+   },
+   {
+    "celex": "62018CJ0778",
+    "ecli": "ECLI:EU:C:2020:831",
+    "datum": "2020-10-15",
+    "rechtssache": "C-778/18",
+    "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62018CJ0778"
+   },
+   {
+    "celex": "62016CJ0643",
+    "ecli": "ECLI:EU:C:2018:67",
+    "datum": "2018-02-07",
+    "rechtssache": "C-643/16",
+    "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62016CJ0643"
+   }
+  ]
+ },
+ "eu_urteil_c287_19": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
+  "abgerufen_am": "2026-12-02T11:25:55.241Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "celex": "62019CJ0287",
+  "rechtssache": "C-287/19",
+  "kopf": "URTEIL DES GERICHTSHOFS (Erste Kammer)\n11. November 2020 (\n*1\n)\n„Vorlage zur Vorabentscheidung – Verbraucherschutz – Richtlinie (EU) 2015/2366 – Zahlungsdienste im Binnenmarkt – Art. 4 Nr. 14 – Begriff ‚Zahlungsinstrument‘ – Personalisierte multifunktionale Bankkarten – Nahfeldkommunikationsfunktion (NFC) – Art. 52 Nr. 6 Buchst. a und Art. 54 Abs. 1 – Dem Nutzer zu übermittelnde Informationen – Änderungen der Bedingungen eines Rahmenvertrags – Stillschweigende Zustimmung – Art. 63 Abs. 1 Buchst. a und b – Mit Zahlungsdiensten verbundene Rechte und Pflichten – Ausnahme für Kleinbetragszahlungsinstrumente – Tatbestandsmerkmale – Zahlungsinstrument, das nicht gesperrt werden kann – Zahlungsinstrument, das anonym genutzt wird – Zeitliche Begrenzung der Wirkungen des Urteils“\nIn der Rechtssache C-287/19\nbetreffend ein Vorabentscheidungsersuchen nach Art. 267 AEUV, eingereicht vom Obersten Gerichtshof (Österreich) mit Entscheidung vom 25. Januar 2019, beim Gerichtshof eingegangen am 5. April 2019, in dem Verfahren\nDenizBank AG\ngegen\nVerein für Konsumenteninformation\nerlässt\nDER GERICHTSHOF (Erste Kammer)\nunter Mitwirkung des Kammerpräsidenten J.-C. Bonichot, des Richters L. Bay Larsen, der Richterin C. Toader sowie der Richter M. Safjan und N. Jääskinen (Berichterstatter),\nGeneralanwalt: M. Campos Sánchez-Bordona,\nKanzler: M. Krausenböck, Verwaltungsrätin,\naufgrund des schriftlichen Verfahrens und auf die mündliche Verhandlung vom 13. Februar 2020,\nunter Berücksichtigung der Erklär",
+  "tenor": "für Recht erkannt:\n1.\nArt. 52 Nr. 6 Buchst. a in Verbindung mit Art. 54 Abs. 1 der Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates vom 25. November 2015 über Zahlungsdienste im Binnenmarkt, zur Änderung der Richtlinien 2002/65/EG, 2009/110/EG und 2013/36/EU und der Verordnung (EU) Nr. 1093/2010 sowie zur Aufhebung der Richtlinie 2007/64/EG ist dahin auszulegen, dass er die Informationen und Vertragsbedingungen bestimmt, die von einem Zahlungsdienstleister mitzuteilen sind, der mit dem Nutzer seiner Dienste gemäß den in diesen Bestimmungen vorgesehenen Modalitäten eine Vermutung der Zustimmung zur Änderung des zwischen ihnen geschlossenen Rahmenvertrags vereinbaren möchte, dass er aber keine Beschränkungen hinsichtlich der Eigenschaft des Nutzers oder der Art der Vertragsbedingungen, die Gegenstand einer solchen Vereinbarung sein können, festlegt; hiervon unberührt bleibt jedoch, wenn es sich bei dem Nutzer um einen Verbraucher handelt, die Möglichkeit der Prüfung, ob diese Klauseln im Licht der Bestimmungen der Richtlinie 93/13/EWG des Rates vom 5. April 1993 über missbräuchliche Klauseln in Verbraucherverträgen missbräuchlich sind.\n2.\nArt. 4 Nr. 14 der Richtlinie 2015/2366 ist dahin auszulegen, dass es sich bei der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte, mit der Kleinbetragszahlungen zulasten des verknüpften Kundenkontos getätigt werden können, um ein „Zahlungsinstrument“ im Sinne dieser Bestimmung handelt.\n3.\nArt. 63 Abs. 1 Buchst. b der Richtlinie 2015/2366 ist dahin auszulegen, dass eine kontaktlose Kleinbetragszahlung unter Verwendung der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte als „anonyme“ Nutzung des fraglichen Zahlungsinstruments im Sinne dieser Ausnahmeregelung anzusehen ist.\n4.\nArt. 63 Abs. 1 Buchst. a der Richtlinie 2015/2366 ist dahin auszulegen, dass sich ein Zahlungsdienstleister, der sich auf die in dieser Bestimmung enthaltene Ausnahmeregelung berufen möchte, nicht darauf beschränken kann, zu behaupten, das betreffende Zahlungsinstrument könne nicht gesperrt oder seine weitere Nutzung nicht verhindert werden, obwohl dies nach dem objektiven Stand der Technik nicht nachweislich unmöglich ist.\nBonichot\nBay Larsen\nToader\nSafjan\nJääskinen\nVerkündet in öffentlicher Sitzung in Luxemburg am 11. November 2020.\nDer Kanzler\nA. Calot Escobar\nDer Präsident der Ersten Kammer\nJ.-C. Bonichot\n(\n*1\n) Verfahrenssprache: Deutsch.",
+  "volltext": "URTEIL DES GERICHTSHOFS (Erste Kammer)\n11. November 2020 (\n*1\n)\n„Vorlage zur Vorabentscheidung – Verbraucherschutz – Richtlinie (EU) 2015/2366 – Zahlungsdienste im Binnenmarkt – Art. 4 Nr. 14 – Begriff ‚Zahlungsinstrument‘ – Personalisierte multifunktionale Bankkarten – Nahfeldkommunikationsfunktion (NFC) – Art. 52 Nr. 6 Buchst. a und Art. 54 Abs. 1 – Dem Nutzer zu übermittelnde Informationen – Änderungen der Bedingungen eines Rahmenvertrags – Stillschweigende Zustimmung – Art. 63 Abs. 1 Buchst. a und b – Mit Zahlungsdiensten verbundene Rechte und Pflichten – Ausnahme für Kleinbetragszahlungsinstrumente – Tatbestandsmerkmale – Zahlungsinstrument, das nicht gesperrt werden kann – Zahlungsinstrument, das anonym genutzt wird – Zeitliche Begrenzung der Wirkungen des Urteils“\nIn der Rechtssache C-287/19\nbetreffend ein Vorabentscheidungsersuchen nach Art. 267 AEUV, eingereicht vom Obersten Gerichtshof (Österreich) mit Entscheidung vom 25. Januar 2019, beim Gerichtshof eingegangen am 5. April 2019, in dem Verfahren\nDenizBank AG\ngegen\nVerein für Konsumenteninformation\nerlässt\nDER GERICHTSHOF (Erste Kammer)\nunter Mitwirkung des Kammerpräsidenten J.-C. Bonichot, des Richters L. Bay Larsen, der Richterin C. Toader sowie der Richter M. Safjan und N. Jääskinen (Berichterstatter),\nGeneralanwalt: M. Campos Sánchez-Bordona,\nKanzler: M. Krausenböck, Verwaltungsrätin,\naufgrund des schriftlichen Verfahrens und auf die mündliche Verhandlung vom 13. Februar 2020,\nunter Berücksichtigung der Erklärungen\n–\nder DenizBank AG, vertreten durch die Rechtsanwälte G. Ganzger und A. Egger,\n–\ndes Vereins für Konsumenteninformation, vertreten durch Rechtsanwalt S. Langer,\n–\nder tschechischen Regierung, vertreten durch M. Smolek, J. Vláčil und S. Šindelková als Bevollmächtigte,\n–\nder portugiesischen Regierung, vertreten durch L. Inez Fernandes, P. Barros da Costa, S. Jaulino und G. Fonseca als Bevollmächtigte,\n–\nder Europäischen Kommission, vertreten durch G. Braun, T. Scharf und H. Tserepa-Lacombe a",
+  "volltext_laenge": 81106,
+  "weiter_ab": 2000,
+  "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
+  "quellenangabe": "Quelle: Amt für Veröffentlichungen der EU (CELLAR). Massgeblich ist die in der Sammlung der Rechtsprechung veröffentlichte Fassung."
+ },
+ "de_bgb_280": {
+  "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
+  "abgerufen_am": "2026-12-02T11:25:57.162Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "DE",
+  "erlass": "Bürgerliches Gesetzbuch",
+  "abkuerzung": "BGB",
+  "stand_der_fassung": "2026-11-20",
+  "artikel": "§ 280",
+  "marginalie": "Schadensersatz wegen Pflichtverletzung",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Verletzt der Schuldner eine Pflicht aus dem Schuldverhältnis, so kann der Gläubiger Ersatz des hierdurch entstehenden Schadens verlangen. Dies gilt nicht, wenn der Schuldner die Pflichtverletzung nicht zu vertreten hat."
+   }
+  ],
+  "datei": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+  "hinweis": "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt."
+ },
+ "de_bgb_675u": {
+  "quelle": "https://www.gesetze-im-internet.de/bgb/__675u.html",
+  "abgerufen_am": "2026-12-02T11:25:57.162Z",
+  "aus_cache": true,
+  "verifiziert": true,
+  "rechtsordnung": "DE",
+  "erlass": "Bürgerliches Gesetzbuch",
+  "abkuerzung": "BGB",
+  "stand_der_fassung": "2026-11-20",
+  "artikel": "§ 675u",
+  "marginalie": "Haftung des Zahlungsdienstleisters für nicht autorisierte Zahlungsvorgänge",
+  "absaetze": [
+   {
+    "nr": "",
+    "text": "Im Fall eines nicht autorisierten Zahlungsvorgangs hat der Zahlungsdienstleister des Zahlers gegen diesen keinen Anspruch auf Erstattung seiner Aufwendungen. Er ist verpflichtet, dem Zahler den Zahlungsbetrag unverzüglich zu erstatten und, sofern der Betrag einem Zahlungskonto belastet worden ist, dieses Zahlungskonto wieder auf den Stand zu bringen, auf dem es sich ohne die Belastung durch den nicht autorisierten Zahlungsvorgang befunden hätte. Diese Verpflichtung ist unverzüglich, spätestens jedoch bis zum Ende des Geschäftstags zu erfüllen, der auf den Tag folgt, an welchem dem Zahlungsdienstleister angezeigt wurde, dass der Zahlungsvorgang nicht autorisiert ist, oder er auf andere Weise davon Kenntnis erhalten hat. Hat der Zahlungsdienstleister einer zuständigen Behörde berechtigte Gründe für den Verdacht, dass ein betrügerisches Verhalten des Zahlers vorliegt, schriftlich mitgeteilt, hat der Zahlungsdienstleister seine Verpflichtung aus Satz 2 unverzüglich zu prüfen und zu erfüllen, wenn sich der Betrugsverdacht nicht bestätigt. Wurde der Zahlungsvorgang über einen Zahlungsauslösedienstleister ausgelöst, so treffen die Pflichten aus den Sätzen 2 bis 4 den kontoführenden Zahlungsdienstleister."
+   }
+  ],
+  "datei": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+  "hinweis": "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt."
+ },
+ "de_zag_10": {
+  "quelle": "https://www.gesetze-im-internet.de/zag_2018/__10.html",
+  "abgerufen_am": "2026-12-02T11:25:57.375Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "DE",
+  "erlass": "Gesetz über die Beaufsichtigung von Zahlungsdiensten",
+  "abkuerzung": "ZAG",
+  "stand_der_fassung": "2026-07-02",
+  "artikel": "§ 10",
+  "marginalie": "Erlaubnis für das Erbringen von Zahlungsdiensten; Verordnungsermächtigung",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Wer im Inland gewerbsmäßig oder in einem Umfang, der einen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert, Zahlungsdienste erbringen will, ohne Zahlungsdienstleister im Sinne des § 1 Absatz 1 Satz 1 Nummer 2 bis 5 zu sein, bedarf der schriftlichen oder elektronischen Erlaubnis der Bundesanstalt. Über die Erbringung von Zahlungsdiensten hinaus sind von der Erlaubnis umfasst 1.\ndie Erbringung betrieblicher und eng verbundener Nebendienstleistungen; Nebendienstleistungen sind die Sicherstellung der Ausführung von Zahlungsvorgängen, Devisengeschäfte, Dienstleistungen für die Sicherstellung des Datenschutzes sowie die Datenspeicherung und -verarbeitung und Verwahrungsleistungen, soweit es sich nicht um die Entgegennahme von Einlagen handelt;2.\nder Betrieb von Zahlungssystemen nach Maßgabe des § 57;3.\nGeschäftstätigkeiten, die nicht in der Erbringung von Zahlungsdiensten bestehen, wobei das geltende Unionsrecht und das jeweils maßgebende einzelstaatliche Recht zu berücksichtigen sind."
+   },
+   {
+    "nr": "2",
+    "text": "Der Erlaubnisantrag muss folgende Angaben und Nachweise enthalten: 1.\neine Beschreibung des Geschäftsmodells, aus der insbesondere die Art der beabsichtigten Zahlungsdienste hervorgeht;2.\neinen Geschäftsplan mit einer Budgetplanung für die ersten drei Geschäftsjahre, aus dem hervorgeht, dass der Antragsteller über geeignete und angemessene Systeme, Mittel und Verfahren verfügt, um seine Tätigkeit ordnungsgemäß auszuführen;3.\nden Nachweis, dass der Antragsteller über das erforderliche Anfangskapital nach § 12 Nummer 3 verfügt sowie für Zahlungsauslösedienste und Kontoinformationsdienste den Nachweis über die Absicherung im Haftungsfall unter den Voraussetzungen der §§ 16 und 36;4.\neine Beschreibung der Maßnahmen zur Erfüllung der Sicherungsanforderungen nach § 17;5.\neine Beschreibung der Unternehmenssteuerung und der internen Kontrollmechanismen des Antragstellers einschließlich der Verwaltungs-, Risikomanagement- und Rechnungslegungsverfahren sowie Vereinbarungen über die Nutzung von IKT-Diensten nach der Verordnung (EU) 2022/2554, aus der hervorgeht, dass diese Unternehmenssteuerung, Kontrollmechanismen und Verfahren verhältnismäßig, angemessen, zuverlässig und ausreichend sind;6.\neine Beschreibung der vorhandenen Verfahren für Überwachung, Handhabung und Folgemaßnahmen bei Sicherheitsvorfällen und sicherheitsbezogenen Kundenbeschwerden, einschließlich eines Mechanismus für die Meldung von Vorfällen, der die Meldepflichten nach Kapitel III der Verordnung (EU) 2022/2554 berücksichtigt;7.\neine Beschreibung der vorhandenen Verfahren für die Erfassung, Überwachung, Rückverfolgung sowie Beschränkung des Zugangs zu sensiblen Zahlungsdaten;8.\neine Beschreibung der Vorkehrungen zur Fortführung der Geschäftstätigkeiten, einschließlich klarer Angaben der kritischen Vorgänge, wirksamer IKT-Geschäftsfortführungsleitlinien und ‑pläne, IKT-Reaktions- und -Wiederherstellungspläne sowie eines Verfahrens für regelmäßige Tests der Angemessenheit und Wirksamkeit dieser Pläne nach der Verordnung (EU) 2022/2554;9.\neine Beschreibung der Grundsätze und Definitionen für die Erfassung statistischer Daten über Leistungsfähigkeit, Geschäftsvorgänge und Betrugsfälle;10.\neine Beschreibung der Sicherheitsstrategie, einschließlich einer detaillierten Risikobewertung der erbrachten Zahlungsdienste und eine Beschreibung von Sicherheitskontroll- und Risikominderungsmaßnahmen zur Gewährleistung eines angemessenen Schutzes der Zahlungsdienstnutzer vor den festgestellten Risiken, einschließlich Betrug und illegaler Verwendung sensibler und personenbezogener Daten;11.\neine Beschreibung der internen Kontrollmechanismen, die der Antragsteller eingeführt hat, um die Anforderungen der §§ 27 und 53 zu erfüllen;12.\neine Darstellung des organisatorischen Aufbaus des Antragstellers, gegebenenfalls einschließlich einer Beschreibung der geplanten Inanspruchnahme von Agenten und Zweigniederlassungen und von deren Überprüfungen vor Ort oder von außerhalb ihres Standorts erfolgenden Überprüfungen, zu deren mindestens jährlicher Durchführung der Antragsteller sich verpflichtet, sowie einer Darstellung der Auslagerungsvereinbarungen und eine Beschreibung der Art und Weise seiner Teilnahme an einem nationalen oder internationalen Zahlungssystem;13.\ndie Namen der Inhaber einer bedeutenden Beteiligung, die Höhe ihrer Beteiligung sowie den Nachweis, dass sie den im Interesse der Gewährleistung einer soliden und umsichtigen Führung des Antragstellers zu stellenden Ansprüchen genügen; § 2c Absatz 1 Satz 4 des Kreditwesengesetzes gilt entsprechend;14.\ndie Namen der Geschäftsleiter und, soweit es sich um Unternehmen handelt, die neben der Erbringung von Zahlungsdiensten anderen Geschäftsaktivitäten nachgehen, der für die Führung der Zahlungsdienstgeschäfte des Antragstellers verantwortlichen Personen;15.\ngegebenenfalls die Namen der Abschlussprüfer des Jahresabschlusses und des Konzernabschlusses;16.\ndie Rechtsform und die Satzung oder den Gesellschaftsvertrag des Antragstellers;17.\ndie Anschrift der Hauptverwaltung oder des Sitzes des Antragstellers.Mit den Unterlagen nach Satz 1 Nummer 4 bis 6 und 12 hat der Antragsteller eine Beschreibung seiner Prüfmodalitäten und seiner organisatorischen Vorkehrungen für das Ergreifen aller angemessenen Maßnahmen zum Schutz der Interessen seiner Nutzer und zur Gewährleistung der Kontinuität und Verlässlichkeit der von ihm erbrachten Zahlungsdienste vorzulegen. In der Beschreibung der Sicherheitsstrategie gemäß Satz 1 Nummer 10 ist anzugeben, auf welche Weise durch diese Maßnahmen ein hohes Maß an technischer Sicherheit und Datenschutz gewährleistet wird; das gilt auch für Software und IT-Systeme, die der Antragsteller oder die Unternehmen verwenden, an die der Antragsteller alle oder einen Teil seiner Tätigkeiten auslagert. Der Antrag muss den Nachweis enthalten, dass die in Satz 1 Nummer 14 genannten Personen zuverlässig sind und über angemessene theoretische und praktische Kenntnisse und Fähigkeiten, einschließlich Leitungserfahrung, zur Erbringung von Zahlungsdiensten verfügen. Der Antragsteller hat mindestens zwei Geschäftsleiter zu bestellen; bei Unternehmen mit geringer Größe genügt ein Geschäftsleiter. Die Bundesanstalt kann im Einzelfall zu den Angaben nach den Sätzen 1 bis 5 nähere Angaben und Nachweise verlangen, soweit dies erforderlich erscheint, um ihren gesetzlichen Auftrag zu erfüllen."
+   },
+   {
+    "nr": "3",
+    "text": "Die Bundesanstalt teilt dem Antragsteller binnen drei Monaten nach Eingang des Antrags oder bei Unvollständigkeit des Antrags binnen drei Monaten nach Übermittlung aller für die Entscheidung erforderlichen Angaben mit, ob die Erlaubnis erteilt oder versagt wird. Liegen innerhalb von zwölf Monaten ab Eingang des Antrags bei der Bundesanstalt trotz Aufforderung der Bundesanstalt, den Antrag innerhalb eines Monats zu vervollständigen, keine ausreichenden Angaben oder Unterlagen vor, die es der Bundesanstalt ermöglichen, über den Antrag zu befinden, so ist der Antrag abzulehnen."
+   },
+   {
+    "nr": "4",
+    "text": "Die Bundesanstalt kann die Erlaubnis unter Auflagen erteilen, die sich im Rahmen des mit diesem Gesetz verfolgten Zweckes halten müssen. Sie kann im Rahmen dieses Zweckes die Erlaubnis auch auf einzelne Zahlungsdienste beschränken. Geht das Zahlungsinstitut zugleich anderen Geschäftstätigkeiten nach, kann die Bundesanstalt ihm auferlegen, dass es diese Geschäfte abzuspalten oder ein eigenes Unternehmen für das Zahlungsdienstgeschäft zu gründen hat, wenn diese Geschäfte die finanzielle Solidität des Zahlungsinstituts oder die Prüfungsmöglichkeiten beeinträchtigen oder beeinträchtigen könnten."
+   },
+   {
+    "nr": "5",
+    "text": "Das Zahlungsinstitut hat der Bundesanstalt unverzüglich jede materiell und strukturell wesentliche Änderung der tatsächlichen oder rechtlichen Verhältnisse mitzuteilen, soweit sie die Richtigkeit der nach Absatz 2 vorgelegten Angaben und Nachweise betreffen."
+   },
+   {
+    "nr": "6",
+    "text": "Die Bundesanstalt hat die Erteilung der Erlaubnis im Bundesanzeiger bekannt zu machen."
+   },
+   {
+    "nr": "7",
+    "text": "Soweit für das Erbringen von Zahlungsdiensten eine Erlaubnis nach Absatz 1 erforderlich ist, dürfen Eintragungen in öffentliche Register nur vorgenommen werden, wenn dem Registergericht die Erlaubnis nachgewiesen ist."
+   },
+   {
+    "nr": "8",
+    "text": "Das Bundesministerium der Finanzen wird ermächtigt, durch Rechtsverordnung, die nicht der Zustimmung des Bundesrates bedarf, im Benehmen mit der Deutschen Bundesbank nähere Bestimmungen über Art, Umfang und Form der nach dieser Vorschrift vorgesehenen Antragsunterlagen zu erlassen. Das Bundesministerium der Finanzen kann die Ermächtigung durch Rechtsverordnung auf die Bundesanstalt mit der Maßgabe übertragen, dass die Rechtsverordnung im Einvernehmen mit der Deutschen Bundesbank ergeht. Vor Erlass der Rechtsverordnung sind die Spitzenverbände der Institute anzuhören. Das Bundesamt für Sicherheit in der Informationstechnik ist anzuhören, soweit die Sicherheit informationstechnischer Systeme betroffen ist."
+   },
+   {
+    "nr": "9",
+    "text": "Die Absätze 1 bis 7 finden auch dann Anwendung, wenn im Zuge einer Umwandlung nach § 305, § 320 oder § 333 des Umwandlungsgesetzes eine juristische Person, die nach Absatz 1 erlaubnispflichtige Geschäfte betreibt, ihren juristischen Sitz vom Ausland ins Inland verlegt."
+   }
+  ],
+  "datei": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+  "hinweis": "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt."
+ },
+ "de_bgb_9999": {
+  "quelle": "https://www.gesetze-im-internet.de",
+  "abgerufen_am": "2026-12-02T11:25:57.396Z",
+  "aus_cache": false,
+  "verifiziert": false,
+  "fehler": "§ 9999 BGB existiert in der geltenden Fassung nicht.",
+  "rechtsordnung": "DE"
+ },
+ "at_abgb_1295": {
+  "quelle": "https://www.ris.bka.gv.at/eli/jgs/1811/946/P1295/NOR12019037",
+  "abgerufen_am": "2026-12-02T11:25:57.713Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "AT",
+  "erlass": "Allgemeines bürgerliches Gesetzbuch",
+  "abkuerzung": "ABGB",
+  "stand_der_fassung": "1917-01-01",
+  "artikel": "§ 1295",
+  "marginalie": "Von der Verbindlichkeit zum Schadenersatze: › 1) von dem Schaden aus Verschulden;",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Jedermann ist berechtigt, von dem Beschädiger den Ersatz des Schadens, welchen dieser ihm aus Verschulden zugefügt hat, zu fordern; der Schaden mag durch Übertretung einer Vertragspflicht oder ohne Beziehung auf einen Vertrag verursacht worden sein."
+   },
+   {
+    "nr": "2",
+    "text": "Auch wer in einer gegen die guten Sitten verstoßenden Weise absichtlich Schaden zufügt, ist dafür verantwortlich, jedoch falls dies in Ausübung eines Rechtes geschah, nur dann, wenn die Ausübung des Rechtes offenbar den Zweck hatte, den anderen zu schädigen."
+   }
+  ],
+  "datei": "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019037/NOR12019037.xml"
+ },
+ "at_zadig_56": {
+  "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P56/NOR40201199",
+  "abgerufen_am": "2026-12-02T11:25:58.672Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "AT",
+  "erlass": "Zahlungsdienstegesetz 2018",
+  "abkuerzung": "ZaDiG 2018",
+  "stand_der_fassung": "2018-06-01",
+  "artikel": "§ 56",
+  "marginalie": "Entgelte",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Ein Zahlungsdienstleister darf einem Zahlungsdienstnutzer für die Erfüllung der Informationspflichten oder für Berichtigungs- und Schutzmaßnahmen nach diesem Hauptstück keine Entgelte in Rechnung stellen. Nur für folgende Leistungen dürfen vom Zahlungsdienstleister Entgelte verlangt werden:"
+   },
+   {
+    "nr": "2",
+    "text": "Bei Zahlungsvorgängen innerhalb der Union, bei denen sowohl der Zahlungsdienstleister des Zahlers als auch der des Zahlungsempfängers in der Union ansässig sind, haben Zahlungsempfänger und Zahler die von ihrem jeweiligen Zahlungsdienstleister erhobenen Entgelte zu tragen. Dies gilt auch, wenn nur ein einziger Zahlungsdienstleister an dem Zahlungsvorgang beteiligt und dieser in der Union ansässig ist."
+   },
+   {
+    "nr": "3",
+    "text": "Der Zahlungsdienstleister darf dem Zahlungsempfänger nicht verwehren, dem Zahler für die Nutzung eines bestimmten Zahlungsinstruments eine Ermäßigung anzubieten oder ihm anderweitig einen Anreiz zur Nutzung dieses Instruments zu geben. Die Erhebung von Entgelten durch den Zahlungsempfänger im Falle der Nutzung eines bestimmten Zahlungsinstrumentes ist unzulässig."
+   },
+   {
+    "nr": "4",
+    "text": "Entgelte für die Erbringung von Zahlungsdiensten oder im Zusammenhang mit dem Rahmenvertrag dürfen nur verrechnet werden, wenn sie vorher gemäß § 41 Abs. 1 Z 3 oder § 48 Abs. 1 Z 3 lit. a wirksam vereinbart worden sind."
+   }
+  ],
+  "datei": "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40201199/NOR40201199.xml"
  }
 }

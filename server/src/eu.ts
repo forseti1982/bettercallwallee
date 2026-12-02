@@ -1,0 +1,189 @@
+// EU-Recht aus CELLAR, dem Datenspeicher des Amts für Veröffentlichungen der EU.
+// - Metadaten über SPARQL: https://publications.europa.eu/webapi/rdf/sparql
+// - Texte über die CELEX-Nummer: http://publications.europa.eu/resource/celex/<CELEX>
+// EUR-Lex selbst blockt maschinelle Abrufe (Bot-Schutz); er wird nicht umgangen.
+// Amtliche EU-Texte schreiben «ß»; der Wortlaut bleibt unverändert.
+
+import { zuText } from "./akn.ts";
+import { gecacht, TTL_GESETZ, TTL_URTEIL } from "./cache.ts";
+import { QuellenFehler, type Abrufer } from "./http.ts";
+
+export const CELLAR_SPARQL = "https://publications.europa.eu/webapi/rdf/sparql";
+const CELLAR_CELEX = "http://publications.europa.eu/resource/celex/";
+const SPRACHE = { de: "deu", fr: "fra", it: "ita", en: "eng" } as const;
+export type EuSprache = keyof typeof SPRACHE;
+
+/** Gebräuchliche Kurzbezeichnungen. Jede CELEX ist am 02.12.2026 an CELLAR geprüft. */
+export const EU_KURZ: Record<string, string> = {
+  DSGVO: "32016R0679", GDPR: "32016R0679", RGPD: "32016R0679",
+  PSD2: "32015L2366",
+};
+
+/** «DSGVO», «32016R0679», «Verordnung (EU) 2016/679», «Richtlinie (EU) 2015/2366», «VO 2016/679» → CELEX */
+export function celexAus(eingabe: string): string {
+  const e = eingabe.trim();
+  if (EU_KURZ[e.toUpperCase()]) return EU_KURZ[e.toUpperCase()];
+  if (/^[0-9][0-9]{4}[A-Z]{1,2}[0-9]{4}(-\d{8})?$/.test(e)) return e;
+  const m = /(Verordnung|VO|Regulation|Règlement|Richtlinie|RL|Directive|Beschluss|Decision|Décision)\s*(?:\((?:EU|EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{4})\/(\d{1,4})/i.exec(e)
+    ?? /(Verordnung|VO|Regulation|Règlement|Richtlinie|RL|Directive|Beschluss|Decision|Décision)\s*(?:\((?:EU|EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{1,4})\/(\d{4})/i.exec(e);
+  if (m) {
+    const typ = /^(Verordnung|VO|Regulation|Règlement)$/i.test(m[1]) ? "R" : /^(Richtlinie|RL|Directive)$/i.test(m[1]) ? "L" : "D";
+    // Seit 2015 Jahr/Nummer, früher Nummer/Jahr (z. B. Richtlinie 95/46/EG ist hier nicht abgedeckt)
+    const [jahr, nr] = m[2].length === 4 ? [m[2], m[3]] : [m[3], m[2]];
+    return `3${jahr}${typ}${nr.padStart(4, "0")}`;
+  }
+  throw new Error(`«${eingabe}» ist keine bekannte EU-Bezeichnung. Erwartet z. B. «DSGVO», «32016R0679» oder «Verordnung (EU) 2016/679».`);
+}
+
+type Zeile = Record<string, { value: string }>;
+async function sparql(abruf: Abrufer, abfrage: string): Promise<Zeile[]> {
+  const res = await abruf(CELLAR_SPARQL, {
+    method: "POST",
+    headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" },
+    body: "query=" + encodeURIComponent(`PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n${abfrage}`),
+  });
+  if (res.status !== 200) throw new QuellenFehler(`CELLAR-SPARQL antwortet mit HTTP ${res.status}.`);
+  try {
+    return (JSON.parse(res.text) as { results: { bindings: Zeile[] } }).results.bindings;
+  } catch {
+    throw new QuellenFehler("CELLAR-SPARQL lieferte keine lesbare Antwort.");
+  }
+}
+
+/** Metadaten eines Rechtsakts: in Kraft, neueste konsolidierte Fassung bis zum Stichtag. */
+export async function euRechtsakt(abruf: Abrufer, celex: string, stichtag: string) {
+  if (!/^[0-9A-Z-]+$/.test(celex)) throw new Error("Ungültige CELEX-Nummer.");
+  return gecacht(`eu:akt:${celex}:${stichtag}`, TTL_GESETZ, async () => {
+    const z = await sparql(abruf, `SELECT ?inkraft ?kons ?datum WHERE {
+  ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string .
+  OPTIONAL { ?w cdm:resource_legal_in-force ?inkraft }
+  OPTIONAL { ?c cdm:act_consolidated_consolidates_resource_legal ?w ; cdm:resource_legal_id_celex ?kons ; cdm:act_consolidated_date ?datum .
+             FILTER(?datum <= "${stichtag}"^^xsd:date)
+             # Nur Fassungen genau dieses Akts (32016R0679 → 02016R0679-…); CELLAR verknüpft
+             # sonst z. B. die DSGVO mit konsolidierten Fassungen der aufgehobenen Richtlinie 95/46.
+             FILTER(STRSTARTS(STR(?kons), "0${celex.slice(1)}-")) }
+} ORDER BY DESC(?datum) LIMIT 1`);
+    if (z.length === 0) throw new Error(`Rechtsakt CELEX ${celex} ist in CELLAR nicht bekannt.`);
+    return {
+      celex,
+      in_kraft: z[0].inkraft ? z[0].inkraft.value === "1" || z[0].inkraft.value === "true" : null,
+      konsolidiert: z[0].kons?.value ?? null,
+      stand: z[0].datum?.value ?? null,
+    };
+  });
+}
+
+/** Dokument über CELLAR holen (XHTML in der gewünschten Sprache). */
+async function dokument(abruf: Abrufer, celex: string, sprache: EuSprache, ttl: number): Promise<{ wert: string; abgerufen_am: string; aus_cache: boolean }> {
+  return gecacht(`eu:doc:${celex}:${sprache}`, ttl, async () => {
+    const res = await abruf(CELLAR_CELEX + celex, { headers: { Accept: "application/xhtml+xml, text/html;q=0.9", "Accept-Language": SPRACHE[sprache] } });
+    if (res.status === 404) throw new Error(`CELEX ${celex} hat in CELLAR keine Fassung in «${sprache}».`);
+    if (res.status !== 200) throw new QuellenFehler(`CELLAR antwortet mit HTTP ${res.status}.`);
+    return res.text;
+  });
+}
+
+const ARTIKELWORT: Record<EuSprache, string> = { de: "Artikel", fr: "Article", it: "Articolo", en: "Article" };
+
+export function euArtikelHerausschneiden(html: string, artikel: string, sprache: EuSprache = "de") {
+  const id = `art_${artikel.trim().toLowerCase()}`;
+  const start = html.indexOf(`id="${id}"`);
+  if (start < 0) return null;
+  const naechster = html.slice(start + id.length + 4).search(/class="eli-subdivision" id="art_|id="anx_|class="eli-container"/);
+  const block = html.slice(start, naechster < 0 ? undefined : start + id.length + 4 + naechster);
+  const titel = /class="(?:oj-sti-art|stitle-article-norm)"[^>]*>([\s\S]*?)<\/p>/.exec(block)?.[1];
+  const ohneTitel = block.replace(/<p[^>]*class="(?:oj-ti-art|title-article-norm)"[\s\S]*?<\/p>/, "").replace(/<div class="eli-title"[\s\S]*?<\/div>/, "");
+  const text = zuText(ohneTitel.replace(/^[^>]*>/, "").replace(/<\/(p|div)>/g, "\n"))
+    .replace(/[►▼◄][A-Z]?\d*/g, "")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n\s*\n+/g, "\n")
+    .trim();
+  // Absätze: «(1) …» (de) oder eine Zeile nur mit «1.» bzw. «(1)» (fr, it, konsolidiert)
+  const absaetze: { nr: string; text: string }[] = [];
+  for (const zeile of text.split("\n").map((z) => z.trim()).filter(Boolean)) {
+    const m = /^\((\d+[a-z]?)\)\s*(.*)$/.exec(zeile) ?? /^(\d+[a-z]?)\.$/.exec(zeile)?.concat("") as RegExpExecArray | null;
+    if (m) absaetze.push({ nr: m[1], text: m[2] });
+    else if (absaetze.length) absaetze[absaetze.length - 1].text = (absaetze[absaetze.length - 1].text + "\n" + zeile).trim();
+    else absaetze.push({ nr: "", text: zeile });
+  }
+  return { nummer: `${ARTIKELWORT[sprache]} ${artikel}`, marginalie: titel ? zuText(titel) : null, absaetze };
+}
+
+export async function euArtikelHolen(abruf: Abrufer, akt: string, artikel: string, sprache: EuSprache, stichtag: string, absatz?: string) {
+  const basis = celexAus(akt);
+  const meta = await euRechtsakt(abruf, basis.replace(/-\d{8}$/, ""), stichtag);
+  const celex = /-\d{8}$/.test(basis) ? basis : meta.wert.konsolidiert ?? basis;
+  const doc = await dokument(abruf, celex, sprache, TTL_GESETZ);
+  const art = euArtikelHerausschneiden(doc.wert, artikel, sprache);
+  if (!art) throw new Error(`Artikel ${artikel} existiert in CELEX ${celex} nicht.`);
+  if (absatz) {
+    const a = art.absaetze.filter((x) => x.nr === absatz);
+    if (!a.length) throw new Error(`Artikel ${artikel} (CELEX ${celex}) hat keinen Absatz ${absatz}.`);
+    art.absaetze = a;
+  }
+  return {
+    abgerufen_am: doc.abgerufen_am, aus_cache: doc.aus_cache,
+    wert: {
+      celex, basis_celex: meta.wert.celex, in_kraft: meta.wert.in_kraft,
+      fassung: celex === meta.wert.celex ? "Amtsblatt (keine konsolidierte Fassung bis Stichtag)" : `konsolidiert, Stand ${meta.wert.stand}`,
+      artikel: art,
+      // Link zum Lesen im Browser (EUR-Lex); der Abruf selbst lief über CELLAR
+      link: `https://eur-lex.europa.eu/legal-content/${sprache.toUpperCase()}/TXT/?uri=CELEX:${celex}`,
+      datei: CELLAR_CELEX + celex,
+    },
+  };
+}
+
+/** EuGH-Urteile, die einen Rechtsakt auslegen (laut CELLAR-Metadaten). */
+export async function euRechtsprechungZu(abruf: Abrufer, akt: string) {
+  const celex = celexAus(akt).replace(/-\d{8}$/, "");
+  return gecacht(`eu:auslegung:${celex}`, TTL_URTEIL, async () => {
+    const z = await sparql(abruf, `SELECT DISTINCT ?celex ?ecli ?datum WHERE {
+  ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string .
+  ?c cdm:case-law_interpretes_resource_legal ?w ; cdm:resource_legal_id_celex ?celex .
+  OPTIONAL { ?c cdm:case-law_ecli ?ecli } OPTIONAL { ?c cdm:work_date_document ?datum }
+} ORDER BY DESC(?datum) LIMIT 20`);
+    return z.map((r) => ({
+      celex: r.celex.value, ecli: r.ecli?.value ?? null, datum: r.datum?.value ?? null,
+      rechtssache: rechtssacheAus(r.celex.value),
+      link: `https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:${r.celex.value}`,
+    }));
+  });
+}
+
+/** 62019CJ0287 → C-287/19 (Gerichtshof), 62019TJ0012 → T-12/19 (Gericht) */
+export function rechtssacheAus(celex: string): string | null {
+  const m = /^6(\d{4})(CJ|TJ|CC|CO|TO)(\d{4})$/.exec(celex);
+  if (!m) return null;
+  return `${m[2].startsWith("T") ? "T" : "C"}-${parseInt(m[3], 10)}/${m[1].slice(2)}`;
+}
+
+/** «C-287/19» oder «ECLI:EU:C:2020:897» oder CELEX → CELEX des Urteils */
+export function urteilCelex(eingabe: string): string {
+  const e = eingabe.trim();
+  if (/^6\d{4}[A-Z]{2}\d{4}$/.test(e)) return e;
+  const m = /^([CT])\s*-\s*(\d{1,4})\/(\d{2})$/i.exec(e);
+  if (m) {
+    const jahr = (parseInt(m[3], 10) > 50 ? "19" : "20") + m[3];
+    return `6${jahr}${m[1].toUpperCase()}J${m[2].padStart(4, "0")}`;
+  }
+  throw new Error(`«${eingabe}» ist keine Rechtssache wie «C-287/19» und keine CELEX wie «62019CJ0287». ECLI bitte über eu_rechtsprechung suchen.`);
+}
+
+export async function euUrteilHolen(abruf: Abrufer, eingabe: string, sprache: EuSprache, ab = 0, max = 20000) {
+  const celex = urteilCelex(eingabe);
+  const doc = await dokument(abruf, celex, sprache, TTL_URTEIL);
+  const text = zuText(doc.wert.replace(/<(script|style|head)\b[\s\S]*?<\/\1>/gi, "").replace(/<\/(p|div|tr|li|h\d)>/gi, "\n")).replace(/\n\s*\n+/g, "\n");
+  const tenor = text.search(/(für Recht erkannt|déclare et arrête|dichiara e statuisce|hereby rules)/i);
+  return {
+    abgerufen_am: doc.abgerufen_am, aus_cache: doc.aus_cache,
+    wert: {
+      celex, rechtssache: rechtssacheAus(celex),
+      kopf: text.slice(0, 1500),
+      tenor: tenor >= 0 ? text.slice(tenor, tenor + 3000) : null,
+      volltext: text.slice(ab, ab + max), volltext_laenge: text.length, weiter_ab: ab + max < text.length ? ab + max : null,
+      link: `https://eur-lex.europa.eu/legal-content/${sprache.toUpperCase()}/TXT/?uri=CELEX:${celex}`,
+      quellenangabe: "Quelle: Amt für Veröffentlichungen der EU (CELLAR). Massgeblich ist die in der Sammlung der Rechtsprechung veröffentlichte Fassung.",
+    },
+  };
+}

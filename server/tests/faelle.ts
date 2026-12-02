@@ -4,8 +4,10 @@ import { createHash } from "node:crypto";
 
 export const STICHTAG = "2026-12-02";
 
-export function schluessel(url: string, init?: { method?: string; body?: string }): string {
-  return `${init?.method ?? "GET"} ${url} ${createHash("sha256").update(init?.body ?? "").digest("hex").slice(0, 16)}`;
+export function schluessel(url: string, init?: { method?: string; body?: string; headers?: Record<string, string> }): string {
+  // Die Sprache gehört zum Schlüssel: CELLAR liefert je «Accept-Language» eine andere Fassung.
+  const sprache = init?.headers?.["Accept-Language"] ?? "";
+  return `${init?.method ?? "GET"} ${url} ${sprache} ${createHash("sha256").update(init?.body ?? "").digest("hex").slice(0, 16)}`;
 }
 
 export const FALLE = [
@@ -27,4 +29,17 @@ export const FALLE = [
   { name: "zitat_falsch", werkzeug: "zitat_pruefen", eingabe: { zitat: "Art. OR 100" } },
   { name: "suche_entscheide", werkzeug: "entscheide_suchen", eingabe: { suchbegriffe: "Wegbedingung Haftung grobe Fahrlässigkeit", sammlung: "BGE", anzahl: 5 } },
   { name: "entscheid_225", werkzeug: "entscheid_holen", eingabe: { zitat_oder_nummer: "BGE 145 III 225", max_zeichen: 3000 } },
+  // Ausbau EU, DE, AT
+  { name: "eu_psd2_73_1", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "PSD2", artikel: "73 Abs. 1", stichtag: STICHTAG } },
+  { name: "eu_dsgvo_28", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "DSGVO", artikel: "28", stichtag: STICHTAG } },
+  { name: "eu_dsgvo_999", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "DSGVO", artikel: "999", stichtag: STICHTAG } },
+  { name: "eu_psd2_64_fr", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "Richtlinie (EU) 2015/2366", artikel: "64", sprache: "fr", stichtag: STICHTAG } },
+  { name: "eu_auslegung_psd2", werkzeug: "eu_rechtsprechung", eingabe: { rechtsakt: "PSD2" } },
+  { name: "eu_urteil_c287_19", werkzeug: "eu_urteil_holen", eingabe: { rechtssache: "C-287/19", max_zeichen: 2000 } },
+  { name: "de_bgb_280", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "BGB", artikel: "280 Abs. 1" } },
+  { name: "de_bgb_675u", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "BGB", artikel: "675u" } },
+  { name: "de_zag_10", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "ZAG", artikel: "10" } },
+  { name: "de_bgb_9999", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "BGB", artikel: "9999" } },
+  { name: "at_abgb_1295", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "AT", gesetz: "ABGB", artikel: "1295", stichtag: STICHTAG } },
+  { name: "at_zadig_56", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "AT", gesetz: "ZaDiG", artikel: "56", stichtag: STICHTAG } },
 ] as const;

@@ -1,0 +1,172 @@
+// Nationales Recht ausserhalb der Schweiz, je aus der amtlichen Quelle.
+// DE: gesetze-im-internet.de (Bundesministerium der Justiz), XML je Gesetz.
+// AT: Rechtsinformationssystem des Bundes (RIS), offene Schnittstelle v2.6 (data.bka.gv.at).
+
+import { inflateRawSync } from "node:zlib";
+import { zuText } from "./akn.ts";
+import { gecacht, TTL_GESETZ } from "./cache.ts";
+import { QuellenFehler, type Abrufer } from "./http.ts";
+
+export const AT_API = "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht";
+
+export interface NationalerArtikel {
+  rechtsordnung: "DE" | "AT";
+  erlass: string;
+  abkuerzung: string;
+  stand: string | null;
+  artikel: { nummer: string; marginalie: string | null; absaetze: { nr: string; text: string }[] };
+  link: string;
+  datei: string;
+}
+
+async function json<T>(abruf: Abrufer, url: string, wer: string): Promise<T> {
+  const res = await abruf(url, { headers: { Accept: "application/json" } });
+  if (res.status !== 200) throw new QuellenFehler(`${wer} antwortet mit HTTP ${res.status}.`);
+  try { return JSON.parse(res.text) as T; } catch { throw new QuellenFehler(`${wer} lieferte keine lesbare Antwort.`); }
+}
+
+function nurStichwort(s: string): string {
+  if (!/^[\p{L}\p{N} .\-]{1,40}$/u.test(s)) throw new Error(`«${s}» enthält unzulässige Zeichen.`);
+  return s.trim();
+}
+
+/** «675u», «10», «1319a» */
+function paragraphNr(s: string): string {
+  const m = /^(?:§\s*|Art\.?\s*)?(\d+\s*[a-z]*)$/i.exec(s.trim());
+  if (!m) throw new Error(`Paragrafenangabe «${s}» nicht lesbar. Beispiel: «280», «675u».`);
+  return m[1].replace(/\s+/g, "").toLowerCase();
+}
+
+function absaetzeAus(teile: string[]): { nr: string; text: string }[] {
+  const out: { nr: string; text: string }[] = [];
+  for (const t of teile.map((x) => x.trim()).filter(Boolean)) {
+    const m = /^\((\d+[a-z]?)\)\s*([\s\S]*)$/.exec(t);
+    if (m) out.push({ nr: m[1], text: m[2].trim() });
+    else if (out.length) out[out.length - 1].text += "\n" + t;
+    else out.push({ nr: "", text: t });
+  }
+  return out;
+}
+
+// ---------- Deutschland ----------
+// Quelle: gesetze-im-internet.de (Bundesministerium der Justiz), vollständige Sammlung als XML je Gesetz.
+// Die neue Schnittstelle des Bundes (rechtsinformationen.bund.de) enthielt am 02.12.2026 erst 21 Gesetze.
+
+export const DE_GII = "https://www.gesetze-im-internet.de";
+
+/** Erste Datei aus einem ZIP entpacken (nur «stored» und «deflate»), ohne Zusatzbibliothek. */
+function zipErsteXml(buf: Buffer): string {
+  let o = 0;
+  while (o + 30 <= buf.length && buf.readUInt32LE(o) === 0x04034b50) {
+    const methode = buf.readUInt16LE(o + 8), groesse = buf.readUInt32LE(o + 18);
+    const nameLen = buf.readUInt16LE(o + 26), extraLen = buf.readUInt16LE(o + 28);
+    const name = buf.toString("utf8", o + 30, o + 30 + nameLen);
+    const daten = buf.subarray(o + 30 + nameLen + extraLen, o + 30 + nameLen + extraLen + groesse);
+    if (name.endsWith(".xml")) return (methode === 8 ? inflateRawSync(daten) : daten).toString("utf8");
+    o += 30 + nameLen + extraLen + groesse;
+  }
+  throw new QuellenFehler("ZIP von gesetze-im-internet.de enthält keine XML-Datei.");
+}
+
+async function deVerzeichnis(abruf: Abrufer): Promise<string[]> {
+  const r = await gecacht("de:toc", TTL_GESETZ, async () => {
+    const res = await abruf(`${DE_GII}/gii-toc.xml`);
+    if (res.status !== 200) throw new QuellenFehler(`gesetze-im-internet.de antwortet mit HTTP ${res.status}.`);
+    return [...res.text.matchAll(/gesetze-im-internet\.de\/([^/<]+)\/xml\.zip/g)].map((m) => m[1]);
+  });
+  return r.wert;
+}
+
+export async function deArtikelHolen(abruf: Abrufer, gesetz: string, paragraph: string) {
+  const abk = nurStichwort(gesetz);
+  const nr = paragraphNr(paragraph);
+  const k = abk.toLowerCase().replace(/[\s-]+/g, "_");
+  const kandidaten = (await deVerzeichnis(abruf)).filter((s) => s === k || s.startsWith(k + "_")).slice(0, 4);
+  let gesetzXml: { wert: string; abgerufen_am: string; aus_cache: boolean } | null = null;
+  let slug = "";
+  for (const s of kandidaten) {
+    const x = await gecacht(`de:gii:${s}`, TTL_GESETZ, async () => {
+      const res = await abrufBinär(abruf, `${DE_GII}/${s}/xml.zip`);
+      return zipErsteXml(res);
+    });
+    const jurabk = zuText(/<jurabk>([\s\S]*?)<\/jurabk>/.exec(x.wert)?.[1] ?? "");
+    const amtabk = zuText(/<amtabk>([\s\S]*?)<\/amtabk>/.exec(x.wert)?.[1] ?? "");
+    if ([jurabk, amtabk].some((a) => a.toLowerCase() === abk.toLowerCase())) { gesetzXml = x; slug = s; break; }
+  }
+  if (!gesetzXml) throw new Error(`Kein deutsches Bundesgesetz mit der Abkürzung «${abk}» gefunden.`);
+  const titel = zuText(/<langue>([\s\S]*?)<\/langue>/.exec(gesetzXml.wert)?.[1] ?? abk);
+  const stand = /builddate="(\d{4})(\d{2})(\d{2})/.exec(gesetzXml.wert);
+  let norm: string | null = null;
+  for (const m of gesetzXml.wert.matchAll(/<norm\b[\s\S]*?<\/norm>/g)) {
+    const enbez = zuText(/<enbez>([\s\S]*?)<\/enbez>/.exec(m[0])?.[1] ?? "").replace(/\s+/g, "").toLowerCase();
+    if (enbez === `§${nr}` || enbez === `art${nr}` || enbez === `artikel${nr}`) { norm = m[0]; break; }
+  }
+  if (!norm) throw new Error(`§ ${nr} ${abk} existiert in der geltenden Fassung nicht.`);
+  const nummer = zuText(/<enbez>([\s\S]*?)<\/enbez>/.exec(norm)?.[1] ?? "");
+  const ueberschrift = /<titel[^>]*>([\s\S]*?)<\/titel>/.exec(norm)?.[1];
+  const inhalt = /<Content>([\s\S]*?)<\/Content>/.exec(norm)?.[1] ?? "";
+  const teile = [...inhalt.matchAll(/<P>([\s\S]*?)<\/P>/g)].map((p) => zuText(p[1].replace(/<DD\b/g, "\n<DD").replace(/<\/DT>/g, " </DT>")));
+  const linkNr = nummer.startsWith("§") ? `__${nr}` : `art_${nr}`;
+  return {
+    abgerufen_am: gesetzXml.abgerufen_am, aus_cache: gesetzXml.aus_cache,
+    wert: {
+      rechtsordnung: "DE", erlass: titel, abkuerzung: abk, stand: stand ? `${stand[1]}-${stand[2]}-${stand[3]}` : null,
+      artikel: { nummer, marginalie: ueberschrift ? zuText(ueberschrift) : null, absaetze: absaetzeAus(teile.length ? teile : [zuText(inhalt)]) },
+      link: `${DE_GII}/${slug}/${linkNr}.html`,
+      datei: `${DE_GII}/${slug}/xml.zip`,
+    } satisfies NationalerArtikel,
+  };
+}
+
+/** Binärabruf (ZIP). Der Abrufer liefert Text; für ZIP wird latin1 verlustfrei zurückgewandelt. */
+async function abrufBinär(abruf: Abrufer, url: string): Promise<Buffer> {
+  const res = await abruf(url, { headers: { Accept: "application/zip" }, binaer: true });
+  if (res.status !== 200) throw new QuellenFehler(`gesetze-im-internet.de antwortet mit HTTP ${res.status}.`);
+  return Buffer.from(res.text, "latin1");
+}
+
+// ---------- Österreich ----------
+
+interface RisDoc { Data: { Metadaten: { Allgemein: { DokumentUrl: string }; Bundesrecht: { Kurztitel: string; Eli?: string; BrKons: { Abkuerzung?: string; ArtikelParagraphAnlage?: string; Inkrafttretensdatum?: string; Ausserkrafttretensdatum?: string } } }; Dokumentliste: { ContentReference: { Urls: { ContentUrl: { DataType: string; Url: string }[] } } | { Urls: { ContentUrl: { DataType: string; Url: string }[] } }[] } } }
+
+export async function atArtikelHolen(abruf: Abrufer, gesetz: string, paragraph: string, stichtag: string) {
+  const abk = nurStichwort(gesetz);
+  const nr = paragraphNr(paragraph);
+  const zahl = parseInt(nr, 10);
+  const url = `${AT_API}?Applikation=BrKons&Titel=${encodeURIComponent(abk)}&Abschnitt.Von=${zahl}&Abschnitt.Bis=${zahl}&Abschnitt.Typ=Paragraph&Fassung.FassungVom=${stichtag}`;
+  const such = await gecacht(`at:suche:${url}`, TTL_GESETZ, async () => {
+    const d = await json<{ OgdSearchResult: { OgdDocumentResults?: { OgdDocumentReference?: RisDoc | RisDoc[] } } }>(abruf, url, "RIS");
+    const r = d.OgdSearchResult.OgdDocumentResults?.OgdDocumentReference;
+    return r ? (Array.isArray(r) ? r : [r]) : [];
+  });
+  const norm = (s?: string) => (s ?? "").replace(/\s+/g, "").toLowerCase();
+  const treffer = such.wert.filter((d) => {
+    const b = d.Data.Metadaten.Bundesrecht;
+    return norm(b.BrKons.Abkuerzung).startsWith(norm(abk)) && norm(b.BrKons.ArtikelParagraphAnlage) === `§${nr}`;
+  });
+  if (treffer.length === 0) throw new Error(`§ ${nr} ${abk} wurde im RIS per ${stichtag} nicht gefunden.`);
+  const d = treffer[0];
+  const b = d.Data.Metadaten.Bundesrecht;
+  const cr = d.Data.Dokumentliste.ContentReference;
+  const urls = (Array.isArray(cr) ? cr[0] : cr).Urls.ContentUrl;
+  const xmlUrl = urls.find((u) => u.DataType === "Xml")?.Url;
+  if (!xmlUrl) throw new QuellenFehler("RIS liefert für diesen Paragrafen kein XML.");
+  const xml = await gecacht(`at:xml:${xmlUrl}`, TTL_GESETZ, async () => {
+    const res = await abruf(xmlUrl);
+    if (res.status !== 200) throw new QuellenFehler(`RIS (XML) antwortet mit HTTP ${res.status}.`);
+    return res.text;
+  });
+  const elemente = [...xml.wert.matchAll(/<(ueberschrift|absatz)\b([^>]*ct="text"[^>]*)>([\s\S]*?)<\/\1>/g)];
+  const marginalie = elemente.filter((e) => e[1] === "ueberschrift").map((e) => zuText(e[3])).join(" › ") || null;
+  const teile = elemente.filter((e) => e[1] === "absatz").map((e) => zuText(e[3].replace(/<gldsym>[\s\S]*?<\/gldsym>/, "")));
+  return {
+    abgerufen_am: xml.abgerufen_am, aus_cache: xml.aus_cache,
+    wert: {
+      rechtsordnung: "AT", erlass: b.Kurztitel, abkuerzung: (b.BrKons.Abkuerzung ?? abk).replace(/\s+/g, " ").trim(),
+      stand: b.BrKons.Inkrafttretensdatum ?? null,
+      artikel: { nummer: `§ ${nr}`, marginalie, absaetze: absaetzeAus(teile) },
+      link: b.Eli ?? d.Data.Metadaten.Allgemein.DokumentUrl,
+      datei: xmlUrl,
+    } satisfies NationalerArtikel,
+  };
+}

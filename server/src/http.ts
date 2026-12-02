@@ -12,7 +12,8 @@ export interface HttpAntwort {
   text: string;
 }
 
-export type Abrufer = (url: string, init?: { method?: string; headers?: Record<string, string>; body?: string }) => Promise<HttpAntwort>;
+/** binaer: Antwort als latin1-Zeichenkette (verlustfrei in Bytes zurückwandelbar), z. B. für ZIP. */
+export type Abrufer = (url: string, init?: { method?: string; headers?: Record<string, string>; body?: string; binaer?: boolean }) => Promise<HttpAntwort>;
 
 export class QuellenFehler extends Error {}
 
@@ -55,7 +56,7 @@ export const netzAbrufer: Abrufer = async (url, init = {}) => {
         body: init.body,
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
-      const text = await res.text();
+      const text = init.binaer ? Buffer.from(await res.arrayBuffer()).toString("latin1") : await res.text();
       // Nur bei Serverfehlern und 429 erneut versuchen.
       if (res.status >= 500 || res.status === 429) {
         letzterFehler = `HTTP ${res.status}`;

@@ -224,3 +224,80 @@ describe("Befunde aus dem Probelauf (Phase 4)", () => {
     assert.equal(aufrufe, 1);
   });
 });
+
+describe("EU-Recht (CELLAR)", () => {
+  test("PSD2 Art. 73 Abs. 1 aus der neuesten konsolidierten Fassung", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "EU", gesetz: "PSD2", artikel: "73 Abs. 1", stichtag: STICHTAG });
+    assert.equal(r.verifiziert, true, String(r.fehler));
+    assert.equal(r.celex, "02015L2366-20250117");
+    assert.match(text(r), /nicht autorisierten Zahlungsvorgangs/);
+    assert.match(String(r.marginalie), /Haftung des Zahlungsdienstleisters/);
+  });
+
+  test("DSGVO löst auf die eigene konsolidierte Fassung auf, nicht auf die Richtlinie 95/46", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "EU", gesetz: "DSGVO", artikel: "28", stichtag: STICHTAG });
+    assert.match(String(r.celex), /^02016R0679-/);
+    assert.equal(r.marginalie, "Auftragsverarbeiter");
+  });
+
+  test("nicht existierender EU-Artikel ergibt Fehler", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "EU", gesetz: "DSGVO", artikel: "999", stichtag: STICHTAG });
+    assert.equal(r.verifiziert, false);
+    assert.match(String(r.fehler), /Artikel 999 existiert/);
+  });
+
+  test("französische Fassung mit «Article» und Absatznummern", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "EU", gesetz: "Richtlinie (EU) 2015/2366", artikel: "64", sprache: "fr", stichtag: STICHTAG });
+    assert.equal(r.artikel, "Article 64");
+    assert.ok((r.absaetze as { nr: string }[]).some((a) => a.nr === "2"));
+  });
+
+  test("EuGH-Urteile zu PSD2 und Tenor von C-287/19", async () => {
+    const l = await w.eu_rechtsprechung({ rechtsakt: "PSD2" });
+    assert.ok((l.urteile as { rechtssache: string }[]).some((u) => u.rechtssache === "C-287/19"));
+    const u = await w.eu_urteil_holen({ rechtssache: "C-287/19", max_zeichen: 2000 });
+    assert.match(String(u.tenor), /für Recht erkannt/);
+    assert.match(String(u.quellenangabe), /CELLAR/);
+  });
+
+  test("Bezeichnungen werden zur CELEX", async () => {
+    const { celexAus, urteilCelex } = await import("../src/eu.ts");
+    assert.equal(celexAus("Verordnung (EU) 2016/679"), "32016R0679");
+    assert.equal(celexAus("Richtlinie (EU) 2015/2366"), "32015L2366");
+    assert.equal(urteilCelex("C-287/19"), "62019CJ0287");
+    assert.throws(() => celexAus("Bundesgesetz"));
+  });
+});
+
+describe("Deutschland und Österreich", () => {
+  test("BGB § 280 Abs. 1 und § 675u", async () => {
+    const a = await w.artikel_holen({ rechtsordnung: "DE", gesetz: "BGB", artikel: "280 Abs. 1" });
+    assert.equal(a.verifiziert, true, String(a.fehler));
+    assert.match(text(a), /Pflicht aus dem Schuldverhältnis/);
+    const b = await w.artikel_holen({ rechtsordnung: "DE", gesetz: "BGB", artikel: "675u" });
+    assert.match(String(b.marginalie), /nicht autorisierte Zahlungsvorgänge/);
+  });
+
+  test("ZAG wird trotz abweichendem Pfad (zag_2018) gefunden", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "DE", gesetz: "ZAG", artikel: "10" });
+    assert.match(String(r.quelle), /zag_2018\/__10\.html$/);
+  });
+
+  test("BGB § 9999 ergibt Fehler", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "DE", gesetz: "BGB", artikel: "9999" });
+    assert.match(String(r.fehler), /§ 9999 BGB existiert/);
+  });
+
+  test("ABGB § 1295 und ZaDiG 2018 § 56 aus dem RIS", async () => {
+    const a = await w.artikel_holen({ rechtsordnung: "AT", gesetz: "ABGB", artikel: "1295", stichtag: STICHTAG });
+    assert.match(text(a), /Ersatz des Schadens/);
+    const b = await w.artikel_holen({ rechtsordnung: "AT", gesetz: "ZaDiG", artikel: "56", stichtag: STICHTAG });
+    assert.equal(b.abkuerzung, "ZaDiG 2018");
+    assert.match(String(b.quelle), /^https:\/\/www\.ris\.bka\.gv\.at\/eli\//);
+  });
+
+  test("nicht angebundene Rechtsordnung meldet das klar", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "LT" as never, gesetz: "x", artikel: "1" });
+    assert.match(String(r.fehler), /noch nicht angebunden/);
+  });
+});

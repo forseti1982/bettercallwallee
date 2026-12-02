@@ -32,7 +32,7 @@ export function zuText(xml: string): string {
       e.startsWith("#x") ? String.fromCodePoint(parseInt(e.slice(2), 16))
       : e.startsWith("#") ? String.fromCodePoint(parseInt(e.slice(1), 10))
       : ENTITAETEN[e] ?? `&${e};`)
-    .replace(/[ \t\r]+/g, " ")
+    .replace(/[ \t\r\u00a0\u202f]+/g, " ")
     .replace(/ *\n */g, "\n")
     .trim();
 }
