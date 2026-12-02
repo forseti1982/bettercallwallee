@@ -36654,6 +36654,9 @@ var StdioServerTransport = class {
   }
 };
 
+// src/index.ts
+import { appendFileSync as appendFileSync2 } from "node:fs";
+
 // src/cache.ts
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
@@ -36918,7 +36921,10 @@ async function entscheidHolen(abruf, angabe, ab = 0, maxZeichen = 2e4) {
   };
   const such = await gecacht(`es:entscheid:${referenz}`, TTL_URTEIL, () => suchen(abruf, body));
   const q = such.wert.quellen.find((x) => x.reference?.some((r) => r === referenz)) ?? null;
-  if (!q) throw new Error(`${referenz} wurde auf entscheidsuche.ch nicht gefunden. Das heisst nicht sicher, dass es den Entscheid nicht gibt; bei BGE kann es sich um eine Seitenangabe innerhalb eines anderen Entscheids handeln.`);
+  if (!q) {
+    const hinweis2 = bge ? await bgeSeiteZuordnen(abruf, referenz).catch(() => null) : null;
+    throw new Error(`${referenz} wurde auf entscheidsuche.ch nicht als Entscheid gefunden.${hinweis2 ?? " Das heisst nicht sicher, dass es den Entscheid nicht gibt."}`);
+  }
   const url2 = q.attachment?.content_url ?? "";
   let text = null;
   let hinweis = null;
@@ -36950,11 +36956,25 @@ async function entscheidHolen(abruf, angabe, ab = 0, maxZeichen = 2e4) {
     }
   };
 }
+async function bgeSeiteZuordnen(abruf, referenz) {
+  const m = /^BGE (\d{1,3}) (Ia|Ib|II|III|IV|V|VI|I) (\d{1,4})$/.exec(referenz);
+  if (!m) return null;
+  const [, band, teil, seiteText] = m;
+  const seite = parseInt(seiteText, 10);
+  const body = { size: 200, _source: ["reference"], query: { wildcard: { id: `*BGE-${band}-${teil}-*` } } };
+  const r = await gecacht(`es:band:${band}:${teil}`, TTL_URTEIL, () => suchen(abruf, body));
+  const starts = [...new Set(r.wert.quellen.flatMap((q) => q.reference ?? []).map((x) => new RegExp(`^BGE ${band} ${teil} (\\d+)$`).exec(x)?.[1]).filter((x) => !!x).map(Number))].sort((x, y) => x - y);
+  if (!starts.length) return null;
+  const vorher = starts.filter((x) => x <= seite).at(-1);
+  const nachher = starts.find((x) => x > seite);
+  if (vorher === void 0) return ` Band ${band} ${teil} beginnt erst auf Seite ${starts[0]}.`;
+  if (nachher === void 0 && seite - vorher > 50) {
+    return ` Seite ${seite} liegt weit hinter dem letzten bekannten Entscheid dieses Bandes (ab Seite ${vorher}). Vermutlich ist das Zitat falsch.`;
+  }
+  return ` Seite ${seite} liegt vermutlich in BGE ${band} ${teil} ${vorher}${nachher ? ` (n\xE4chster Entscheid ab Seite ${nachher})` : ""}. Als Pinpoint zitieren: \xABBGE ${band} ${teil} ${vorher} S. ${seite}\xBB und diesen Entscheid selbst pr\xFCfen.`;
+}
 
-// src/eu.ts
-var CELLAR_SPARQL = "https://publications.europa.eu/webapi/rdf/sparql";
-var CELLAR_CELEX = "http://publications.europa.eu/resource/celex/";
-var SPRACHE = { de: "deu", fr: "fra", it: "ita", en: "eng" };
+// src/eu-kurz.ts
 var EU_KURZ = {
   DSGVO: "32016R0679",
   GDPR: "32016R0679",
@@ -36976,13 +36996,49 @@ var EU_KURZ = {
   TFR: "32023R1113",
   "GELDTRANSFER-VO": "32023R1113",
   MICA: "32023R1114",
-  DORA: "32022R2554"
+  DORA: "32022R2554",
+  // Kollisionsrecht, Zuständigkeit, Verbraucher- und Digitalrecht (geprüft 02.12.2026, Titel im Dokument)
+  "ROM I": "32008R0593",
+  "ROM-I": "32008R0593",
+  "ROM-I-VO": "32008R0593",
+  "ROM II": "32007R0864",
+  "ROM-II": "32007R0864",
+  "ROM-II-VO": "32007R0864",
+  "BR\xDCSSEL IA": "32012R1215",
+  "BR\xDCSSEL-IA": "32012R1215",
+  EUGVVO: "32012R1215",
+  EIDAS: "32014R0910",
+  "KLAUSEL-RL": "31993L0013",
+  "KLAUSELRICHTLINIE": "31993L0013",
+  "VERBRAUCHERRECHTE-RL": "32011L0083",
+  VRRL: "32011L0083",
+  "DIGITALE-INHALTE-RL": "32019L0770",
+  DSA: "32022R2065",
+  DMA: "32022R1925"
 };
+function euKurz(name) {
+  const k = name.trim().toUpperCase().replace(/\s+/g, " ");
+  const varianten = [k, k.replace(/[-\s]VO$/, ""), k.replace(/ /g, "-"), k.replace(/-/g, " "), k.replace(/[-\s]VO$/, "").replace(/ /g, "-")];
+  for (const v of varianten) if (EU_KURZ[v]) return EU_KURZ[v];
+  return void 0;
+}
+
+// src/eu.ts
+var CELLAR_SPARQL = "https://publications.europa.eu/webapi/rdf/sparql";
+var CELLAR_CELEX = "http://publications.europa.eu/resource/celex/";
+var SPRACHE = { de: "deu", fr: "fra", it: "ita", en: "eng" };
 function celexAus(eingabe) {
   const e = eingabe.trim();
-  if (EU_KURZ[e.toUpperCase()]) return EU_KURZ[e.toUpperCase()];
+  const kurz = euKurz(e);
+  if (kurz) return kurz;
   if (/^[0-9][0-9]{4}[A-Z]{1,2}[0-9]{4}(-\d{8})?$/.test(e)) return e;
   const m = /(Verordnung|VO|Regulation|Règlement|Richtlinie|RL|Directive|Beschluss|Decision|Décision)\s*(?:\((?:EU|EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{4})\/(\d{1,4})/i.exec(e) ?? /(Verordnung|VO|Regulation|Règlement|Richtlinie|RL|Directive|Beschluss|Decision|Décision)\s*(?:\((?:EU|EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{1,4})\/(\d{4})/i.exec(e);
+  const alt = !m && /(Richtlinie|RL|Directive|Verordnung|VO|Regulation)\s*(?:\((?:EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{2})\/(\d{1,4})\/(EWG|EG|EU|CE|CEE)/i.exec(e);
+  if (alt) {
+    const typ = /^(Verordnung|VO|Regulation)$/i.test(alt[1]) ? "R" : "L";
+    const jahr = (parseInt(alt[2], 10) > 50 ? "19" : "20") + alt[2];
+    return `3${jahr}${typ}${alt[3].padStart(4, "0")}`;
+  }
   if (m) {
     const typ = /^(Verordnung|VO|Regulation|Règlement)$/i.test(m[1]) ? "R" : /^(Richtlinie|RL|Directive)$/i.test(m[1]) ? "L" : "D";
     const [jahr, nr] = m[2].length === 4 ? [m[2], m[3]] : [m[3], m[2]];
@@ -37039,12 +37095,31 @@ async function dokument(abruf, celex, sprache2, ttl) {
   });
 }
 var ARTIKELWORT = { de: "Artikel", fr: "Article", it: "Articolo", en: "Article" };
+function euArtikelFlach(html, artikel, sprache2) {
+  const nr = artikel.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const kopf = new RegExp(`<p class="title-article-norm"[^>]*>\\s*${ARTIKELWORT[sprache2]}(?:\\s|&nbsp;|\\u00a0)+${nr}\\s*</p>`, "i").exec(html);
+  if (!kopf) return null;
+  const rest = html.slice(kopf.index + kopf[0].length);
+  const ende = rest.search(/class="title-article-norm"|class="title-division-\d"|class="title-annex/);
+  const block = (ende < 0 ? rest : rest.slice(0, ende)).replace(/<[^>]*$/, "");
+  const zeilen = zuText(block.replace(/<\/(p|div)>/g, "\n")).replace(/[►▼◄][A-Z]?\d*/g, "").split("\n").map((z2) => z2.trim()).filter(Boolean);
+  let marginalie = null;
+  if (zeilen.length && !/^(\(\d|\d+\.|[a-z]\))/.test(zeilen[0]) && zeilen[0].length <= 120 && !/[.;:]$/.test(zeilen[0])) marginalie = zeilen.shift();
+  const absaetze = [];
+  for (const z2 of zeilen) {
+    const m = /^\((\d+[a-z]?)\)\s*([\s\S]*)$/.exec(z2) ?? /^(\d+[a-z]?)\.$/.exec(z2)?.concat("");
+    if (m) absaetze.push({ nr: m[1], text: m[2] ?? "" });
+    else if (absaetze.length) absaetze[absaetze.length - 1].text = (absaetze[absaetze.length - 1].text + "\n" + z2).trim();
+    else absaetze.push({ nr: "", text: z2 });
+  }
+  return { nummer: `${ARTIKELWORT[sprache2]} ${artikel.trim()}`, marginalie, absaetze };
+}
 function euArtikelHerausschneiden(html, artikel, sprache2 = "de") {
   const id = `art_${artikel.trim().toLowerCase()}`;
   const start = html.indexOf(`id="${id}"`);
-  if (start < 0) return null;
+  if (start < 0) return euArtikelFlach(html, artikel, sprache2);
   const naechster = html.slice(start + id.length + 4).search(/class="eli-subdivision" id="art_|id="anx_|class="eli-container"/);
-  const block = html.slice(start, naechster < 0 ? void 0 : start + id.length + 4 + naechster);
+  const block = html.slice(start, naechster < 0 ? void 0 : start + id.length + 4 + naechster).replace(/<[^>]*$/, "");
   const titel = /class="(?:oj-sti-art|stitle-article-norm)"[^>]*>([\s\S]*?)<\/p>/.exec(block)?.[1];
   const ohneTitel = block.replace(/<p[^>]*class="(?:oj-ti-art|title-article-norm)"[\s\S]*?<\/p>/, "").replace(/<div class="eli-title"[\s\S]*?<\/div>/, "");
   const text = zuText(ohneTitel.replace(/^[^>]*>/, "").replace(/<\/(p|div)>/g, "\n")).replace(/[►▼◄][A-Z]?\d*/g, "").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
@@ -37060,23 +37135,34 @@ function euArtikelHerausschneiden(html, artikel, sprache2 = "de") {
 async function euArtikelHolen(abruf, akt, artikel, sprache2, stichtag, absatz) {
   const basis = celexAus(akt);
   const meta3 = await euRechtsakt(abruf, basis.replace(/-\d{8}$/, ""), stichtag);
-  const kandidaten = /-\d{8}$/.test(basis) ? [basis] : [...meta3.wert.fassungen.slice(0, 3), meta3.wert.celex];
+  const kandidaten = /-\d{8}$/.test(basis) ? [basis] : [...meta3.wert.fassungen.slice(0, 4), meta3.wert.celex];
   let doc = null;
+  let art = null;
   let celex = kandidaten[0];
   const ohneText = [];
+  const ohneArtikel = [];
   for (const k of kandidaten) {
+    let d;
     try {
-      doc = await dokument(abruf, k, sprache2, TTL_GESETZ);
-      celex = k;
-      break;
+      d = await dokument(abruf, k, sprache2, TTL_GESETZ);
     } catch (e) {
       if (e instanceof QuellenFehler) throw e;
       ohneText.push(k);
+      continue;
     }
+    const a = euArtikelHerausschneiden(d.wert, artikel, sprache2);
+    if (a) {
+      doc = d;
+      art = a;
+      celex = k;
+      break;
+    }
+    ohneArtikel.push(k);
   }
-  if (!doc) throw new Error(`Zu ${meta3.wert.celex} gibt es in CELLAR keinen Text in \xAB${sprache2}\xBB (gepr\xFCft: ${ohneText.join(", ")}).`);
-  const art = euArtikelHerausschneiden(doc.wert, artikel, sprache2);
-  if (!art) throw new Error(`Artikel ${artikel} existiert in CELEX ${celex} nicht.`);
+  if (!doc || !art) {
+    if (ohneArtikel.length === 0) throw new Error(`Zu ${meta3.wert.celex} gibt es in CELLAR keinen Text in \xAB${sprache2}\xBB (gepr\xFCft: ${ohneText.join(", ")}).`);
+    throw new Error(`Artikel ${artikel} existiert in CELEX ${ohneArtikel.join(", ")} nicht.`);
+  }
   if (absatz) {
     const a = art.absaetze.filter((x) => x.nr === absatz);
     if (!a.length) throw new Error(`Artikel ${artikel} (CELEX ${celex}) hat keinen Absatz ${absatz}.`);
@@ -37089,7 +37175,7 @@ async function euArtikelHolen(abruf, akt, artikel, sprache2, stichtag, absatz) {
       celex,
       basis_celex: meta3.wert.celex,
       in_kraft: meta3.wert.in_kraft,
-      fassung: celex === meta3.wert.celex ? meta3.wert.konsolidiert ? `Amtsblatt; konsolidierte Fassung ${meta3.wert.konsolidiert} ohne Text in CELLAR` : "Amtsblatt (keine konsolidierte Fassung bis Stichtag)" : `konsolidiert, Stand ${celex.slice(-8, -4)}-${celex.slice(-4, -2)}-${celex.slice(-2)}${ohneText.length ? ` (neuere ohne Text: ${ohneText.join(", ")})` : ""}`,
+      fassung: celex === meta3.wert.celex ? meta3.wert.konsolidiert ? `Amtsblatt; konsolidierte Fassung ${meta3.wert.konsolidiert} ohne Text in CELLAR` : "Amtsblatt (keine konsolidierte Fassung bis Stichtag)" : `konsolidiert, Stand ${celex.slice(-8, -4)}-${celex.slice(-4, -2)}-${celex.slice(-2)}${ohneText.length || ohneArtikel.length ? ` (neuere Fassungen ohne Text oder ohne diesen Artikel: ${[...ohneText, ...ohneArtikel].join(", ")})` : ""}`,
       artikel: art,
       // Link zum Lesen im Browser (EUR-Lex); der Abruf selbst lief über CELLAR
       link: `https://eur-lex.europa.eu/legal-content/${sprache2.toUpperCase()}/TXT/?uri=CELEX:${celex}`,
@@ -37131,9 +37217,24 @@ function urteilCelex(eingabe) {
 }
 async function euUrteilHolen(abruf, eingabe, sprache2, ab = 0, max = 2e4) {
   const celex = urteilCelex(eingabe);
-  const doc = await dokument(abruf, celex, sprache2, TTL_URTEIL);
+  let doc;
+  try {
+    doc = await dokument(abruf, celex, sprache2, TTL_URTEIL);
+  } catch (e) {
+    if (e instanceof QuellenFehler) throw e;
+    throw new Error(`Rechtssache ${rechtssacheAus(celex) ?? eingabe} (CELEX ${celex}) ist in CELLAR nicht als Urteil in \xAB${sprache2}\xBB vorhanden. M\xF6glich: Es gibt sie nicht, sie endete ohne Urteil (z. B. Beschluss), oder sie liegt nur in anderen Sprachen vor.`);
+  }
   const text = zuText(doc.wert.replace(/<(script|style|head)\b[\s\S]*?<\/\1>/gi, "").replace(/<\/(p|div|tr|li|h\d)>/gi, "\n")).replace(/\n\s*\n+/g, "\n");
   const tenor = text.search(/(für Recht erkannt|déclare et arrête|dichiara e statuisce|hereby rules)/i);
+  const ausgelegt = await gecacht(`eu:legtaus:${celex}`, TTL_URTEIL, async () => {
+    const z2 = await sparql(abruf, `SELECT DISTINCT ?akt ?inkraft WHERE {
+  ?c cdm:resource_legal_id_celex "${celex}"^^xsd:string ; cdm:case-law_interpretes_resource_legal ?w .
+  ?w cdm:resource_legal_id_celex ?akt . FILTER(REGEX(STR(?akt), "^3[0-9]{4}[RLD][0-9]{4}$"))
+  OPTIONAL { ?w cdm:resource_legal_in-force ?inkraft }
+} LIMIT 20`);
+    return z2.map((r) => ({ celex: r.akt.value, in_kraft: r.inkraft ? r.inkraft.value === "1" || r.inkraft.value === "true" : null }));
+  }).catch(() => null);
+  const aufgehoben = ausgelegt?.wert.filter((x) => x.in_kraft === false) ?? [];
   return {
     abgerufen_am: doc.abgerufen_am,
     aus_cache: doc.aus_cache,
@@ -37146,9 +37247,27 @@ async function euUrteilHolen(abruf, eingabe, sprache2, ab = 0, max = 2e4) {
       volltext_laenge: text.length,
       weiter_ab: ab + max < text.length ? ab + max : null,
       link: `https://eur-lex.europa.eu/legal-content/${sprache2.toUpperCase()}/TXT/?uri=CELEX:${celex}`,
+      ausgelegte_rechtsakte: ausgelegt?.wert ?? null,
+      ...aufgehoben.length && { hinweis_fassung: `Das Urteil legt nicht mehr geltendes Recht aus (${aufgehoben.map((x) => x.celex).join(", ")}). Als Beleg f\xFCr die Nachfolgeregelung nur verwenden, wenn der Wortlaut \xFCbereinstimmt, und so kennzeichnen (\xABergangen zu \u2026\xBB).` },
       quellenangabe: "Quelle: Amt f\xFCr Ver\xF6ffentlichungen der EU (CELLAR). Massgeblich ist die in der Sammlung der Rechtsprechung ver\xF6ffentlichte Fassung."
     }
   };
+}
+async function euSuchen(abruf, begriff) {
+  const woerter = begriff.trim().split(/\s+/).filter(Boolean);
+  if (!woerter.length || woerter.length > 6 || !woerter.every((w2) => /^[\p{L}\p{N}-]{2,40}$/u.test(w2))) {
+    throw new Error("Suchbegriff: ein bis sechs W\xF6rter aus Buchstaben, Ziffern oder Bindestrich.");
+  }
+  const ausdruck = woerter.map((w2) => `\\"${w2}\\"`).join(" AND ");
+  return gecacht(`eu:suche:${woerter.join(" ").toLowerCase()}`, TTL_GESETZ, async () => {
+    const z2 = await sparql(abruf, `SELECT DISTINCT ?celex ?titel WHERE {
+  ?w cdm:resource_legal_id_celex ?celex ; cdm:resource_legal_in-force "true"^^xsd:boolean .
+  ?e cdm:expression_belongs_to_work ?w ; cdm:expression_title ?titel ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/DEU> .
+  ?titel bif:contains "${ausdruck}" .
+  FILTER(REGEX(STR(?celex), "^3[0-9]{4}[RL][0-9]{4}$"))
+} LIMIT 20`);
+    return z2.map((r) => ({ celex: r.celex.value, titel: r.titel.value.replace(/\s+/g, " ").slice(0, 300) }));
+  });
 }
 
 // src/fedlex.ts
@@ -37234,6 +37353,16 @@ async function geltendeFassung(abruf, eli, sprache2, stichtag) {
   if (!z2) throw new QuellenFehler(`Zu ${eli} gibt es per ${stichtag} keine konsolidierte XML-Fassung in \xAB${sprache2}\xBB.`);
   return { fassung: z2.cons.value, stand: z2.datum.value, xml: z2.datei.value };
 }
+async function naechsteFassung(abruf, eli, stichtag) {
+  const r = await gecacht(`fedlex:naechste:${eli}:${stichtag}`, TTL_GESETZ, async () => {
+    const z2 = await sparql2(abruf, `SELECT (MIN(?datum) AS ?d) WHERE {
+  ?cons jolux:isMemberOf <${eli}> ; jolux:dateApplicability ?datum .
+  FILTER(?datum > "${stichtag}"^^xsd:date)
+}`);
+    return z2[0]?.d?.value ?? null;
+  });
+  return r.wert;
+}
 function artikelAngabe(s) {
   const m = /^(?:Art\.?\s*)?(\d+\s*[a-z]*)(?:\s*(?:Abs\.|al\.|cpv\.)\s*(\d+\s*[a-z]*))?(?:\s*(?:lit\.|Bst\.|let\.)\s*[a-z])?(?:\s*Ziff\.\s*\d+)?$/i.exec(s.trim());
   if (!m) throw new Error(`Artikelangabe \xAB${s}\xBB nicht lesbar. Beispiele: \xAB100\xBB, \xAB100 Abs. 1\xBB, \xAB8a\xBB.`);
@@ -37257,14 +37386,52 @@ async function artikelHolen(abruf, gesetz, artikelText, sprache2, stichtag) {
     art.absaetze = abs;
   }
   return {
-    ergebnis: { erlass, stand: fassung.stand, artikel: art, link: `${erlass.link}#${artikelEid(artikel)}`, datei: fassung.xml },
+    ergebnis: {
+      erlass,
+      stand: fassung.stand,
+      artikel: art,
+      link: `${erlass.link}#${artikelEid(artikel)}`,
+      datei: fassung.xml,
+      naechste_fassung: await naechsteFassung(abruf, erlass.eli, stichtag).catch(() => null)
+    },
     abgerufen_am: datei.abgerufen_am,
     aus_cache: datei.aus_cache
   };
 }
 
-// src/national.ts
+// src/zip.ts
 import { inflateRawSync } from "node:zlib";
+function zipErsteXml(buf, quelle) {
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) {
+    if (buf.readUInt32LE(i) === 101010256) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) throw new QuellenFehler(`ZIP von ${quelle} ist unvollst\xE4ndig.`);
+  const anzahl = buf.readUInt16LE(eocd + 10);
+  let o = buf.readUInt32LE(eocd + 16);
+  for (let n = 0; n < anzahl && buf.readUInt32LE(o) === 33639248; n++) {
+    const methode = buf.readUInt16LE(o + 10);
+    const groesse = buf.readUInt32LE(o + 20);
+    const nameLen = buf.readUInt16LE(o + 28), extraLen = buf.readUInt16LE(o + 30), kommLen = buf.readUInt16LE(o + 32);
+    const lokal = buf.readUInt32LE(o + 42);
+    const name = buf.toString("utf8", o + 46, o + 46 + nameLen);
+    if (name.toLowerCase().endsWith(".xml")) {
+      const lName = buf.readUInt16LE(lokal + 26), lExtra = buf.readUInt16LE(lokal + 28);
+      const start = lokal + 30 + lName + lExtra;
+      const daten = buf.subarray(start, start + groesse);
+      if (methode === 0) return daten.toString("utf8");
+      if (methode === 8) return inflateRawSync(daten).toString("utf8");
+      throw new QuellenFehler(`ZIP von ${quelle} nutzt eine nicht unterst\xFCtzte Kompression (${methode}).`);
+    }
+    o += 46 + nameLen + extraLen + kommLen;
+  }
+  throw new QuellenFehler(`ZIP von ${quelle} enth\xE4lt keine XML-Datei.`);
+}
+
+// src/national.ts
 var AT_API = "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht";
 async function json2(abruf, url2, wer) {
   const res = await abruf(url2, { headers: { Accept: "application/json" } });
@@ -37295,25 +37462,20 @@ function absaetzeAus(teile) {
   return out;
 }
 var DE_GII = "https://www.gesetze-im-internet.de";
-function zipErsteXml(buf) {
-  let o = 0;
-  while (o + 30 <= buf.length && buf.readUInt32LE(o) === 67324752) {
-    const methode = buf.readUInt16LE(o + 8), groesse = buf.readUInt32LE(o + 18);
-    const nameLen = buf.readUInt16LE(o + 26), extraLen = buf.readUInt16LE(o + 28);
-    const name = buf.toString("utf8", o + 30, o + 30 + nameLen);
-    const daten = buf.subarray(o + 30 + nameLen + extraLen, o + 30 + nameLen + extraLen + groesse);
-    if (name.endsWith(".xml")) return (methode === 8 ? inflateRawSync(daten) : daten).toString("utf8");
-    o += 30 + nameLen + extraLen + groesse;
-  }
-  throw new QuellenFehler("ZIP von gesetze-im-internet.de enth\xE4lt keine XML-Datei.");
-}
 async function deVerzeichnis(abruf) {
   const r = await gecacht("de:toc", TTL_GESETZ, async () => {
     const res = await abruf(`${DE_GII}/gii-toc.xml`);
     if (res.status !== 200) throw new QuellenFehler(`gesetze-im-internet.de antwortet mit HTTP ${res.status}.`);
-    return [...res.text.matchAll(/gesetze-im-internet\.de\/([^/<]+)\/xml\.zip/g)].map((m) => m[1]);
+    return [...res.text.matchAll(/<title>([^<]*)<\/title>\s*<link>[^<]*gesetze-im-internet\.de\/([^/<]+)\/xml\.zip/g)].map((m) => [m[2], zuText(m[1])]);
   });
-  return r.wert;
+  return r.wert.map(([p]) => p);
+}
+async function deSuchen(abruf, begriff) {
+  const woerter = begriff.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!woerter.length || !woerter.every((w2) => /^[\p{L}\p{N}-]{2,40}$/u.test(w2))) throw new Error("Suchbegriff: W\xF6rter aus Buchstaben, Ziffern oder Bindestrich.");
+  await deVerzeichnis(abruf);
+  const r = await gecacht("de:toc", TTL_GESETZ, async () => []);
+  return { ...r, wert: r.wert.filter(([, t]) => woerter.every((w2) => t.toLowerCase().includes(w2))).slice(0, 20).map(([pfad2, titel]) => ({ pfad: pfad2, titel })) };
 }
 async function deTeilliste(abruf, abk) {
   const buchstabe = abk.trim()[0].toUpperCase().replace(/[ÄÖÜ]/, (c) => ({ \u00C4: "A", \u00D6: "O", \u00DC: "U" })[c]);
@@ -37341,11 +37503,11 @@ async function deArtikelHolen(abruf, gesetz, paragraph) {
   for (const s of kandidaten) {
     const x = await gecacht(`de:gii:${s}`, TTL_GESETZ, async () => {
       const res = await abrufBin\u00E4r(abruf, `${DE_GII}/${s}/xml.zip`);
-      return zipErsteXml(res);
+      return zipErsteXml(res, "gesetze-im-internet.de");
     });
     const jurabk = zuText(/<jurabk>([\s\S]*?)<\/jurabk>/.exec(x.wert)?.[1] ?? "");
     const amtabk = zuText(/<amtabk>([\s\S]*?)<\/amtabk>/.exec(x.wert)?.[1] ?? "");
-    if ([jurabk, amtabk].some((a) => a.toLowerCase() === abk.toLowerCase())) {
+    if ([jurabk, amtabk].some((a) => a.toLowerCase() === abk.toLowerCase()) || s === abk.toLowerCase()) {
       gesetzXml = x;
       slug = s;
       break;
@@ -37421,9 +37583,9 @@ async function atArtikelHolen(abruf, gesetz, paragraph, stichtag) {
     if (res.status !== 200) throw new QuellenFehler(`RIS (XML) antwortet mit HTTP ${res.status}.`);
     return res.text;
   });
-  const elemente = [...xml.wert.matchAll(/<(ueberschrift|absatz)\b([^>]*ct="text"[^>]*)>([\s\S]*?)<\/\1>/g)];
+  const elemente = [...xml.wert.matchAll(/<(ueberschrift|absatz|listelem|schlussteil|erlText)\b([^>]*\bct="text"[^>]*)>([\s\S]*?)<\/\1>/g)];
   const marginalie = elemente.filter((e) => e[1] === "ueberschrift").map((e) => zuText(e[3])).join(" \u203A ") || null;
-  const teile = elemente.filter((e) => e[1] === "absatz").map((e) => zuText(e[3].replace(/<gldsym>[\s\S]*?<\/gldsym>/, "")));
+  const teile = elemente.filter((e) => e[1] !== "ueberschrift").map((e) => zuText(e[3].replace(/<gldsym>[\s\S]*?<\/gldsym>/, "").replace(/<\/symbol>/g, " </symbol>")));
   return {
     abgerufen_am: xml.abgerufen_am,
     aus_cache: xml.aus_cache,
@@ -37520,15 +37682,151 @@ async function luArtikelHolen(abruf, gesetz, artikel, stichtag) {
     }
   };
 }
+async function atSuchen(abruf, begriff, stichtag) {
+  const b = nurStichwort(begriff).split(/\s+/).map((w2) => `${w2}*`).join(" ");
+  const url2 = `${AT_API}?Applikation=BrKons&Titel=${encodeURIComponent(b)}&Abschnitt.Von=1&Abschnitt.Bis=1&Abschnitt.Typ=Paragraph&Fassung.FassungVom=${stichtag}&DokumenteProSeite=OneHundred`;
+  const r = await gecacht(`at:titelsuche:${b}:${stichtag}`, TTL_GESETZ, async () => {
+    const d = await json2(abruf, url2, "RIS");
+    const x = d.OgdSearchResult.OgdDocumentResults?.OgdDocumentReference;
+    const liste = x ? Array.isArray(x) ? x : [x] : [];
+    const gesehen = /* @__PURE__ */ new Map();
+    for (const doc of liste) {
+      const bb = doc.Data.Metadaten.Bundesrecht;
+      const titel = bb.Kurztitel;
+      if (!gesehen.has(titel)) gesehen.set(titel, { abkuerzung: bb.BrKons.Abkuerzung?.replace(/\s+/g, " ").trim() ?? null, titel: titel.replace(/\s+/g, " "), link: bb.Eli ?? doc.Data.Metadaten.Allgemein.DokumentUrl });
+    }
+    return [...gesehen.values()].sort((x2, y) => Number(!x2.abkuerzung) - Number(!y.abkuerzung)).slice(0, 20);
+  });
+  return r;
+}
+
+// src/rechtsprechung.ts
+var DE_RII = "https://www.rechtsprechung-im-internet.de";
+var AT_JUDIKATUR = "https://data.bka.gv.at/ris/api/v2.6/Judikatur";
+var TTL_VERZEICHNIS = 7 * 24 * STUNDE;
+var normAz = (s) => s.replace(/\s+/g, "").toLowerCase();
+async function deEntscheidHolen(abruf, aktenzeichen, ab = 0, max = 2e4) {
+  const az = aktenzeichen.trim();
+  if (!/^[\p{L}\p{N} ./()\-]{3,40}$/u.test(az)) throw new Error(`\xAB${az}\xBB ist kein Aktenzeichen wie \xABXI ZR 26/20\xBB.`);
+  const verz = await gecacht("de:rii-toc", TTL_VERZEICHNIS, async () => {
+    const res = await abruf(`${DE_RII}/rii-toc.xml`);
+    if (res.status !== 200) throw new QuellenFehler(`rechtsprechung-im-internet.de antwortet mit HTTP ${res.status}.`);
+    return [...res.text.matchAll(/<item>\s*<gericht>([^<]*)<\/gericht>\s*<entsch-datum>(\d{8})<\/entsch-datum>\s*<aktenzeichen>([^<]*)<\/aktenzeichen>\s*<link>([^<]*)<\/link>/g)].map((m) => [m[1].trim(), m[2], m[3].trim(), m[4].trim().replace(/^http:/, "https:")]);
+  });
+  const treffer = verz.wert.filter(([, , a]) => a.split(/[,;]/).some((x) => normAz(x) === normAz(az)));
+  if (treffer.length === 0) throw new Error(`Aktenzeichen \xAB${az}\xBB ist auf rechtsprechung-im-internet.de nicht verzeichnet. Dort stehen nur Entscheide der obersten Bundesgerichte, nicht der Land- und Oberlandesgerichte.`);
+  if (treffer.length > 1) throw new Error(`\xAB${az}\xBB ist mehrdeutig: ${treffer.map(([g, d, a]) => `${g}, ${d}, ${a}`).join("; ")}.`);
+  const [gericht, datum, , link] = treffer[0];
+  const doc = await gecacht(`de:rii:${link}`, TTL_URTEIL, async () => {
+    const res = await abruf(link, { binaer: true });
+    if (res.status !== 200) throw new QuellenFehler(`rechtsprechung-im-internet.de (ZIP) antwortet mit HTTP ${res.status}.`);
+    return zipErsteXml(Buffer.from(res.text, "latin1"), "rechtsprechung-im-internet.de");
+  });
+  const feld = (n) => {
+    const m = new RegExp(`<${n}>([\\s\\S]*?)</${n}>`).exec(doc.wert);
+    return m ? zuText(m[1].replace(/<\/(p|dd|dl|div|tr)>/g, "\n")).replace(/\n\s*\n+/g, "\n").trim() : null;
+  };
+  const voll = [feld("tenor") && `Tenor
+${feld("tenor")}`, feld("tatbestand") && `Tatbestand
+${feld("tatbestand")}`, feld("entscheidungsgruende") && `Entscheidungsgr\xFCnde
+${feld("entscheidungsgruende")}`, feld("gruende") && `Gr\xFCnde
+${feld("gruende")}`].filter(Boolean).join("\n\n");
+  return {
+    abgerufen_am: doc.abgerufen_am,
+    aus_cache: doc.aus_cache,
+    wert: {
+      rechtsordnung: "DE",
+      gericht,
+      datum: `${datum.slice(0, 4)}-${datum.slice(4, 6)}-${datum.slice(6)}`,
+      aktenzeichen: feld("aktenzeichen") ?? az,
+      ecli: feld("ecli"),
+      dokumenttyp: feld("doktyp"),
+      leitsatz: feld("leitsatz"),
+      normen: feld("norm"),
+      volltext: voll.slice(ab, ab + max),
+      volltext_laenge: voll.length,
+      weiter_ab: ab + max < voll.length ? ab + max : null,
+      link: link.replace(/\.zip$/, ".html").replace("/jportal/docs/bsjrs/", "/jportal/?quelle=jlink&docid=").replace(/\.html$/, ""),
+      datei: link,
+      quellenangabe: "Quelle: rechtsprechung-im-internet.de (Bundesministerium der Justiz und Bundesamt f\xFCr Justiz)."
+    }
+  };
+}
+async function atEntscheidHolen(abruf, geschaeftszahl, ab = 0, max = 2e4) {
+  const gz = geschaeftszahl.trim();
+  if (!/^\d{1,2}\s*[A-Za-z]{1,4}\s*\d{1,4}\/\d{2}[a-z]?$/.test(gz)) throw new Error(`\xAB${gz}\xBB ist keine Gesch\xE4ftszahl wie \xAB8 Ob 24/18i\xBB.`);
+  const kompakt = gz.replace(/\s+/g, "");
+  const url2 = `${AT_JUDIKATUR}?Applikation=Justiz&Geschaeftszahl=${encodeURIComponent(kompakt)}&Dokumenttyp.SucheInEntscheidungstexten=true&Dokumenttyp.SucheInRechtssaetzen=true&DokumenteProSeite=OneHundred`;
+  const such = await gecacht(`at:jud:${kompakt}`, TTL_URTEIL, async () => {
+    const res = await abruf(url2, { headers: { Accept: "application/json" } });
+    if (res.status !== 200) throw new QuellenFehler(`RIS Judikatur antwortet mit HTTP ${res.status}.`);
+    const d = JSON.parse(res.text);
+    const r = d.OgdSearchResult.OgdDocumentResults?.OgdDocumentReference;
+    return r ? Array.isArray(r) ? r : [r] : [];
+  });
+  const zahlen = (d) => {
+    const g = d.Data.Metadaten.Judikatur.Geschaeftszahl?.item;
+    return (Array.isArray(g) ? g : [g ?? ""]).flatMap((x) => x.split(";")).map(normAz);
+  };
+  const text = such.wert.find((d) => d.Data.Metadaten.Judikatur.Dokumenttyp === "Text" && zahlen(d)[0] === normAz(kompakt));
+  const saetze = such.wert.filter((d) => d.Data.Metadaten.Judikatur.Dokumenttyp === "Rechtssatz" && zahlen(d).includes(normAz(kompakt)));
+  if (!text && saetze.length === 0) throw new Error(`Gesch\xE4ftszahl \xAB${gz}\xBB ist im RIS (Justiz) nicht auffindbar.`);
+  const xmlVon = (d) => {
+    const cr = d.Data.Dokumentliste.ContentReference;
+    return (Array.isArray(cr) ? cr[0] : cr).Urls.ContentUrl.find((u) => u.DataType === "Xml")?.Url ?? null;
+  };
+  let volltext = null;
+  let abgerufen = such.abgerufen_am, ausCache = such.aus_cache;
+  if (text) {
+    const x = xmlVon(text);
+    if (x) {
+      const doc = await gecacht(`at:jud:xml:${x}`, TTL_URTEIL, async () => {
+        const res = await abruf(x);
+        if (res.status !== 200) throw new QuellenFehler(`RIS (Entscheidungstext) antwortet mit HTTP ${res.status}.`);
+        const ohneLayout = res.text.replace(/<(kzinhalt|fzinhalt|layoutdaten)\b[\s\S]*?<\/\1>/g, "").replace(/<layoutdaten\b[^>]*\/>/g, "");
+        return zuText(ohneLayout.replace(/<\/(absatz|ueberschrift|listelem)>/g, "\n")).replace(/\n\s*\n+/g, "\n");
+      });
+      volltext = doc.wert;
+      abgerufen = doc.abgerufen_am;
+      ausCache = doc.aus_cache;
+    }
+  }
+  const j = (text ?? saetze[0]).Data.Metadaten.Judikatur;
+  return {
+    abgerufen_am: abgerufen,
+    aus_cache: ausCache,
+    wert: {
+      rechtsordnung: "AT",
+      gericht: j.Justiz?.Gericht ?? null,
+      geschaeftszahl: gz,
+      datum: text ? j.Entscheidungsdatum ?? null : null,
+      ecli: text ? j.EcliNummer ?? null : null,
+      volltext: volltext ? volltext.slice(ab, ab + max) : null,
+      volltext_laenge: volltext?.length ?? null,
+      weiter_ab: volltext && ab + max < volltext.length ? ab + max : null,
+      rechtssaetze: saetze.slice(0, 5).map((s) => ({ link: s.Data.Metadaten.Allgemein.DokumentUrl, stand: s.Data.Metadaten.Judikatur.Entscheidungsdatum ?? null })),
+      hinweis: text ? null : "Kein Entscheidungstext mit genau dieser Gesch\xE4ftszahl gefunden; nur Rechtss\xE4tze, die sie zitieren.",
+      link: text?.Data.Metadaten.Allgemein.DokumentUrl ?? saetze[0].Data.Metadaten.Allgemein.DokumentUrl,
+      quellenangabe: "Quelle: Rechtsinformationssystem des Bundes (RIS), Judikatur Justiz."
+    }
+  };
+}
 
 // src/zitate.ts
 var NUM = String.raw`\d+\s?(?:[a-z]|bis|ter|quater|quinquies|sexies)?`;
 var GESETZ_RE = new RegExp(
-  String.raw`\b(?:Art(?:ikel)?\.?|art\.)\s?(${NUM})` + String.raw`(?:\s?(?:Abs\.|al\.|cpv\.)\s?(${NUM}))?` + String.raw`(?:\s?(?:lit\.|Bst\.|let\.|lett\.)\s?([a-z]{1,2}))?` + String.raw`(?:\s?(?:Ziff\.|ch\.|n\.)\s?(\d+))?` + String.raw`\s(?:des\s|der\s|du\s|de\s(?:la\s)?|del(?:la)?\s)?((?:SR\s\d+(?:\.\d+)*)|[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,9}(?:-[A-Za-zÄÖÜäöü]+)?)\b`,
+  String.raw`\b(?:Art(?:ikel)?\.?|art\.)\s?(${NUM})` + String.raw`(?:\s?(?:Abs\.|al\.|cpv\.)\s?(${NUM}))?` + String.raw`(?:\s?(?:UAbs\.|Unterabs\.)\s?\d+)?` + String.raw`(?:\s?(?:lit\.|Bst\.|Buchst\.|let\.|lett\.)\s?([a-z]{1,2}))?` + String.raw`(?:\s?(?:Ziff\.|ch\.|n\.|Nr\.)\s?(\d+))?` + String.raw`\s(?:des\s|der\s|du\s|de\s(?:la\s)?|del(?:la)?\s)?((?:SR\s\d+(?:\.\d+)*)|Rom\s(?:II|I)(?:-VO)?|Brüssel\s(?:Ia|I)(?:-VO)?|[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9]{0,9}(?:-[A-Za-zÄÖÜäöü]+)?)(?![\wÄÖÜäöü])`,
   "g"
 );
+var PARA_RE = new RegExp(
+  String.raw`§\s?(${NUM})(?:\s?Abs\.\s?(${NUM}))?(?:\s?(?:Satz|S\.)\s?\d+)?(?:\s?(?:Nr\.|Z)\s?(\d+))?(?:\s?(?:lit\.|Buchst\.)\s?([a-z]))?` + String.raw`\s([A-ZÄÖÜ][A-Za-zÄÖÜäöü-]{1,14}(?:\s(?:19|20)\d{2})?)\b`,
+  "g"
+);
+var EUGH_RE = /\b(?:Rs\.\s?|Rechtssache\s|affaire\s|causa\s)?([CT])-(\d{1,4})\/(\d{2})\b(?:,?\s(?:Rn\.|Randnr\.|Randnummer|Rz\.|point|punto|para\.?)\s?(\d{1,4}))?/g;
+var BGH_RE = /\b((?:[IVX]{1,5}a?|[1-6])\s(?:ZR|ZB|ZA|StR|ARZ|AR)\s\d{1,4}\/\d{2})\b/g;
+var OGH_RE = /\b(\d{1,2}\s?Ob[AS]?\s?\d{1,4}\/\d{2}[a-z])\b/g;
 var BGE_RE = /\b(BGE|ATF|DTF)\s(\d{1,3})\s(Ia|Ib|IA|IB|II|III|IV|V|VI|I)\s(\d{1,4})(?:\s(?:E\.|consid\.|cons\.)\s?(\d+(?:\.\d+)*))?/g;
-var BGER_RE = /\b(\d{1,2}[A-Z]{1,2}[_.]\d{1,4}\/\d{4})\b/g;
+var BGER_RE = /\b(\d{1,2}[A-Z]{1,2}[_.]\d{1,4}\/\d{4})\b(?:,?\s(?:E\.|consid\.|cons\.)\s?(\d+(?:\.\d+)*))?/g;
 var KEIN_GESETZ = /* @__PURE__ */ new Set(["Abs", "Satz", "Lit", "Ziff", "Bst", "ff", "f", "Und", "Bis", "Sowie", "Oder", "Der", "Die", "Das", "Des", "Et", "Ou", "E", "In"]);
 function sauber(s) {
   return s ? s.replace(/\s+/g, "") : null;
@@ -37537,7 +37835,8 @@ function zitateExtrahieren(text) {
   const treffer = [];
   for (const m of text.matchAll(GESETZ_RE)) {
     const gesetz = m[5];
-    if (KEIN_GESETZ.has(gesetz) || !gesetz.startsWith("SR") && (gesetz.match(new RegExp("\\p{Lu}", "gu")) ?? []).length < 2) continue;
+    const kollision = /^(Rom|Brüssel)\s/.test(gesetz);
+    if (KEIN_GESETZ.has(gesetz) || !gesetz.startsWith("SR") && !kollision && (gesetz.match(new RegExp("\\p{Lu}", "gu")) ?? []).length < 2) continue;
     const artikel = sauber(m[1]);
     const absatz = sauber(m[2]);
     const litera = m[3] ?? null;
@@ -37547,6 +37846,7 @@ function zitateExtrahieren(text) {
     const norm = (pre, mi) => [pre, artikel, mi, gesetz].filter(Boolean).join(" ");
     treffer.push({
       art: "gesetz",
+      rechtsordnung: euKurz(gesetz) ? "EU" : "CH",
       roh: m[0],
       position: m.index,
       artikel,
@@ -37557,6 +37857,32 @@ function zitateExtrahieren(text) {
       // Die Abkürzung bleibt wie gegeben; die Übersetzung (OR → CO) liefert erst die Prüfung an der Quelle.
       normalisiert: { de: norm("Art.", mitte.de), fr: norm("art.", mitte.fr), it: norm("art.", mitte.it) }
     });
+  }
+  for (const m of text.matchAll(PARA_RE)) {
+    const gesetz = m[5];
+    if ((gesetz.match(new RegExp("\\p{Lu}", "gu")) ?? []).length < 2 && !/^[A-ZÄÖÜ][a-zäöü]+G$/.test(gesetz)) continue;
+    const artikel = sauber(m[1]), absatz = sauber(m[2]), ziffer = m[3] ?? null, litera = m[4] ?? null;
+    const de = ["\xA7", artikel, absatz && `Abs. ${absatz}`, ziffer && `Nr. ${ziffer}`, litera && `lit. ${litera}`, gesetz].filter(Boolean).join(" ");
+    treffer.push({ art: "gesetz", rechtsordnung: "DE/AT", roh: m[0], position: m.index, artikel, absatz, litera, ziffer, gesetz, normalisiert: { de, fr: de, it: de } });
+  }
+  for (const m of text.matchAll(EUGH_RE)) {
+    const nr = `${m[1]}-${parseInt(m[2], 10)}/${m[3]}`;
+    const rn = m[4] ?? null;
+    treffer.push({
+      art: "eugh",
+      roh: m[0],
+      position: m.index,
+      geschaeftsnummer: nr,
+      erwaegung: rn,
+      normalisiert: { de: `EuGH, Rs. ${nr}${rn ? `, Rn. ${rn}` : ""}`, fr: `CJUE, aff. ${nr}${rn ? `, point ${rn}` : ""}`, it: `CGUE, causa ${nr}${rn ? `, punto ${rn}` : ""}` }
+    });
+  }
+  for (const m of text.matchAll(BGH_RE)) {
+    treffer.push({ art: "bgh", roh: m[0], position: m.index, geschaeftsnummer: m[1], erwaegung: null, normalisiert: { de: `BGH, ${m[1]}`, fr: `BGH, ${m[1]}`, it: `BGH, ${m[1]}` } });
+  }
+  for (const m of text.matchAll(OGH_RE)) {
+    const gz = m[1].replace(/^(\d+)\s?(Ob[AS]?)\s?/, "$1 $2 ");
+    treffer.push({ art: "ogh", roh: m[0], position: m.index, geschaeftsnummer: gz, erwaegung: null, normalisiert: { de: `OGH ${gz}`, fr: `OGH ${gz}`, it: `OGH ${gz}` } });
   }
   for (const m of text.matchAll(BGE_RE)) {
     const [, , band, teilRoh, seite, erw] = m;
@@ -37575,13 +37901,14 @@ function zitateExtrahieren(text) {
   }
   for (const m of text.matchAll(BGER_RE)) {
     const nr = m[1];
+    const e = m[2] ?? null;
     treffer.push({
       art: "bger",
       roh: m[0],
       position: m.index,
       geschaeftsnummer: nr,
-      erwaegung: null,
-      normalisiert: { de: `Urteil ${nr}`, fr: `arr\xEAt ${nr}`, it: `sentenza ${nr}` }
+      erwaegung: e,
+      normalisiert: { de: `Urteil ${nr}${e ? ` E. ${e}` : ""}`, fr: `arr\xEAt ${nr}${e ? ` consid. ${e}` : ""}`, it: `sentenza ${nr}${e ? ` consid. ${e}` : ""}` }
     });
   }
   return treffer.sort((a, b) => a.position - b.position);
@@ -37592,7 +37919,7 @@ function zitatFormat(zitat) {
   if (gefunden.length === 1 && gefunden[0].roh.trim() === t) return { gueltig: true, zitat: gefunden[0], grund: null };
   if (/^Art\.?\s+[A-ZÄÖÜ]/.test(t)) return { gueltig: false, zitat: null, grund: "Die Artikelnummer muss direkt nach \xABArt.\xBB stehen, die Abk\xFCrzung des Erlasses am Schluss (z. B. \xABArt. 100 OR\xBB)." };
   if (gefunden.length > 1) return { gueltig: false, zitat: null, grund: "Mehr als ein Zitat erkannt. Bitte einzeln pr\xFCfen oder zitate_extrahieren verwenden." };
-  return { gueltig: false, zitat: null, grund: "Kein g\xFCltiges Zitat erkannt. Erwartet z. B. \xABArt. 100 Abs. 1 OR\xBB, \xABBGE 145 III 225 E. 4\xBB oder \xAB4A_123/2020\xBB." };
+  return { gueltig: false, zitat: null, grund: "Kein g\xFCltiges Zitat erkannt. Erwartet z. B. \xABArt. 100 Abs. 1 OR\xBB, \xABArt. 6 DSGVO\xBB, \xAB\xA7 307 BGB\xBB, \xABBGE 145 III 225 E. 4\xBB, \xAB4A_123/2020\xBB, \xABC-287/19\xBB, \xABXI ZR 26/20\xBB oder \xAB8 Ob 24/18i\xBB." };
 }
 
 // src/werkzeuge.ts
@@ -37609,13 +37936,46 @@ var QUELLE_JE_RO = {
   LU: LU_SPARQL
 };
 function artikelUndAbsatz(s) {
-  const m = /^(?:Art(?:ikel)?\.?\s*|§\s*)?(\d+\s*[a-z]*)\s*(?:(?:Abs\.|al\.|cpv\.|para\.?)\s*(\d+[a-z]?)|\((\d+[a-z]?)\))?\s*$/i.exec(s.trim());
+  const ohneFein = s.trim().replace(/\s+(?:Satz|S\.|lit\.|Buchst\.|Bst\.|let\.|lett\.|Nr\.|Ziff\.|Z|UAbs\.|Unterabs\.|Halbsatz|Hs\.)\s*[\w.]+(?=\s|$).*$/i, "");
+  const m = /^(?:Art(?:ikel)?\.?\s*|§\s*)?(\d+\s*[a-z]*)\s*(?:(?:Abs\.|al\.|cpv\.|para\.?)\s*(\d+[a-z]?)|\((\d+[a-z]?)\))?\s*$/i.exec(ohneFein);
   if (!m) throw new Error(`Artikelangabe \xAB${s}\xBB nicht lesbar. Beispiele: \xAB28\xBB, \xAB28 Abs. 3\xBB, \xAB675u\xBB.`);
   return { artikel: m[1].replace(/\s+/g, ""), absatz: m[2] ?? m[3] };
+}
+function vollstaendigkeitPruefen(r) {
+  const abs = r.absaetze;
+  if (!abs?.length) return r;
+  const verdacht = abs.filter((x) => {
+    const t = x.text.trim();
+    return t.length > 0 && !/[.!?;:)»"“…]$/.test(t) && !/^(Aufgehoben|Abrogé|Abrogato|aufgehoben|\(weggefallen\)|weggefallen)/i.test(t);
+  });
+  return verdacht.length ? { ...r, warnung: `Text m\xF6glicherweise unvollst\xE4ndig (Absatz ${verdacht.map((v) => v.nr || "ohne Nummer").join(", ")} endet mitten im Satz). Bitte an der Quelle \xAB${r.quelle}\xBB gegenlesen und so kennzeichnen.` } : r;
+}
+function pinpointSuchen(volltext, wert) {
+  const muster = new RegExp(`(^|\\n)\\s*${wert.replace(/\./g, "\\.")}\\.?(\\s|\\n)`);
+  const m = muster.exec(volltext);
+  if (!m) return { gefunden: false, auszug: null };
+  return { gefunden: true, auszug: volltext.slice(m.index, m.index + 700).trim() };
 }
 function werkzeuge(abruf) {
   return {
     async gesetz_suchen(a) {
+      if (a.rechtsordnung === "EU" || a.rechtsordnung === "DE" || a.rechtsordnung === "AT") {
+        try {
+          const r = a.rechtsordnung === "EU" ? await euSuchen(abruf, a.suchbegriff) : a.rechtsordnung === "DE" ? await deSuchen(abruf, a.suchbegriff) : await atSuchen(abruf, a.suchbegriff, a.stichtag ?? heute());
+          return {
+            quelle: a.rechtsordnung === "EU" ? CELLAR_SPARQL : a.rechtsordnung === "DE" ? "https://www.gesetze-im-internet.de/gii-toc.xml" : "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
+            abgerufen_am: r.abgerufen_am,
+            aus_cache: r.aus_cache,
+            verifiziert: r.wert.length > 0,
+            rechtsordnung: a.rechtsordnung,
+            ...r.wert.length === 0 && { fehler: `Kein Treffer f\xFCr \xAB${a.suchbegriff}\xBB. Die Titelsuche ist wortgenau; andere Wortform versuchen.` },
+            treffer: r.wert,
+            hinweis: a.rechtsordnung === "EU" ? "In artikel_holen die CELEX als gesetz verwenden." : a.rechtsordnung === "DE" ? "In artikel_holen den Pfad als gesetz verwenden (z. B. \xABkredwg\xBB)." : "In artikel_holen die Abk\xFCrzung oder den Kurztitel als gesetz verwenden."
+          };
+        } catch (e) {
+          return { ...fehler(e, a.rechtsordnung === "EU" ? CELLAR_SPARQL : "https://www.gesetze-im-internet.de"), rechtsordnung: a.rechtsordnung };
+        }
+      }
       try {
         const r = await gesetzSuchen(abruf, a.suchbegriff, a.sprache ?? "de");
         return {
@@ -37631,6 +37991,9 @@ function werkzeuge(abruf) {
       }
     },
     async artikel_holen(a) {
+      return vollstaendigkeitPruefen(await this.artikelHolenRoh(a));
+    },
+    async artikelHolenRoh(a) {
       const ro = a.rechtsordnung ?? "CH";
       const stichtag = a.stichtag ?? heute();
       try {
@@ -37648,6 +38011,7 @@ function werkzeuge(abruf) {
             celex: w2.celex,
             in_kraft: w2.in_kraft,
             stand_der_fassung: w2.fassung,
+            ...w2.in_kraft === false && { warnung: "Dieser Rechtsakt ist laut CELLAR nicht mehr in Kraft. Nachfolgeregelung pr\xFCfen (gesetz_suchen mit rechtsordnung EU)." },
             artikel: w2.artikel.nummer,
             marginalie: w2.artikel.marginalie,
             absaetze: w2.artikel.absaetze,
@@ -37672,12 +38036,14 @@ function werkzeuge(abruf) {
             rechtsordnung: ro,
             erlass: w2.erlass,
             abkuerzung: w2.abkuerzung,
-            stand_der_fassung: w2.stand,
+            // AT: RIS liefert die am Stichtag geltende Fassung; das Datum ist der Beginn dieses Wortlauts.
+            ...ro === "AT" ? { stand_der_fassung: `geltende Fassung am ${stichtag}`, wortlaut_in_kraft_seit: w2.stand } : { stand_der_fassung: w2.stand },
             artikel: w2.artikel.nummer,
             marginalie: w2.artikel.marginalie,
             absaetze,
             datei: w2.datei,
-            ...ro === "DE" && { hinweis: "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt." }
+            ...ro === "DE" && { hinweis: "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt." },
+            ...ro === "DE" && a.stichtag && a.stichtag !== heute() && { warnung: `gesetze-im-internet.de f\xFChrt nur die aktuelle Fassung. Der Stichtag ${a.stichtag} wurde nicht ber\xFCcksichtigt; f\xFCr fr\xFChere oder k\xFCnftige Fassungen das Bundesgesetzblatt pr\xFCfen.` }
           };
         }
         if (ro !== "CH") throw new Error(`Rechtsordnung \xAB${ro}\xBB ist noch nicht angebunden. Verf\xFCgbar: CH, EU, DE, AT, LU. Litauen (LT): amtliche Portale blocken maschinelle Abrufe. Frankreich (FR): braucht ein L\xE9gifrance-Konto (PISTE).`);
@@ -37696,7 +38062,8 @@ function werkzeuge(abruf) {
           artikel: e.artikel.nummer,
           marginalie: e.artikel.marginalie,
           absaetze: e.artikel.absaetze,
-          datei: e.datei
+          datei: e.datei,
+          ...e.naechste_fassung && { naechste_fassung: e.naechste_fassung, hinweis: `Ab ${e.naechste_fassung} gilt eine neue Fassung dieses Erlasses. Ob sich dieser Artikel \xE4ndert, mit stichtag \xAB${e.naechste_fassung}\xBB pr\xFCfen.` }
         };
       } catch (e) {
         return { ...fehler(e, QUELLE_JE_RO[ro] ?? SPARQL), rechtsordnung: ro };
@@ -37719,7 +38086,7 @@ function werkzeuge(abruf) {
     },
     async eu_urteil_holen(a) {
       try {
-        const r = await euUrteilHolen(abruf, a.rechtssache, a.sprache ?? "de", a.ab_zeichen ?? 0, Math.min(a.max_zeichen ?? 2e4, 5e4));
+        const r = await euUrteilHolen(abruf, a.rechtssache, a.sprache ?? "de", a.ab_zeichen ?? 0, Math.min(a.max_zeichen ?? 8e3, 5e4));
         return { quelle: r.wert.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, ...r.wert };
       } catch (e) {
         return fehler(e, CELLAR_SPARQL);
@@ -37738,6 +38105,24 @@ function werkzeuge(abruf) {
       return this.quellePruefen(f.zitat, basis);
     },
     async quellePruefen(z2, basis) {
+      if (z2.art === "gesetz" && z2.rechtsordnung !== "CH") {
+        const art = [z2.artikel, z2.absatz && `Abs. ${z2.absatz}`].filter(Boolean).join(" ");
+        const versuche = z2.rechtsordnung === "EU" ? ["EU"] : ["DE", "AT"];
+        const fehlerJe = [];
+        let letzte = null;
+        for (const ro of versuche) {
+          const r = await this.artikel_holen({ rechtsordnung: ro, gesetz: z2.gesetz.replace(/\s+(19|20)\d{2}$/, ""), artikel: art });
+          if (!r.fehler) return { ...r, an_quelle_geprueft: true, existiert: true, ...basis, normalisiert: z2.normalisiert };
+          fehlerJe.push(`${ro}: ${r.fehler}`);
+          letzte = r;
+        }
+        return { ...letzte, fehler: fehlerJe.join(" | "), an_quelle_geprueft: true, existiert: false, ...basis, normalisiert: z2.normalisiert };
+      }
+      if (z2.art === "eugh" || z2.art === "bgh" || z2.art === "ogh") {
+        const r = z2.art === "eugh" ? await this.eu_urteil_holen({ rechtssache: z2.geschaeftsnummer, max_zeichen: z2.erwaegung ? 5e4 : 0, ...z2.erwaegung && { ab_zeichen: 0 } }) : await this.entscheid_holen({ rechtsordnung: z2.art === "bgh" ? "DE" : "AT", zitat_oder_nummer: z2.geschaeftsnummer, max_zeichen: 0 });
+        if (!r.fehler && z2.art === "eugh" && z2.erwaegung) return this.pinpointAntwort(r, z2, basis, `Rn. ${z2.erwaegung}`);
+        return { ...r, volltext: void 0, an_quelle_geprueft: true, existiert: !r.fehler, ...basis, normalisiert: z2.normalisiert };
+      }
       if (z2.art === "gesetz") {
         const art = [z2.artikel, z2.absatz && `Abs. ${z2.absatz}`].filter(Boolean).join(" ");
         const r = await this.artikel_holen({ gesetz: z2.gesetz.replace(/^SR\s*/, ""), artikel: art });
@@ -37752,6 +38137,19 @@ function werkzeuge(abruf) {
       }
       const referenz = z2.art === "bge" ? `BGE ${z2.band} ${z2.teil} ${z2.seite}` : z2.geschaeftsnummer;
       try {
+        if (z2.erwaegung) {
+          const voll = await entscheidHolen(abruf, referenz, 0, 4e5);
+          return this.pinpointAntwort({
+            quelle: voll.wert.link,
+            abgerufen_am: voll.abgerufen_am,
+            aus_cache: voll.aus_cache,
+            verifiziert: true,
+            datum: voll.wert.datum,
+            regeste: voll.wert.regeste,
+            volltext: voll.wert.volltext,
+            quellenangabe: QUELLENANGABE
+          }, z2, basis, `E. ${z2.erwaegung}`);
+        }
         const r = await entscheidHolen(abruf, referenz, 0, 0);
         return {
           quelle: r.wert.link,
@@ -37769,6 +38167,22 @@ function werkzeuge(abruf) {
       } catch (e) {
         return { ...fehler(e, SUCHE), an_quelle_geprueft: true, existiert: false, ...basis, normalisiert: z2.normalisiert };
       }
+    },
+    /** Entscheid existiert; jetzt muss auch die zitierte Stelle (E. oder Rn.) im Volltext stehen. */
+    pinpointAntwort(r, z2, basis, stelle) {
+      const p = pinpointSuchen(String(r.volltext ?? ""), z2.erwaegung);
+      const { volltext: _v, ...rest } = r;
+      return p.gefunden ? { ...rest, verifiziert: true, an_quelle_geprueft: true, existiert: true, pinpoint_gefunden: true, pinpoint: stelle, pinpoint_auszug: p.auszug, ...basis, normalisiert: z2.normalisiert } : {
+        ...rest,
+        verifiziert: false,
+        an_quelle_geprueft: true,
+        existiert: true,
+        pinpoint_gefunden: false,
+        pinpoint: stelle,
+        ...basis,
+        normalisiert: z2.normalisiert,
+        fehler: `Den Entscheid gibt es, aber ${stelle} wurde im Volltext nicht gefunden. Pinpoint pr\xFCfen; so nicht zitieren.`
+      };
     },
     async entscheide_suchen(a) {
       try {
@@ -37790,11 +38204,16 @@ function werkzeuge(abruf) {
       }
     },
     async entscheid_holen(a) {
+      const max = Math.min(a.max_zeichen ?? 8e3, 5e4);
       try {
-        const r = await entscheidHolen(abruf, a.zitat_oder_nummer, a.ab_zeichen ?? 0, Math.min(a.max_zeichen ?? 2e4, 5e4));
+        if (a.rechtsordnung === "DE" || a.rechtsordnung === "AT") {
+          const r2 = a.rechtsordnung === "DE" ? await deEntscheidHolen(abruf, a.zitat_oder_nummer, a.ab_zeichen ?? 0, max) : await atEntscheidHolen(abruf, a.zitat_oder_nummer, a.ab_zeichen ?? 0, max);
+          return { quelle: r2.wert.link, abgerufen_am: r2.abgerufen_am, aus_cache: r2.aus_cache, verifiziert: true, ...r2.wert };
+        }
+        const r = await entscheidHolen(abruf, a.zitat_oder_nummer, a.ab_zeichen ?? 0, max);
         return { quelle: r.wert.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, ...r.wert };
       } catch (e) {
-        return fehler(e, SUCHE);
+        return { ...fehler(e, a.rechtsordnung === "DE" ? "https://www.rechtsprechung-im-internet.de" : a.rechtsordnung === "AT" ? "https://data.bka.gv.at/ris/api/v2.6/Judikatur" : SUCHE), rechtsordnung: a.rechtsordnung ?? "CH" };
       }
     },
     async status() {
@@ -37813,6 +38232,9 @@ function werkzeuge(abruf) {
         await pruefe("EU CELLAR", CELLAR_SPARQL, { method: "POST", headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent("ASK { ?s ?p ?o }") }),
         await pruefe("DE gesetze-im-internet.de", "https://www.gesetze-im-internet.de/bgb/", { method: "HEAD" }),
         await pruefe("AT RIS", "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Titel=ABGB&Abschnitt.Von=1&Abschnitt.Bis=1&Abschnitt.Typ=Paragraph", { method: "GET" }),
+        await pruefe("DE Rechtsprechung (rechtsprechung-im-internet.de)", "https://www.rechtsprechung-im-internet.de/rii-toc.xml", { method: "HEAD" }),
+        await pruefe("AT RIS Judikatur", "https://data.bka.gv.at/ris/api/v2.6/Judikatur?Applikation=Justiz&Geschaeftszahl=8Ob24/18i&Dokumenttyp.SucheInEntscheidungstexten=true", { method: "GET" }),
+        await pruefe("AT RIS Dokumente", "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019037/NOR12019037.xml", { method: "HEAD" }),
         await pruefe("LU Legilux", LU_SPARQL, { method: "POST", headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent("ASK { ?s ?p ?o }") }),
         await pruefe("entscheidsuche.ch", SUCHE, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"size":0,"query":{"match_all":{}}}' })
       ];
@@ -37832,6 +38254,12 @@ function werkzeuge(abruf) {
 // src/index.ts
 var w = werkzeuge(netzAbrufer);
 var server = new McpServer({ name: "bettercallwallee", version: VERSION });
+function werkzeugProtokoll(werkzeug, argumente) {
+  const datei = process.env.BCW_WERKZEUGPROTOKOLL;
+  if (!datei) return;
+  const kurz = Object.fromEntries(Object.entries(argumente).map(([k, v]) => [k, typeof v === "string" && v.length > 200 ? `[Text, ${v.length} Zeichen, nicht protokolliert]` : v]));
+  appendFileSync2(datei, JSON.stringify({ zeit: (/* @__PURE__ */ new Date()).toISOString(), werkzeug, argumente: kurz }) + "\n");
+}
 var antwort = (a) => ({
   content: [{ type: "text", text: JSON.stringify(a, null, 1) }],
   structuredContent: a,
@@ -37840,29 +38268,43 @@ var antwort = (a) => ({
 var sprache = external_exports.enum(["de", "fr", "it"]).optional().describe("Sprache der Fassung, Standard de");
 var lesend = { readOnlyHint: true, openWorldHint: true };
 server.registerTool("gesetz_suchen", {
-  title: "Bundeserlass suchen (Fedlex)",
-  description: "Findet geltende Bundeserlasse nach SR-Nummer (z. B. \xAB220\xBB), Abk\xFCrzung (OR, ZGB, DSG, CO, LPD) oder Stichwort im Titel. Liefert SR-Nummer, Titel, Abk\xFCrzung und Link. Nur Stichworte senden, nie Vertragstext.",
-  inputSchema: { suchbegriff: external_exports.string().min(1).max(80), sprache },
+  title: "Erlass suchen (CH, EU, DE, AT)",
+  description: "Findet geltende Erlasse. CH (Standard, Fedlex): SR-Nummer, Abk\xFCrzung (OR, ZGB, DSG, CO, LPD) oder Stichwort im Titel. EU (CELLAR): Stichworte im deutschen Titel geltender Verordnungen und Richtlinien, liefert CELEX. DE (gesetze-im-internet.de): Stichworte im Titel, liefert Pfad. AT (RIS): Wort aus dem Titel, liefert Kurztitel und Abk\xFCrzung. Nur Stichworte senden, nie Vertragstext.",
+  inputSchema: {
+    suchbegriff: external_exports.string().min(1).max(80),
+    sprache,
+    rechtsordnung: external_exports.enum(["CH", "EU", "DE", "AT"]).optional().describe("Standard CH"),
+    stichtag: external_exports.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Nur AT: JJJJ-MM-TT, Standard heute")
+  },
   annotations: lesend
-}, async (a) => antwort(await w.gesetz_suchen(a)));
+}, async (a) => {
+  werkzeugProtokoll("gesetz_suchen", a);
+  return antwort(await w.gesetz_suchen(a));
+});
 server.registerTool("artikel_holen", {
   title: "Gesetzesartikel im Wortlaut (CH, EU, DE, AT)",
   description: "Holt einen Artikel im amtlichen Wortlaut aus der am Stichtag geltenden Fassung, mit Abs\xE4tzen, Titel, Stand und Link. rechtsordnung: CH (Fedlex, Standard), EU (CELLAR; gesetz = DSGVO, PSD2, CELEX oder \xABVerordnung (EU) 2016/679\xBB), DE (gesetze-im-internet.de; Abk\xFCrzung wie BGB, ZAG, GwG), AT (RIS; Abk\xFCrzung wie ABGB, ZaDiG), LU (Legilux; ELI-Pfad wie \xABloi/2009/11/10/n1\xBB oder Stichworte aus dem Titel; nur Franz\xF6sisch). LT und FR sind nicht angebunden. Artikel z. B. \xAB100\xBB, \xAB100 Abs. 1\xBB, \xAB675u\xBB.",
   inputSchema: {
     rechtsordnung: external_exports.enum(["CH", "EU", "DE", "AT", "LU"]).optional().describe("Standard CH"),
     gesetz: external_exports.string().min(1).max(60).describe("Abk\xFCrzung, SR-Nummer oder EU-Bezeichnung"),
-    artikel: external_exports.string().min(1).max(40),
+    artikel: external_exports.string().min(1).max(40).describe("z. B. \xAB100\xBB, \xAB100 Abs. 1\xBB, \xAB675u\xBB, \xAB6 Abs. 1 Buchst. f\xBB (liefert den ganzen Absatz)"),
     sprache: external_exports.enum(["de", "fr", "it", "en"]).optional().describe("Sprache der Fassung, Standard de; en nur EU"),
     stichtag: external_exports.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("JJJJ-MM-TT, Standard heute")
   },
   annotations: lesend
-}, async (a) => antwort(await w.artikel_holen(a)));
+}, async (a) => {
+  werkzeugProtokoll("artikel_holen", a);
+  return antwort(await w.artikel_holen(a));
+});
 server.registerTool("eu_rechtsprechung", {
   title: "EuGH-Urteile zu einem EU-Rechtsakt (CELLAR)",
   description: "Listet Urteile des Gerichtshofs der EU, die einen Rechtsakt auslegen, laut den amtlichen Metadaten (z. B. \xABPSD2\xBB, \xABDSGVO\xBB, CELEX). Mit Rechtssache, ECLI, Datum und Link.",
   inputSchema: { rechtsakt: external_exports.string().min(1).max(60) },
   annotations: lesend
-}, async (a) => antwort(await w.eu_rechtsprechung(a)));
+}, async (a) => {
+  werkzeugProtokoll("eu_rechtsprechung", a);
+  return antwort(await w.eu_rechtsprechung(a));
+});
 server.registerTool("eu_urteil_holen", {
   title: "EuGH-Urteil im Wortlaut (CELLAR)",
   description: "Holt ein Urteil des Gerichtshofs der EU nach Rechtssache (\xABC-287/19\xBB) oder CELEX: Kopf, Tenor, Volltext seitenweise, Link und Quellenangabe.",
@@ -37873,19 +38315,28 @@ server.registerTool("eu_urteil_holen", {
     max_zeichen: external_exports.number().int().min(0).max(5e4).optional()
   },
   annotations: lesend
-}, async (a) => antwort(await w.eu_urteil_holen(a)));
+}, async (a) => {
+  werkzeugProtokoll("eu_urteil_holen", a);
+  return antwort(await w.eu_urteil_holen(a));
+});
 server.registerTool("zitate_extrahieren", {
   title: "Zitate im Text finden (lokal)",
   description: "Findet Gesetzeszitate, BGE-Zitate und Gesch\xE4ftsnummern des Bundesgerichts in einem Text, mit Position. L\xE4uft rein lokal ohne Netz; der Text verl\xE4sst den Rechner nicht.",
   inputSchema: { text: external_exports.string().max(5e5) },
   annotations: { readOnlyHint: true, openWorldHint: false }
-}, async (a) => antwort(w.zitate_extrahieren(a)));
+}, async (a) => {
+  werkzeugProtokoll("zitate_extrahieren", a);
+  return antwort(w.zitate_extrahieren(a));
+});
 server.registerTool("zitat_pruefen", {
   title: "Zitat pr\xFCfen",
   description: "Pr\xFCft ein einzelnes Zitat (\xABArt. 100 Abs. 1 OR\xBB, \xABBGE 145 III 225 E. 4\xBB, \xAB4A_123/2020\xBB): Format (lokal), Bestandteile, normalisierte Schreibweise de/fr/it und, falls an_quelle_pruefen nicht false ist, die Existenz an Fedlex oder entscheidsuche.ch.",
   inputSchema: { zitat: external_exports.string().min(1).max(120), an_quelle_pruefen: external_exports.boolean().optional() },
   annotations: lesend
-}, async (a) => antwort(await w.zitat_pruefen(a)));
+}, async (a) => {
+  werkzeugProtokoll("zitat_pruefen", a);
+  return antwort(await w.zitat_pruefen(a));
+});
 server.registerTool("entscheide_suchen", {
   title: "Entscheide suchen (entscheidsuche.ch)",
   description: `Sucht Gerichtsentscheide mit Stichworten (h\xF6chstens 200 Zeichen, kein Vertragstext, keine Parteinamen, keine Betr\xE4ge). Sammlung: BGE (Standard), BGer, Bund, Kanton (mit kanton=ZH usw.) oder alle. H\xF6chstens ${MAX_TREFFER} Treffer je Aufruf.`,
@@ -37900,21 +38351,31 @@ server.registerTool("entscheide_suchen", {
     ab: external_exports.number().int().min(0).max(1e3).optional().describe("Versatz f\xFCr die n\xE4chste Seite")
   },
   annotations: lesend
-}, async (a) => antwort(await w.entscheide_suchen(a)));
+}, async (a) => {
+  werkzeugProtokoll("entscheide_suchen", a);
+  return antwort(await w.entscheide_suchen(a));
+});
 server.registerTool("entscheid_holen", {
-  title: "Entscheid im Wortlaut (entscheidsuche.ch)",
-  description: "Holt einen Entscheid nach BGE-Zitat oder Gesch\xE4ftsnummer: Regeste, Volltext (seitenweise \xFCber ab_zeichen), Link und Quellenangabe.",
+  title: "Entscheid im Wortlaut (CH, DE, AT)",
+  description: "Holt einen Entscheid im Wortlaut. CH (Standard, entscheidsuche.ch): BGE-Zitat oder Gesch\xE4ftsnummer wie \xAB4A_123/2020\xBB. DE (rechtsprechung-im-internet.de, nur Bundesgerichte): Aktenzeichen wie \xABXI ZR 26/20\xBB. AT (RIS Justiz): Gesch\xE4ftszahl wie \xAB8 Ob 24/18i\xBB. Mit Regeste oder Leitsatz, Volltext seitenweise \xFCber ab_zeichen, Link und Quellenangabe.",
   inputSchema: {
+    rechtsordnung: external_exports.enum(["CH", "DE", "AT"]).optional().describe("Standard CH"),
     zitat_oder_nummer: external_exports.string().min(1).max(60),
     ab_zeichen: external_exports.number().int().min(0).optional(),
-    max_zeichen: external_exports.number().int().min(0).max(5e4).optional()
+    max_zeichen: external_exports.number().int().min(0).max(5e4).optional().describe("Standard 8000")
   },
   annotations: lesend
-}, async (a) => antwort(await w.entscheid_holen(a)));
+}, async (a) => {
+  werkzeugProtokoll("entscheid_holen", a);
+  return antwort(await w.entscheid_holen(a));
+});
 server.registerTool("status", {
   title: "Status der Quellen",
   description: "Pr\xFCft je Quelle, ob sie erreichbar ist, mit Antwortzeit und Grund bei Fehlern; dazu Cache-Gr\xF6sse und Version.",
   inputSchema: {},
   annotations: lesend
-}, async () => antwort(await w.status()));
+}, async () => {
+  werkzeugProtokoll("status", {});
+  return antwort(await w.status());
+});
 await server.connect(new StdioServerTransport());

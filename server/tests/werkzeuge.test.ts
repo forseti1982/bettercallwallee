@@ -542,3 +542,11 @@ describe("Testrunde 11: Pinpoints (Erwägung, Randnummer)", () => {
     assert.equal(r.existiert, true);
   });
 });
+
+describe("Testrunden 12 und 13: Fassung von Urteilen und österreichischen Normen", () => {
+  test("AT: Fassung am Stichtag und Beginn des Wortlauts sind getrennt", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "AT", gesetz: "ZaDiG", artikel: "56", stichtag: STICHTAG });
+    assert.equal(r.stand_der_fassung, `geltende Fassung am ${STICHTAG}`);
+    assert.match(String(r.wortlaut_in_kraft_seit), /^\d{4}-\d{2}-\d{2}$/);
+  });
+});

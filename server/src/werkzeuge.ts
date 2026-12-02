@@ -125,7 +125,9 @@ export function werkzeuge(abruf: Abrufer) {
           }
           return {
             quelle: w.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, rechtsordnung: ro,
-            erlass: w.erlass, abkuerzung: w.abkuerzung, stand_der_fassung: w.stand,
+            erlass: w.erlass, abkuerzung: w.abkuerzung,
+            // AT: RIS liefert die am Stichtag geltende Fassung; das Datum ist der Beginn dieses Wortlauts.
+            ...(ro === "AT" ? { stand_der_fassung: `geltende Fassung am ${stichtag}`, wortlaut_in_kraft_seit: w.stand } : { stand_der_fassung: w.stand }),
             artikel: w.artikel.nummer, marginalie: w.artikel.marginalie, absaetze, datei: w.datei,
             ...(ro === "DE" && { hinweis: "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt." }),
             ...(ro === "DE" && a.stichtag && a.stichtag !== heute() && { warnung: `gesetze-im-internet.de führt nur die aktuelle Fassung. Der Stichtag ${a.stichtag} wurde nicht berücksichtigt; für frühere oder künftige Fassungen das Bundesgesetzblatt prüfen.` }),

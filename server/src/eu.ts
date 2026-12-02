@@ -237,6 +237,16 @@ export async function euUrteilHolen(abruf: Abrufer, eingabe: string, sprache: Eu
   }
   const text = zuText(doc.wert.replace(/<(script|style|head)\b[\s\S]*?<\/\1>/gi, "").replace(/<\/(p|div|tr|li|h\d)>/gi, "\n")).replace(/\n\s*\n+/g, "\n");
   const tenor = text.search(/(für Recht erkannt|déclare et arrête|dichiara e statuisce|hereby rules)/i);
+  // Welche Rechtsakte legt das Urteil aus, und gelten sie noch? (z. B. C-337/20 zur aufgehobenen PSD1)
+  const ausgelegt = await gecacht(`eu:legtaus:${celex}`, TTL_URTEIL, async () => {
+    const z = await sparql(abruf, `SELECT DISTINCT ?akt ?inkraft WHERE {
+  ?c cdm:resource_legal_id_celex "${celex}"^^xsd:string ; cdm:case-law_interpretes_resource_legal ?w .
+  ?w cdm:resource_legal_id_celex ?akt . FILTER(REGEX(STR(?akt), "^3[0-9]{4}[RLD][0-9]{4}$"))
+  OPTIONAL { ?w cdm:resource_legal_in-force ?inkraft }
+} LIMIT 20`);
+    return z.map((r) => ({ celex: r.akt.value, in_kraft: r.inkraft ? r.inkraft.value === "1" || r.inkraft.value === "true" : null }));
+  }).catch(() => null);
+  const aufgehoben = ausgelegt?.wert.filter((x) => x.in_kraft === false) ?? [];
   return {
     abgerufen_am: doc.abgerufen_am, aus_cache: doc.aus_cache,
     wert: {
@@ -245,6 +255,8 @@ export async function euUrteilHolen(abruf: Abrufer, eingabe: string, sprache: Eu
       tenor: tenor >= 0 ? text.slice(tenor, tenor + 3000) : null,
       volltext: text.slice(ab, ab + max), volltext_laenge: text.length, weiter_ab: ab + max < text.length ? ab + max : null,
       link: `https://eur-lex.europa.eu/legal-content/${sprache.toUpperCase()}/TXT/?uri=CELEX:${celex}`,
+      ausgelegte_rechtsakte: ausgelegt?.wert ?? null,
+      ...(aufgehoben.length && { hinweis_fassung: `Das Urteil legt nicht mehr geltendes Recht aus (${aufgehoben.map((x) => x.celex).join(", ")}). Als Beleg für die Nachfolgeregelung nur verwenden, wenn der Wortlaut übereinstimmt, und so kennzeichnen («ergangen zu …»).` }),
       quellenangabe: "Quelle: Amt für Veröffentlichungen der EU (CELLAR). Massgeblich ist die in der Sammlung der Rechtsprechung veröffentlichte Fassung.",
     },
   };
