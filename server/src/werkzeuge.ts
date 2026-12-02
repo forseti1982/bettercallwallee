@@ -31,9 +31,13 @@ const QUELLE_JE_RO: Record<string, string> = {
   CH: SPARQL, EU: CELLAR_SPARQL, DE: "https://www.gesetze-im-internet.de", AT: "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht", LU: LU_SPARQL,
 };
 
-/** «100 Abs. 1», «28 Abs. 3», «73(1)» → Artikel und Absatz */
+/**
+ * «100 Abs. 1», «28 Abs. 3», «73(1)», «6 Abs. 1 Buchst. f», «675u Abs. 1 Satz 2» → Artikel und Absatz.
+ * Feinere Angaben (Satz, lit., Buchst., Nr., Ziff., Z, UAbs.) werden für den Abruf ignoriert; der ganze Absatz kommt zurück.
+ */
 function artikelUndAbsatz(s: string): { artikel: string; absatz?: string } {
-  const m = /^(?:Art(?:ikel)?\.?\s*|§\s*)?(\d+\s*[a-z]*)\s*(?:(?:Abs\.|al\.|cpv\.|para\.?)\s*(\d+[a-z]?)|\((\d+[a-z]?)\))?\s*$/i.exec(s.trim());
+  const ohneFein = s.trim().replace(/\s+(?:Satz|S\.|lit\.|Buchst\.|Bst\.|let\.|lett\.|Nr\.|Ziff\.|Z|UAbs\.|Unterabs\.|Halbsatz|Hs\.)\s*[\w.]+(?=\s|$).*$/i, "");
+  const m = /^(?:Art(?:ikel)?\.?\s*|§\s*)?(\d+\s*[a-z]*)\s*(?:(?:Abs\.|al\.|cpv\.|para\.?)\s*(\d+[a-z]?)|\((\d+[a-z]?)\))?\s*$/i.exec(ohneFein);
   if (!m) throw new Error(`Artikelangabe «${s}» nicht lesbar. Beispiele: «28», «28 Abs. 3», «675u».`);
   return { artikel: m[1].replace(/\s+/g, ""), absatz: m[2] ?? m[3] };
 }
@@ -142,7 +146,7 @@ export function werkzeuge(abruf: Abrufer) {
 
     async eu_urteil_holen(a: { rechtssache: string; sprache?: EuSprache; ab_zeichen?: number; max_zeichen?: number }): Promise<Antwort> {
       try {
-        const r = await euUrteilHolen(abruf, a.rechtssache, a.sprache ?? "de", a.ab_zeichen ?? 0, Math.min(a.max_zeichen ?? 20000, 50000));
+        const r = await euUrteilHolen(abruf, a.rechtssache, a.sprache ?? "de", a.ab_zeichen ?? 0, Math.min(a.max_zeichen ?? 8000, 50000));
         return { quelle: r.wert.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, ...r.wert };
       } catch (e) { return fehler(e, CELLAR_SPARQL); }
     },
@@ -224,7 +228,8 @@ export function werkzeuge(abruf: Abrufer) {
     },
 
     async entscheid_holen(a: { zitat_oder_nummer: string; ab_zeichen?: number; max_zeichen?: number; rechtsordnung?: "CH" | "DE" | "AT" }): Promise<Antwort> {
-      const max = Math.min(a.max_zeichen ?? 20000, 50000);
+      // Standard 8000 Zeichen: spart Kontext; Tenor, Regeste oder Leitsatz kommen immer mit, mehr über ab_zeichen
+      const max = Math.min(a.max_zeichen ?? 8000, 50000);
       try {
         if (a.rechtsordnung === "DE" || a.rechtsordnung === "AT") {
           const r = a.rechtsordnung === "DE"

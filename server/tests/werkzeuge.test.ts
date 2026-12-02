@@ -485,3 +485,20 @@ describe("Testrunde 6: Suche Österreich", () => {
     assert.equal((r.treffer as { abkuerzung: string }[])[0].abkuerzung, "ZaDiG 2018");
   });
 });
+
+describe("Testrunde 8 und 9: Artikelangaben und Textmenge", () => {
+  test("«28 Abs. 3 Buchst. a» liefert den ganzen Absatz 3 statt eines Lesefehlers", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "EU", gesetz: "DSGVO", artikel: "28 Abs. 3 Buchst. a", stichtag: STICHTAG });
+    assert.equal(r.verifiziert, true, String(r.fehler));
+    assert.deepEqual((r.absaetze as { nr: string }[]).map((a) => a.nr), ["3"]);
+  });
+  test("«675u Satz 2» liefert § 675u BGB", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "DE", gesetz: "BGB", artikel: "675u Satz 2" });
+    assert.equal(r.artikel, "§ 675u");
+  });
+  test("Entscheide kommen standardmässig gekürzt (8000 Zeichen) mit Hinweis auf die Fortsetzung", async () => {
+    const r = await w.entscheid_holen({ zitat_oder_nummer: "BGE 145 III 225" });
+    assert.ok(String(r.volltext).length <= 8000);
+    assert.ok(Number(r.weiter_ab) > 0);
+  });
+});

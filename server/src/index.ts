@@ -35,7 +35,7 @@ server.registerTool("artikel_holen", {
   inputSchema: {
     rechtsordnung: z.enum(["CH", "EU", "DE", "AT", "LU"]).optional().describe("Standard CH"),
     gesetz: z.string().min(1).max(60).describe("Abkürzung, SR-Nummer oder EU-Bezeichnung"),
-    artikel: z.string().min(1).max(40),
+    artikel: z.string().min(1).max(40).describe("z. B. «100», «100 Abs. 1», «675u», «6 Abs. 1 Buchst. f» (liefert den ganzen Absatz)"),
     sprache: z.enum(["de", "fr", "it", "en"]).optional().describe("Sprache der Fassung, Standard de; en nur EU"),
     stichtag: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("JJJJ-MM-TT, Standard heute"),
   },
@@ -98,7 +98,7 @@ server.registerTool("entscheid_holen", {
     rechtsordnung: z.enum(["CH", "DE", "AT"]).optional().describe("Standard CH"),
     zitat_oder_nummer: z.string().min(1).max(60),
     ab_zeichen: z.number().int().min(0).optional(),
-    max_zeichen: z.number().int().min(0).max(50000).optional(),
+    max_zeichen: z.number().int().min(0).max(50000).optional().describe("Standard 8000"),
   },
   annotations: lesend,
 }, async (a) => antwort(await w.entscheid_holen(a)));
