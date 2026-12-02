@@ -1,0 +1,32 @@
+{
+  "name": "bettercallwallee",
+  "displayName": "BettercallWallee",
+  "version": "0.1.0",
+  "description": "Rechtsrecherche und Vorprüfung nach Schweizer Recht mit 18 Fachspezialisten. Jede Aussage wird an Fedlex (Bundesrecht) oder entscheidsuche.ch (Rechtsprechung) belegt. Keine Rechtsberatung.",
+  "author": {
+    "name": "Martin Bitzer, Wallee Group AG"
+  },
+  "homepage": "https://github.com/forseti1982/bettercallwallee",
+  "repository": "https://github.com/forseti1982/bettercallwallee",
+  "keywords": [
+    "recht",
+    "schweiz",
+    "fedlex",
+    "bundesgericht",
+    "vertragspruefung"
+  ],
+  "network": {
+    "hosts": [
+      "fedlex.data.admin.ch",
+      "entscheidsuche.ch"
+    ]
+  },
+  "mcpServers": {
+    "bettercallwallee": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/dist/server.mjs"
+      ]
+    }
+  }
+}

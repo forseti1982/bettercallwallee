@@ -1,0 +1,13 @@
+{
+  "name": "wallee-bettercallwallee",
+  "description": "BettercallWallee: Rechtsrecherche nach Schweizer Recht mit belegten Quellen (Fedlex, entscheidsuche.ch).",
+  "owner": {
+    "name": "Martin Bitzer, Wallee Group AG"
+  },
+  "plugins": [
+    {
+      "name": "bettercallwallee",
+      "source": "./"
+    }
+  ]
+}
