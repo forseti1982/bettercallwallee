@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+# Vertragsunterlagen und andere vertrauliche Dateien gehören nie ins Repo
+*.pdf
+*.docx
+unterlagen/
+.env

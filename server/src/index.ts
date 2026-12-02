@@ -1,0 +1,88 @@
+// MCP-Server «bettercallwallee» über stdio.
+
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+import { MAX_TREFFER } from "./entscheide.ts";
+import { netzAbrufer, VERSION } from "./http.ts";
+import { werkzeuge, type Antwort } from "./werkzeuge.ts";
+
+const w = werkzeuge(netzAbrufer);
+const server = new McpServer({ name: "bettercallwallee", version: VERSION });
+
+const antwort = (a: Antwort) => ({
+  content: [{ type: "text" as const, text: JSON.stringify(a, null, 1) }],
+  structuredContent: a,
+  isError: Boolean(a.fehler),
+});
+const sprache = z.enum(["de", "fr", "it"]).optional().describe("Sprache der Fassung, Standard de");
+const lesend = { readOnlyHint: true, openWorldHint: true };
+
+server.registerTool("gesetz_suchen", {
+  title: "Bundeserlass suchen (Fedlex)",
+  description: "Findet geltende Bundeserlasse nach SR-Nummer (z. B. «220»), Abkürzung (OR, ZGB, DSG, CO, LPD) oder Stichwort im Titel. Liefert SR-Nummer, Titel, Abkürzung und Link. Nur Stichworte senden, nie Vertragstext.",
+  inputSchema: { suchbegriff: z.string().min(1).max(80), sprache },
+  annotations: lesend,
+}, async (a) => antwort(await w.gesetz_suchen(a)));
+
+server.registerTool("artikel_holen", {
+  title: "Gesetzesartikel im Wortlaut (Fedlex)",
+  description: "Holt einen Artikel eines Bundeserlasses im amtlichen Wortlaut aus der am Stichtag geltenden Fassung, mit Absätzen, Marginalie, Stand und Link. Artikel z. B. «100», «100 Abs. 1», «8a».",
+  inputSchema: {
+    gesetz: z.string().min(1).max(40).describe("Abkürzung oder SR-Nummer, z. B. «OR» oder «220»"),
+    artikel: z.string().min(1).max(40),
+    sprache,
+    stichtag: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("JJJJ-MM-TT, Standard heute"),
+  },
+  annotations: lesend,
+}, async (a) => antwort(await w.artikel_holen(a)));
+
+server.registerTool("zitate_extrahieren", {
+  title: "Zitate im Text finden (lokal)",
+  description: "Findet Gesetzeszitate, BGE-Zitate und Geschäftsnummern des Bundesgerichts in einem Text, mit Position. Läuft rein lokal ohne Netz; der Text verlässt den Rechner nicht.",
+  inputSchema: { text: z.string().max(500_000) },
+  annotations: { readOnlyHint: true, openWorldHint: false },
+}, async (a) => antwort(w.zitate_extrahieren(a)));
+
+server.registerTool("zitat_pruefen", {
+  title: "Zitat prüfen",
+  description: "Prüft ein einzelnes Zitat («Art. 100 Abs. 1 OR», «BGE 145 III 225 E. 4», «4A_123/2020»): Format (lokal), Bestandteile, normalisierte Schreibweise de/fr/it und, falls an_quelle_pruefen nicht false ist, die Existenz an Fedlex oder entscheidsuche.ch.",
+  inputSchema: { zitat: z.string().min(1).max(120), an_quelle_pruefen: z.boolean().optional() },
+  annotations: lesend,
+}, async (a) => antwort(await w.zitat_pruefen(a)));
+
+server.registerTool("entscheide_suchen", {
+  title: "Entscheide suchen (entscheidsuche.ch)",
+  description: `Sucht Gerichtsentscheide mit Stichworten (höchstens 200 Zeichen, kein Vertragstext, keine Parteinamen, keine Beträge). Sammlung: BGE (Standard), BGer, Bund, Kanton (mit kanton=ZH usw.) oder alle. Höchstens ${MAX_TREFFER} Treffer je Aufruf.`,
+  inputSchema: {
+    suchbegriffe: z.string().min(1).max(200),
+    sammlung: z.enum(["BGE", "BGer", "Bund", "Kanton", "alle"]).optional(),
+    kanton: z.string().regex(/^[A-Za-z]{2}$/).optional(),
+    jahr_von: z.number().int().min(1875).max(2100).optional(),
+    jahr_bis: z.number().int().min(1875).max(2100).optional(),
+    artikel: z.string().max(40).optional().describe("Artikelbezug als Wortfolge, z. B. «Art. 100 OR»"),
+    anzahl: z.number().int().min(1).max(MAX_TREFFER).optional(),
+    ab: z.number().int().min(0).max(1000).optional().describe("Versatz für die nächste Seite"),
+  },
+  annotations: lesend,
+}, async (a) => antwort(await w.entscheide_suchen(a)));
+
+server.registerTool("entscheid_holen", {
+  title: "Entscheid im Wortlaut (entscheidsuche.ch)",
+  description: "Holt einen Entscheid nach BGE-Zitat oder Geschäftsnummer: Regeste, Volltext (seitenweise über ab_zeichen), Link und Quellenangabe.",
+  inputSchema: {
+    zitat_oder_nummer: z.string().min(1).max(60),
+    ab_zeichen: z.number().int().min(0).optional(),
+    max_zeichen: z.number().int().min(0).max(50000).optional(),
+  },
+  annotations: lesend,
+}, async (a) => antwort(await w.entscheid_holen(a)));
+
+server.registerTool("status", {
+  title: "Status der Quellen",
+  description: "Prüft je Quelle, ob sie erreichbar ist, mit Antwortzeit und Grund bei Fehlern; dazu Cache-Grösse und Version.",
+  inputSchema: {},
+  annotations: lesend,
+}, async () => antwort(await w.status()));
+
+await server.connect(new StdioServerTransport());
