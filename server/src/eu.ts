@@ -13,31 +13,8 @@ const CELLAR_CELEX = "http://publications.europa.eu/resource/celex/";
 const SPRACHE = { de: "deu", fr: "fra", it: "ita", en: "eng" } as const;
 export type EuSprache = keyof typeof SPRACHE;
 
-/**
- * Gebräuchliche Kurzbezeichnungen. Jede CELEX ist am 02.12.2026 an CELLAR geprüft
- * (Abruf 200, Titel stimmt). PSD3 und PSR fehlen: Endfassung im Amtsblatt nicht nachgewiesen.
- */
-export const EU_KURZ: Record<string, string> = {
-  DSGVO: "32016R0679", GDPR: "32016R0679", RGPD: "32016R0679",
-  PSD2: "32015L2366", DSP2: "32015L2366", ZDRL: "32015L2366",
-  IFR: "32015R0751", "INTERCHANGE-VO": "32015R0751",
-  EMD2: "32009L0110", "E-GELD-RL": "32009L0110",
-  "INSTANT-PAYMENTS-VO": "32024R0886", IPR: "32024R0886",
-  "SEPA-VO": "32012R0260",
-  CBPR: "32021R1230",
-  AMLR: "32024R1624", "AMLA-VO": "32024R1620", AMLD6: "32024L1640",
-  TFR: "32023R1113", "GELDTRANSFER-VO": "32023R1113",
-  MICA: "32023R1114", DORA: "32022R2554",
-  // Kollisionsrecht, Zuständigkeit, Verbraucher- und Digitalrecht (geprüft 02.12.2026, Titel im Dokument)
-  "ROM I": "32008R0593", "ROM-I": "32008R0593", "ROM-I-VO": "32008R0593",
-  "ROM II": "32007R0864", "ROM-II": "32007R0864", "ROM-II-VO": "32007R0864",
-  "BRÜSSEL IA": "32012R1215", "BRÜSSEL-IA": "32012R1215", EUGVVO: "32012R1215",
-  EIDAS: "32014R0910",
-  "KLAUSEL-RL": "31993L0013", "KLAUSELRICHTLINIE": "31993L0013",
-  "VERBRAUCHERRECHTE-RL": "32011L0083", VRRL: "32011L0083",
-  "DIGITALE-INHALTE-RL": "32019L0770",
-  DSA: "32022R2065", DMA: "32022R1925",
-};
+import { EU_KURZ } from "./eu-kurz.ts";
+export { EU_KURZ };
 
 /** «DSGVO», «32016R0679», «Verordnung (EU) 2016/679», «Richtlinie (EU) 2015/2366», «VO 2016/679» → CELEX */
 export function celexAus(eingabe: string): string {
@@ -242,7 +219,12 @@ export function urteilCelex(eingabe: string): string {
 
 export async function euUrteilHolen(abruf: Abrufer, eingabe: string, sprache: EuSprache, ab = 0, max = 20000) {
   const celex = urteilCelex(eingabe);
-  const doc = await dokument(abruf, celex, sprache, TTL_URTEIL);
+  let doc: { wert: string; abgerufen_am: string; aus_cache: boolean };
+  try { doc = await dokument(abruf, celex, sprache, TTL_URTEIL); }
+  catch (e) {
+    if (e instanceof QuellenFehler) throw e;
+    throw new Error(`Rechtssache ${rechtssacheAus(celex) ?? eingabe} (CELEX ${celex}) ist in CELLAR nicht als Urteil in «${sprache}» vorhanden. Möglich: Es gibt sie nicht, sie endete ohne Urteil (z. B. Beschluss), oder sie liegt nur in anderen Sprachen vor.`);
+  }
   const text = zuText(doc.wert.replace(/<(script|style|head)\b[\s\S]*?<\/\1>/gi, "").replace(/<\/(p|div|tr|li|h\d)>/gi, "\n")).replace(/\n\s*\n+/g, "\n");
   const tenor = text.search(/(für Recht erkannt|déclare et arrête|dichiara e statuisce|hereby rules)/i);
   return {

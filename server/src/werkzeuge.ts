@@ -148,6 +148,26 @@ export function werkzeuge(abruf: Abrufer) {
     },
 
     async quellePruefen(z: Zitat, basis: object): Promise<Antwort> {
+      if (z.art === "gesetz" && z.rechtsordnung !== "CH") {
+        // EU: an CELLAR; «§»: zuerst DE, dann AT. Gefunden ist nur, was die Quelle liefert.
+        const art = [z.artikel, z.absatz && `Abs. ${z.absatz}`].filter(Boolean).join(" ");
+        const versuche: Rechtsordnung[] = z.rechtsordnung === "EU" ? ["EU"] : ["DE", "AT"];
+        const fehlerJe: string[] = [];
+        let letzte: Antwort | null = null;
+        for (const ro of versuche) {
+          const r = await this.artikel_holen({ rechtsordnung: ro, gesetz: z.gesetz.replace(/\s+(19|20)\d{2}$/, ""), artikel: art });
+          if (!r.fehler) return { ...r, an_quelle_geprueft: true, existiert: true, ...basis, normalisiert: z.normalisiert };
+          fehlerJe.push(`${ro}: ${r.fehler}`);
+          letzte = r;
+        }
+        return { ...letzte!, fehler: fehlerJe.join(" | "), an_quelle_geprueft: true, existiert: false, ...basis, normalisiert: z.normalisiert };
+      }
+      if (z.art === "eugh" || z.art === "bgh" || z.art === "ogh") {
+        const r = z.art === "eugh"
+          ? await this.eu_urteil_holen({ rechtssache: z.geschaeftsnummer!, max_zeichen: 0 })
+          : await this.entscheid_holen({ rechtsordnung: z.art === "bgh" ? "DE" : "AT", zitat_oder_nummer: z.geschaeftsnummer!, max_zeichen: 0 });
+        return { ...r, an_quelle_geprueft: true, existiert: !r.fehler, ...basis, normalisiert: z.normalisiert };
+      }
       if (z.art === "gesetz") {
         const art = [z.artikel, z.absatz && `Abs. ${z.absatz}`].filter(Boolean).join(" ");
         const r = await this.artikel_holen({ gesetz: z.gesetz.replace(/^SR\s*/, ""), artikel: art });

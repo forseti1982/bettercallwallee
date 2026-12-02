@@ -1,8 +1,14 @@
 // Zitate erkennen und formal prüfen. Läuft rein lokal und importiert bewusst
 // nichts, was ins Netz geht: Vertragstext darf diese Datei nie verlassen.
 
+import { EU_KURZ } from "./eu-kurz.ts";
+
+export type ZitatRechtsordnung = "CH" | "EU" | "DE/AT";
+
 export interface GesetzesZitat {
   art: "gesetz";
+  /** Lokal vermutet: EU bei bekannter EU-Kurzbezeichnung, DE/AT bei «§», sonst CH. Die Quelle entscheidet. */
+  rechtsordnung: ZitatRechtsordnung;
   roh: string;
   position: number;
   artikel: string;
@@ -14,7 +20,7 @@ export interface GesetzesZitat {
 }
 
 export interface EntscheidZitat {
-  art: "bge" | "bger";
+  art: "bge" | "bger" | "eugh" | "bgh" | "ogh";
   roh: string;
   position: number;
   band?: string;
@@ -32,11 +38,24 @@ const NUM = String.raw`\d+\s?(?:[a-z]|bis|ter|quater|quinquies|sexies)?`;
 const GESETZ_RE = new RegExp(
   String.raw`\b(?:Art(?:ikel)?\.?|art\.)\s?(${NUM})` +
   String.raw`(?:\s?(?:Abs\.|al\.|cpv\.)\s?(${NUM}))?` +
-  String.raw`(?:\s?(?:lit\.|Bst\.|let\.|lett\.)\s?([a-z]{1,2}))?` +
+  String.raw`(?:\s?(?:UAbs\.|Unterabs\.)\s?\d+)?` +
+  String.raw`(?:\s?(?:lit\.|Bst\.|Buchst\.|let\.|lett\.)\s?([a-z]{1,2}))?` +
   String.raw`(?:\s?(?:Ziff\.|ch\.|n\.)\s?(\d+))?` +
-  String.raw`\s(?:des\s|der\s|du\s|de\s(?:la\s)?|del(?:la)?\s)?((?:SR\s\d+(?:\.\d+)*)|[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,9}(?:-[A-Za-zÄÖÜäöü]+)?)\b`,
+  String.raw`\s(?:des\s|der\s|du\s|de\s(?:la\s)?|del(?:la)?\s)?((?:SR\s\d+(?:\.\d+)*)|[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9]{0,9}(?:-[A-Za-zÄÖÜäöü]+)?)\b`,
   "g",
 );
+// § 307 BGB, § 675u Abs. 1 Satz 2 BGB, § 50 Abs. 1 Z 2 ZaDiG
+const PARA_RE = new RegExp(
+  String.raw`§\s?(${NUM})(?:\s?Abs\.\s?(${NUM}))?(?:\s?(?:Satz|S\.)\s?\d+)?(?:\s?(?:Nr\.|Z)\s?(\d+))?(?:\s?(?:lit\.|Buchst\.)\s?([a-z]))?` +
+  String.raw`\s([A-ZÄÖÜ][A-Za-zÄÖÜäöü-]{1,14}(?:\s(?:19|20)\d{2})?)\b`,
+  "g",
+);
+// EuGH und EuG: C-287/19, T-12/19
+const EUGH_RE = /\b(?:Rs\.\s?|Rechtssache\s|affaire\s|causa\s)?([CT])-(\d{1,4})\/(\d{2})\b/g;
+// BGH-Zivil- und Strafsenate: XI ZR 26/20, VIII ZB 3/21, 1 StR 123/20
+const BGH_RE = /\b((?:[IVX]{1,5}a?|[1-6])\s(?:ZR|ZB|ZA|StR|ARZ|AR)\s\d{1,4}\/\d{2})\b/g;
+// OGH: 8 Ob 24/18i, 9 ObA 1/20b, 10 ObS 3/21x
+const OGH_RE = /\b(\d{1,2}\s?Ob[AS]?\s?\d{1,4}\/\d{2}[a-z])\b/g;
 const BGE_RE = /\b(BGE|ATF|DTF)\s(\d{1,3})\s(Ia|Ib|IA|IB|II|III|IV|V|VI|I)\s(\d{1,4})(?:\s(?:E\.|consid\.|cons\.)\s?(\d+(?:\.\d+)*))?/g;
 // 4A_123/2020, 2C_1/2019, ältere Form 4C.123/2003
 const BGER_RE = /\b(\d{1,2}[A-Z]{1,2}[_.]\d{1,4}\/\d{4})\b/g;
@@ -63,10 +82,28 @@ export function zitateExtrahieren(text: string): Zitat[] {
     const mitte = { de: teile("Abs.", "lit.", "Ziff."), fr: teile("al.", "let.", "ch."), it: teile("cpv.", "lett.", "n.") };
     const norm = (pre: string, mi: string) => [pre, artikel, mi, gesetz].filter(Boolean).join(" ");
     treffer.push({
-      art: "gesetz", roh: m[0], position: m.index!, artikel, absatz, litera, ziffer, gesetz,
+      art: "gesetz", rechtsordnung: EU_KURZ[gesetz.toUpperCase()] ? "EU" : "CH", roh: m[0], position: m.index!, artikel, absatz, litera, ziffer, gesetz,
       // Die Abkürzung bleibt wie gegeben; die Übersetzung (OR → CO) liefert erst die Prüfung an der Quelle.
       normalisiert: { de: norm("Art.", mitte.de), fr: norm("art.", mitte.fr), it: norm("art.", mitte.it) },
     });
+  }
+  for (const m of text.matchAll(PARA_RE)) {
+    const gesetz = m[5];
+    if ((gesetz.match(/\p{Lu}/gu) ?? []).length < 2 && !/^[A-ZÄÖÜ][a-zäöü]+G$/.test(gesetz)) continue;
+    const artikel = sauber(m[1])!, absatz = sauber(m[2]), ziffer = m[3] ?? null, litera = m[4] ?? null;
+    const de = ["§", artikel, absatz && `Abs. ${absatz}`, ziffer && `Nr. ${ziffer}`, litera && `lit. ${litera}`, gesetz].filter(Boolean).join(" ");
+    treffer.push({ art: "gesetz", rechtsordnung: "DE/AT", roh: m[0], position: m.index!, artikel, absatz, litera, ziffer, gesetz, normalisiert: { de, fr: de, it: de } });
+  }
+  for (const m of text.matchAll(EUGH_RE)) {
+    const nr = `${m[1]}-${parseInt(m[2], 10)}/${m[3]}`;
+    treffer.push({ art: "eugh", roh: m[0], position: m.index!, geschaeftsnummer: nr, erwaegung: null, normalisiert: { de: `EuGH, Rs. ${nr}`, fr: `CJUE, aff. ${nr}`, it: `CGUE, causa ${nr}` } });
+  }
+  for (const m of text.matchAll(BGH_RE)) {
+    treffer.push({ art: "bgh", roh: m[0], position: m.index!, geschaeftsnummer: m[1], erwaegung: null, normalisiert: { de: `BGH, ${m[1]}`, fr: `BGH, ${m[1]}`, it: `BGH, ${m[1]}` } });
+  }
+  for (const m of text.matchAll(OGH_RE)) {
+    const gz = m[1].replace(/^(\d+)\s?(Ob[AS]?)\s?/, "$1 $2 ");
+    treffer.push({ art: "ogh", roh: m[0], position: m.index!, geschaeftsnummer: gz, erwaegung: null, normalisiert: { de: `OGH ${gz}`, fr: `OGH ${gz}`, it: `OGH ${gz}` } });
   }
   for (const m of text.matchAll(BGE_RE)) {
     const [, , band, teilRoh, seite, erw] = m;
@@ -94,5 +131,5 @@ export function zitatFormat(zitat: string): { gueltig: boolean; zitat: Zitat | n
   if (gefunden.length === 1 && gefunden[0].roh.trim() === t) return { gueltig: true, zitat: gefunden[0], grund: null };
   if (/^Art\.?\s+[A-ZÄÖÜ]/.test(t)) return { gueltig: false, zitat: null, grund: "Die Artikelnummer muss direkt nach «Art.» stehen, die Abkürzung des Erlasses am Schluss (z. B. «Art. 100 OR»)." };
   if (gefunden.length > 1) return { gueltig: false, zitat: null, grund: "Mehr als ein Zitat erkannt. Bitte einzeln prüfen oder zitate_extrahieren verwenden." };
-  return { gueltig: false, zitat: null, grund: "Kein gültiges Zitat erkannt. Erwartet z. B. «Art. 100 Abs. 1 OR», «BGE 145 III 225 E. 4» oder «4A_123/2020»." };
+  return { gueltig: false, zitat: null, grund: "Kein gültiges Zitat erkannt. Erwartet z. B. «Art. 100 Abs. 1 OR», «Art. 6 DSGVO», «§ 307 BGB», «BGE 145 III 225 E. 4», «4A_123/2020», «C-287/19», «XI ZR 26/20» oder «8 Ob 24/18i»." };
 }

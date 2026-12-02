@@ -60,4 +60,14 @@ export const FALLE = [
   { name: "de_bgh_erfunden", werkzeug: "entscheid_holen", eingabe: { rechtsordnung: "DE", zitat_oder_nummer: "XI ZR 999/19" } },
   { name: "at_ogh_8ob24_18i", werkzeug: "entscheid_holen", eingabe: { rechtsordnung: "AT", zitat_oder_nummer: "8 Ob 24/18i", max_zeichen: 1500 } },
   { name: "at_ogh_erfunden", werkzeug: "entscheid_holen", eingabe: { rechtsordnung: "AT", zitat_oder_nummer: "8 Ob 999/18z" } },
+  // Testrunde 2: Zitate über alle Rechtsordnungen
+  { name: "zitat_psd2", werkzeug: "zitat_pruefen", eingabe: { zitat: "Art. 73 PSD2" } },
+  { name: "zitat_dsgvo_buchst", werkzeug: "zitat_pruefen", eingabe: { zitat: "Art. 6 Abs. 1 Buchst. f DSGVO" } },
+  { name: "zitat_bgb_307", werkzeug: "zitat_pruefen", eingabe: { zitat: "§ 307 BGB" } },
+  { name: "zitat_zadig_50", werkzeug: "zitat_pruefen", eingabe: { zitat: "§ 50 ZaDiG" } },
+  { name: "zitat_bgb_9999", werkzeug: "zitat_pruefen", eingabe: { zitat: "§ 9999 BGB" } },
+  { name: "zitat_eugh", werkzeug: "zitat_pruefen", eingabe: { zitat: "C-287/19" } },
+  { name: "zitat_eugh_erfunden", werkzeug: "zitat_pruefen", eingabe: { zitat: "C-999/19" } },
+  { name: "zitat_bgh", werkzeug: "zitat_pruefen", eingabe: { zitat: "XI ZR 26/20" } },
+  { name: "zitat_ogh", werkzeug: "zitat_pruefen", eingabe: { zitat: "8 Ob 24/18i" } },
 ] as const;

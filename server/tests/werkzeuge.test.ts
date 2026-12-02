@@ -389,3 +389,40 @@ describe("Testrunde 1: Lücken aus den Probeläufen", () => {
     assert.throws(() => zipErsteXml(Buffer.from("kein zip"), "Test"), /unvollständig/);
   });
 });
+
+describe("Testrunde 2: Zitate über alle Rechtsordnungen", () => {
+  test("lokale Erkennung aller Zitatarten, ohne Netz", () => {
+    const z = zitateExtrahieren("Nach § 675u BGB, Art. 73 PSD2, Rs. C-287/19, BGH XI ZR 26/20, OGH 8 Ob 24/18i und Art. 100 OR.");
+    assert.deepEqual(z.map((x) => x.art), ["gesetz", "gesetz", "eugh", "bgh", "ogh", "gesetz"]);
+    assert.deepEqual(z.filter((x) => x.art === "gesetz").map((x) => (x as { rechtsordnung: string }).rechtsordnung), ["DE/AT", "EU", "CH"]);
+    assert.equal(abgefragt.length, 0);
+  });
+
+  for (const [zitat, ro] of [["Art. 73 PSD2", "EU"], ["Art. 6 Abs. 1 Buchst. f DSGVO", "EU"], ["§ 307 BGB", "DE"], ["§ 50 ZaDiG", "AT"]] as const) {
+    test(`«${zitat}» wird in ${ro} gefunden`, async () => {
+      const r = await w.zitat_pruefen({ zitat });
+      assert.equal(r.existiert, true, String(r.fehler));
+      assert.equal(r.rechtsordnung, ro);
+    });
+  }
+
+  test("DSGVO-Zitat wird nicht mehr fälschlich an Fedlex geprüft", async () => {
+    const r = await w.zitat_pruefen({ zitat: "Art. 6 Abs. 1 Buchst. f DSGVO" });
+    assert.match(String(r.quelle), /eur-lex/);
+  });
+
+  test("erfundene Zitate: § 9999 BGB und C-999/19", async () => {
+    const a = await w.zitat_pruefen({ zitat: "§ 9999 BGB" });
+    assert.equal(a.existiert, false);
+    assert.match(String(a.fehler), /DE: .* \| AT: /);
+    const b = await w.zitat_pruefen({ zitat: "C-999/19" });
+    assert.equal(b.existiert, false);
+  });
+
+  test("EuGH, BGH und OGH existieren an der Quelle", async () => {
+    for (const zitat of ["C-287/19", "XI ZR 26/20", "8 Ob 24/18i"]) {
+      const r = await w.zitat_pruefen({ zitat });
+      assert.equal(r.existiert, true, `${zitat}: ${r.fehler}`);
+    }
+  });
+});
