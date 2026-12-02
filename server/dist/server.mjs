@@ -36674,19 +36674,20 @@ function pfad(schluessel) {
   return join(cacheOrdner(), createHash("sha256").update(schluessel).digest("hex") + ".json");
 }
 var laufend = /* @__PURE__ */ new Map();
-function gecacht(schluessel, ttl, holen) {
+function gecacht(schluessel, ttl, holen, leer) {
   const k = `${cacheOrdner()}\0${schluessel}`;
   const vorhanden = laufend.get(k);
   if (vorhanden) return vorhanden;
-  const p = gecachtEinzeln(schluessel, ttl, holen).finally(() => laufend.delete(k));
+  const p = gecachtEinzeln(schluessel, ttl, holen, leer).finally(() => laufend.delete(k));
   laufend.set(k, p);
   return p;
 }
-async function gecachtEinzeln(schluessel, ttl, holen) {
+async function gecachtEinzeln(schluessel, ttl, holen, leer) {
   const datei = pfad(schluessel);
   try {
     const roh = JSON.parse(await readFile(datei, "utf8"));
-    if (Date.now() - Date.parse(roh.abgerufen_am) < ttl) {
+    const gueltig = leer && leer.istLeer(roh.wert) ? leer.ttl : ttl;
+    if (Date.now() - Date.parse(roh.abgerufen_am) < gueltig) {
       return { wert: roh.wert, abgerufen_am: roh.abgerufen_am, aus_cache: true };
     }
   } catch {
@@ -36898,10 +36899,11 @@ async function entscheideSuchen(abruf, p) {
     };
   };
   let suchmodus = "und";
-  let r = await gecacht(`es:suche:${JSON.stringify(koerper("and"))}`, TTL_URTEIL, () => suchen(abruf, koerper("and")));
+  const leer = { istLeer: (w2) => w2.total === 0, ttl: 6 * STUNDE };
+  let r = await gecacht(`es:suche:${JSON.stringify(koerper("and"))}`, TTL_URTEIL, () => suchen(abruf, koerper("and")), leer);
   if (r.wert.total === 0 && p.suchbegriffe.trim().split(/\s+/).length > 1) {
     suchmodus = "oder";
-    r = await gecacht(`es:suche:${JSON.stringify(koerper("or"))}`, TTL_URTEIL, () => suchen(abruf, koerper("or")));
+    r = await gecacht(`es:suche:${JSON.stringify(koerper("or"))}`, TTL_URTEIL, () => suchen(abruf, koerper("or")), leer);
   }
   return { ...r, wert: { gesamt: r.wert.total, suchmodus, treffer: r.wert.quellen.map((q) => zuTreffer(q)) } };
 }
@@ -36919,7 +36921,7 @@ async function entscheidHolen(abruf, angabe, ab = 0, maxZeichen = 2e4) {
     _source: ["id", "date", "reference", "title", "abstract", "attachment.content_url", "attachment.content_type"],
     query: { bool: { must: [{ match_phrase: { reference: referenz } }], filter: bge ? [{ term: { hierarchy: "CH_BGE" } }] : [] } }
   };
-  const such = await gecacht(`es:entscheid:${referenz}`, TTL_URTEIL, () => suchen(abruf, body));
+  const such = await gecacht(`es:entscheid:${referenz}`, TTL_URTEIL, () => suchen(abruf, body), { istLeer: (w2) => w2.quellen.length === 0, ttl: 6 * STUNDE });
   const q = such.wert.quellen.find((x) => x.reference?.some((r) => r === referenz)) ?? null;
   if (!q) {
     const hinweis2 = bge ? await bgeSeiteZuordnen(abruf, referenz).catch(() => null) : null;
@@ -37447,7 +37449,7 @@ async function json2(abruf, url2, wer) {
   }
 }
 function nurStichwort(s) {
-  if (!/^[\p{L}\p{N} .\-]{1,40}$/u.test(s)) throw new Error(`\xAB${s}\xBB enth\xE4lt unzul\xE4ssige Zeichen.`);
+  if (!/^[\p{L}\p{N} ._\-]{1,40}$/u.test(s)) throw new Error(`\xAB${s}\xBB enth\xE4lt unzul\xE4ssige Zeichen.`);
   return s.trim();
 }
 function paragraphNr(s) {
@@ -37458,7 +37460,7 @@ function paragraphNr(s) {
 function absaetzeAus(teile) {
   const out = [];
   for (const t of teile.map((x) => x.trim()).filter(Boolean)) {
-    const m = /^\((\d+[a-z]?)\)\s*([\s\S]*)$/.exec(t);
+    const m = /^\((\d+(?:[a-z]|bis|ter|quater|quinquies|sexies)?)\)\s*([\s\S]*)$/.exec(t);
     if (m) out.push({ nr: m[1], text: m[2].trim() });
     else if (out.length) out[out.length - 1].text += "\n" + t;
     else out.push({ nr: "", text: t });
@@ -37605,6 +37607,15 @@ async function atArtikelHolen(abruf, gesetz, paragraph, stichtag) {
   };
 }
 var LU_SPARQL = "https://data.legilux.public.lu/sparqlendpoint";
+var LU_KURZ = {
+  "LOI 2009": "loi/2009/11/10/n1",
+  LSP: "loi/2009/11/10/n1",
+  "LOI DU 10 NOVEMBRE 2009": "loi/2009/11/10/n1",
+  "LOI DU 12 NOVEMBRE 2004": "loi/2004/11/12/n1",
+  "LOI AML": "loi/2004/11/12/n1",
+  "LOI DU 5 AVRIL 1993": "loi/1993/04/05/n1",
+  LSF: "loi/1993/04/05/n1"
+};
 var LU_ELI = "http://data.legilux.public.lu/eli/etat/leg/";
 async function luSparql(abruf, abfrage) {
   const res = await abruf(LU_SPARQL, {
@@ -37624,7 +37635,7 @@ async function luArtikelHolen(abruf, gesetz, artikel, stichtag) {
   const g = gesetz.trim();
   let werk;
   let titel = "";
-  const eli = /((?:loi|rgd|code|agd|rmin)\/\d{4}\/\d{2}\/\d{2}\/[a-z]\d+)/i.exec(g);
+  const eli = /((?:loi|rgd|code|agd|rmin)\/\d{4}\/\d{2}\/\d{2}\/[a-z]\d+)/i.exec(LU_KURZ[g.toUpperCase().replace(/\s+/g, " ")] ?? g);
   if (eli) {
     werk = LU_ELI + eli[1].toLowerCase();
   } else {
@@ -37641,11 +37652,22 @@ async function luArtikelHolen(abruf, gesetz, artikel, stichtag) {
     titel = t.wert[0].titel.value;
   }
   const k = await gecacht(`lu:kons:${werk}:${stichtag}`, TTL_GESETZ, () => luSparql(abruf, `SELECT ?k ?f WHERE {
-  ?k jolux:isMemberOf <${werk}> ; a jolux:Consolidation .
+  ?k jolux:isMemberOf <${werk}> . FILTER(CONTAINS(STR(?k), "/consolide/"))
   FILTER(STRAFTER(STR(?k), "/consolide/") <= "${stichtag.replace(/-/g, "")}")
   BIND(IRI(CONCAT(STR(?k), "/fr/xml")) AS ?man) ?man jolux:isExemplifiedBy ?f .
 } ORDER BY DESC(?k) LIMIT 1`));
-  if (k.wert.length === 0) throw new Error(`Zu ${werk.replace(LU_ELI, "")} gibt es per ${stichtag} keine konsolidierte Fassung.`);
+  if (k.wert.length === 0) {
+    const ohneDatei = await luSparql(abruf, `SELECT (MAX(STRAFTER(STR(?k), "/consolide/")) AS ?d) WHERE {
+  ?k jolux:isMemberOf <${werk}> . FILTER(CONTAINS(STR(?k), "/consolide/"))
+  FILTER(STRAFTER(STR(?k), "/consolide/") <= "${stichtag.replace(/-/g, "")}") }`).catch(() => []);
+    const d = ohneDatei[0]?.d?.value;
+    throw new Error(d ? `Legilux verzeichnet f\xFCr ${werk.replace(LU_ELI, "")} eine konsolidierte Fassung (${d}), stellt aber keine Textdatei bereit. Wortlaut nicht abrufbar; auf legilux.public.lu im Browser pr\xFCfen.` : `Zu ${werk.replace(LU_ELI, "")} gibt es per ${stichtag} keine konsolidierte Fassung.`);
+  }
+  const kuenftig = await gecacht(`lu:naechste:${werk}:${stichtag}`, TTL_GESETZ, () => luSparql(abruf, `SELECT (MIN(STRAFTER(STR(?k), "/consolide/")) AS ?d) WHERE {
+  ?k jolux:isMemberOf <${werk}> . FILTER(CONTAINS(STR(?k), "/consolide/"))
+  FILTER(STRAFTER(STR(?k), "/consolide/") > "${stichtag.replace(/-/g, "")}")
+}`)).catch(() => null);
+  const naechste = kuenftig?.wert[0]?.d?.value;
   const datei = k.wert[0].f.value.replace(/^http:/, "https:");
   const stand = /\/consolide\/(\d{4})(\d{2})(\d{2})/.exec(k.wert[0].k.value);
   const xml = await gecacht(`lu:xml:${datei}`, TTL_GESETZ, async () => {
@@ -37654,7 +37676,7 @@ async function luArtikelHolen(abruf, gesetz, artikel, stichtag) {
     return res.text;
   });
   const nr = artikel.trim().replace(/^(?:Art(?:icle)?\.?\s*)/i, "").toLowerCase();
-  const ids = nr === "1" || nr === "1er" ? ["article_1er", "article_1"] : [`article_${nr}`];
+  const ids = (nr === "1" || nr === "1er" ? ["1er", "1"] : [nr]).flatMap((x) => [`article_${x}`, `art_${x}`]);
   let block = null;
   for (const id of ids) {
     const i = xml.wert.indexOf(`<article id="${id}"`);
@@ -37682,7 +37704,8 @@ async function luArtikelHolen(abruf, gesetz, artikel, stichtag) {
       stand: `${stand[1]}-${stand[2]}-${stand[3]}`,
       artikel: { nummer, marginalie: ueberschrift ? zuText(ueberschrift).replace(/\.$/, "") : null, absaetze: absaetzeAus(teile.length ? teile : [zuText(sauber2.replace(/<num>[\s\S]*?<\/num>/, ""))]) },
       link: `https://legilux.public.lu/eli/etat/leg/${werk.replace(LU_ELI, "")}/consolide/${stand[1]}${stand[2]}${stand[3]}/fr/html`,
-      datei
+      datei,
+      naechste_fassung: naechste && /^\d{8}$/.test(naechste) ? `${naechste.slice(0, 4)}-${naechste.slice(4, 6)}-${naechste.slice(6)}` : null
     }
   };
 }
@@ -37819,7 +37842,7 @@ async function atEntscheidHolen(abruf, geschaeftszahl, ab = 0, max = 2e4) {
 // src/zitate.ts
 var NUM = String.raw`\d+\s?(?:[a-z]|bis|ter|quater|quinquies|sexies)?`;
 var GESETZ_RE = new RegExp(
-  String.raw`\b(?:Art(?:ikel)?\.?|art\.)\s?(${NUM})` + String.raw`(?:\s?(?:Abs\.|al\.|cpv\.)\s?(${NUM}))?` + String.raw`(?:\s?(?:UAbs\.|Unterabs\.)\s?\d+)?` + String.raw`(?:\s?(?:lit\.|Bst\.|Buchst\.|let\.|lett\.)\s?([a-z]{1,2}))?` + String.raw`(?:\s?(?:Ziff\.|ch\.|n\.|Nr\.)\s?(\d+))?` + String.raw`\s(?:des\s|der\s|du\s|de\s(?:la\s)?|del(?:la)?\s)?((?:SR\s\d+(?:\.\d+)*)|Rom\s(?:II|I)(?:-VO)?|Brüssel\s(?:Ia|I)(?:-VO)?|[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9]{0,9}(?:-[A-Za-zÄÖÜäöü]+)?)(?![\wÄÖÜäöü])`,
+  String.raw`\b(?:Art(?:ikel)?\.?|art\.)\s?(${NUM})` + String.raw`(?:\s?(?:Abs\.|al\.|cpv\.)\s?(${NUM}))?` + String.raw`(?:\s?(?:UAbs\.|Unterabs\.)\s?\d+)?` + String.raw`(?:\s?(?:lit\.|Bst\.|Buchst\.|let\.|lett\.)\s?([a-z]{1,2}))?` + String.raw`(?:\s?(?:Ziff\.|ch\.|n\.|Nr\.)\s?(\d+))?` + String.raw`\s(?:des\s|der\s|du\s|de\s(?:la\s)?|del(?:la)?\s)?((?:SR\s\d+(?:\.\d+)*)|Rom\s(?:II|I)(?:-VO)?|Brüssel\s(?:Ia|I)(?:-VO)?|(?:RL|VO|Richtlinie|Verordnung)\s(?:\((?:EU|EG|EWG)\)\s)?(?:Nr\.\s)?\d{2,4}\/\d{1,4}(?:\/(?:EU|EG|EWG))?|Loi\s(?:du\s\d{1,2}\s[a-zéèêûôàç]+\s)?\d{4}|LSP|[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9]{0,9}(?:-[A-Za-zÄÖÜäöü]+)?)(?![\wÄÖÜäöü])`,
   "g"
 );
 var PARA_RE = new RegExp(
@@ -37839,7 +37862,7 @@ function zitateExtrahieren(text) {
   const treffer = [];
   for (const m of text.matchAll(GESETZ_RE)) {
     const gesetz = m[5];
-    const kollision = /^(Rom|Brüssel)\s/.test(gesetz);
+    const kollision = /^(Rom|Brüssel|RL|VO|Richtlinie|Verordnung|Loi)\s/.test(gesetz) || gesetz === "LSP";
     if (KEIN_GESETZ.has(gesetz) || !gesetz.startsWith("SR") && !kollision && (gesetz.match(new RegExp("\\p{Lu}", "gu")) ?? []).length < 2) continue;
     const artikel = sauber(m[1]);
     const absatz = sauber(m[2]);
@@ -37850,7 +37873,7 @@ function zitateExtrahieren(text) {
     const norm = (pre, mi) => [pre, artikel, mi, gesetz].filter(Boolean).join(" ");
     treffer.push({
       art: "gesetz",
-      rechtsordnung: euKurz(gesetz) ? "EU" : "CH",
+      rechtsordnung: euKurz(gesetz) || /^(RL|VO|Richtlinie|Verordnung)\s/.test(gesetz) ? "EU" : /^(Loi\s|LSP$)/.test(gesetz) ? "LU" : "CH",
       roh: m[0],
       position: m.index,
       artikel,
@@ -38024,7 +38047,8 @@ function werkzeuge(abruf) {
           };
         }
         if (ro === "DE" || ro === "AT" || ro === "LU") {
-          const { artikel, absatz } = ro === "LU" ? { artikel: a.artikel.replace(/\s*(?:Abs\.|al\.|para\.?)\s*(\d+[a-z]?)$|\s*\((\d+[a-z]?)\)$/i, ""), absatz: /(?:Abs\.|al\.|para\.?)\s*(\d+[a-z]?)$|\((\d+[a-z]?)\)$/i.exec(a.artikel)?.slice(1).find(Boolean) } : artikelUndAbsatz(a.artikel);
+          const luAbs = /(?:Abs\.|al\.|para\.?)\s*(\d+(?:[a-z]|bis|ter|quater)?)$|\((\d+(?:[a-z]|bis|ter|quater)?)\)$/i;
+          const { artikel, absatz } = ro === "LU" ? { artikel: a.artikel.replace(new RegExp(`\\s*${luAbs.source}`, "i"), ""), absatz: luAbs.exec(a.artikel)?.slice(1).find(Boolean) } : artikelUndAbsatz(a.artikel);
           const r2 = ro === "DE" ? await deArtikelHolen(abruf, a.gesetz, artikel) : ro === "AT" ? await atArtikelHolen(abruf, a.gesetz, artikel, stichtag) : await luArtikelHolen(abruf, a.gesetz, artikel, stichtag);
           const w2 = r2.wert;
           let absaetze = w2.artikel.absaetze;
@@ -38047,6 +38071,7 @@ function werkzeuge(abruf) {
             absaetze,
             datei: w2.datei,
             ...ro === "DE" && { hinweis: "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt." },
+            ...ro === "LU" && w2.naechste_fassung && { naechste_fassung: w2.naechste_fassung, hinweis: `Ab ${w2.naechste_fassung} gilt eine neue konsolidierte Fassung. Mit diesem Stichtag pr\xFCfen, ob sich der Artikel \xE4ndert.` },
             ...ro === "DE" && a.stichtag && a.stichtag !== heute() && { warnung: `gesetze-im-internet.de f\xFChrt nur die aktuelle Fassung. Der Stichtag ${a.stichtag} wurde nicht ber\xFCcksichtigt; f\xFCr fr\xFChere oder k\xFCnftige Fassungen das Bundesgesetzblatt pr\xFCfen.` }
           };
         }
@@ -38111,11 +38136,12 @@ function werkzeuge(abruf) {
     async quellePruefen(z2, basis) {
       if (z2.art === "gesetz" && z2.rechtsordnung !== "CH") {
         const art = [z2.artikel, z2.absatz && `Abs. ${z2.absatz}`].filter(Boolean).join(" ");
-        const versuche = z2.rechtsordnung === "EU" ? ["EU"] : ["DE", "AT"];
+        const versuche = z2.rechtsordnung === "EU" ? ["EU"] : z2.rechtsordnung === "LU" ? ["LU"] : ["DE", "AT"];
         const fehlerJe = [];
         let letzte = null;
         for (const ro of versuche) {
-          const r = await this.artikel_holen({ rechtsordnung: ro, gesetz: z2.gesetz.replace(/\s+(19|20)\d{2}$/, ""), artikel: art });
+          const gesetz = ro === "DE" || ro === "AT" ? z2.gesetz.replace(/\s+(19|20)\d{2}$/, "") : z2.gesetz;
+          const r = await this.artikel_holen({ rechtsordnung: ro, gesetz, artikel: art });
           if (!r.fehler) return { ...r, an_quelle_geprueft: true, existiert: true, ...basis, normalisiert: z2.normalisiert };
           fehlerJe.push(`${ro}: ${r.fehler}`);
           letzte = r;
