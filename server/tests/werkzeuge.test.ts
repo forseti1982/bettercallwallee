@@ -515,3 +515,30 @@ describe("Testrunde 10: Kollisionsrecht in Zitaten", () => {
     assert.equal(celexAus("Brüssel Ia"), "32012R1215");
   });
 });
+
+describe("Testrunde 11: Pinpoints (Erwägung, Randnummer)", () => {
+  test("BGE 135 III 1 E. 2.5 wird mit Auszug bestätigt", async () => {
+    const r = await w.zitat_pruefen({ zitat: "BGE 135 III 1 E. 2.5" });
+    assert.equal(r.verifiziert, true);
+    assert.equal(r.pinpoint_gefunden, true);
+    assert.match(String(r.pinpoint_auszug), /^2\.5 /);
+  });
+  test("erfundene Erwägung E. 9.9 ist nicht verifiziert, obwohl der Entscheid existiert", async () => {
+    const r = await w.zitat_pruefen({ zitat: "BGE 135 III 1 E. 9.9" });
+    assert.equal(r.existiert, true);
+    assert.equal(r.verifiziert, false);
+    assert.match(String(r.fehler), /E\. 9\.9 wurde im Volltext nicht gefunden/);
+  });
+  test("EuGH-Randnummer: Rn. 47 bestätigt, Rn. 999 nicht", async () => {
+    const a = await w.zitat_pruefen({ zitat: "C-287/19 Rn. 47" });
+    assert.equal(a.verifiziert, true);
+    assert.match(String(a.pinpoint_auszug), /stillschweigenden Zustimmung/);
+    const b = await w.zitat_pruefen({ zitat: "C-287/19 Rn. 999" });
+    assert.equal(b.verifiziert, false);
+  });
+  test("«Art. 4 Nr. 7 DSGVO» hat gültiges Format", async () => {
+    const r = await w.zitat_pruefen({ zitat: "Art. 4 Nr. 7 DSGVO" });
+    assert.equal(r.format_gueltig, true);
+    assert.equal(r.existiert, true);
+  });
+});

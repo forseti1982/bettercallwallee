@@ -8,7 +8,7 @@ import { artikelHolen, gesetzSuchen, SPARQL, type Sprache } from "./fedlex.ts";
 import { atArtikelHolen, atSuchen, deArtikelHolen, deSuchen, luArtikelHolen, LU_SPARQL } from "./national.ts";
 import { atEntscheidHolen, deEntscheidHolen } from "./rechtsprechung.ts";
 import { VERSION, type Abrufer } from "./http.ts";
-import { zitateExtrahieren, zitatFormat, type Zitat } from "./zitate.ts";
+import { zitateExtrahieren, zitatFormat, type EntscheidZitat, type Zitat } from "./zitate.ts";
 
 export interface Antwort {
   quelle: string | null;
@@ -56,6 +56,17 @@ function vollstaendigkeitPruefen(r: Antwort): Antwort {
   return verdacht.length
     ? { ...r, warnung: `Text möglicherweise unvollständig (Absatz ${verdacht.map((v) => v.nr || "ohne Nummer").join(", ")} endet mitten im Satz). Bitte an der Quelle «${r.quelle}» gegenlesen und so kennzeichnen.` }
     : r;
+}
+
+/**
+ * Pinpoint im Volltext suchen: Erwägung («2.5») oder EuGH-Randnummer («47») am Zeilenanfang.
+ * Liefert einen kurzen Auszug, damit der Anwalt den Wortlaut gegen seine Aussage halten kann.
+ */
+function pinpointSuchen(volltext: string, wert: string): { gefunden: boolean; auszug: string | null } {
+  const muster = new RegExp(`(^|\\n)\\s*${wert.replace(/\./g, "\\.")}\\.?(\\s|\\n)`);
+  const m = muster.exec(volltext);
+  if (!m) return { gefunden: false, auszug: null };
+  return { gefunden: true, auszug: volltext.slice(m.index, m.index + 700).trim() };
 }
 
 export function werkzeuge(abruf: Abrufer) {
@@ -183,9 +194,10 @@ export function werkzeuge(abruf: Abrufer) {
       }
       if (z.art === "eugh" || z.art === "bgh" || z.art === "ogh") {
         const r = z.art === "eugh"
-          ? await this.eu_urteil_holen({ rechtssache: z.geschaeftsnummer!, max_zeichen: 0 })
+          ? await this.eu_urteil_holen({ rechtssache: z.geschaeftsnummer!, max_zeichen: z.erwaegung ? 50000 : 0, ...(z.erwaegung && { ab_zeichen: 0 }) })
           : await this.entscheid_holen({ rechtsordnung: z.art === "bgh" ? "DE" : "AT", zitat_oder_nummer: z.geschaeftsnummer!, max_zeichen: 0 });
-        return { ...r, an_quelle_geprueft: true, existiert: !r.fehler, ...basis, normalisiert: z.normalisiert };
+        if (!r.fehler && z.art === "eugh" && z.erwaegung) return this.pinpointAntwort(r, z, basis, `Rn. ${z.erwaegung}`);
+        return { ...r, volltext: undefined, an_quelle_geprueft: true, existiert: !r.fehler, ...basis, normalisiert: z.normalisiert };
       }
       if (z.art === "gesetz") {
         const art = [z.artikel, z.absatz && `Abs. ${z.absatz}`].filter(Boolean).join(" ");
@@ -203,6 +215,11 @@ export function werkzeuge(abruf: Abrufer) {
       }
       const referenz = z.art === "bge" ? `BGE ${z.band} ${z.teil} ${z.seite}` : z.geschaeftsnummer!;
       try {
+        if (z.erwaegung) {
+          const voll = await entscheidHolen(abruf, referenz, 0, 400000);
+          return this.pinpointAntwort({ quelle: voll.wert.link, abgerufen_am: voll.abgerufen_am, aus_cache: voll.aus_cache, verifiziert: true,
+            datum: voll.wert.datum, regeste: voll.wert.regeste, volltext: voll.wert.volltext, quellenangabe: QUELLENANGABE }, z, basis, `E. ${z.erwaegung}`);
+        }
         const r = await entscheidHolen(abruf, referenz, 0, 0);
         return {
           quelle: r.wert.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true,
@@ -212,6 +229,16 @@ export function werkzeuge(abruf: Abrufer) {
       } catch (e) {
         return { ...fehler(e, SUCHE), an_quelle_geprueft: true, existiert: false, ...basis, normalisiert: z.normalisiert };
       }
+    },
+
+    /** Entscheid existiert; jetzt muss auch die zitierte Stelle (E. oder Rn.) im Volltext stehen. */
+    pinpointAntwort(r: Antwort, z: EntscheidZitat, basis: object, stelle: string): Antwort {
+      const p = pinpointSuchen(String(r.volltext ?? ""), z.erwaegung!);
+      const { volltext: _v, ...rest } = r;
+      return p.gefunden
+        ? { ...rest, verifiziert: true, an_quelle_geprueft: true, existiert: true, pinpoint_gefunden: true, pinpoint: stelle, pinpoint_auszug: p.auszug, ...basis, normalisiert: z.normalisiert }
+        : { ...rest, verifiziert: false, an_quelle_geprueft: true, existiert: true, pinpoint_gefunden: false, pinpoint: stelle, ...basis, normalisiert: z.normalisiert,
+            fehler: `Den Entscheid gibt es, aber ${stelle} wurde im Volltext nicht gefunden. Pinpoint prüfen; so nicht zitieren.` };
     },
 
     async entscheide_suchen(a: SuchParameter): Promise<Antwort> {

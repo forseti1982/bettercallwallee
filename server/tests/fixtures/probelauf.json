@@ -1,7 +1,7 @@
 {
  "or_100": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T12:57:33.764Z",
+  "abgerufen_am": "2026-12-02T13:11:30.043Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -31,7 +31,7 @@
  },
  "or_100_abs1": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T12:57:33.764Z",
+  "abgerufen_am": "2026-12-02T13:11:30.043Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -53,7 +53,7 @@
  },
  "zgb_2": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_2",
-  "abgerufen_am": "2026-12-02T12:57:38.781Z",
+  "abgerufen_am": "2026-12-02T13:11:35.140Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -79,7 +79,7 @@
  },
  "or_19": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_19",
-  "abgerufen_am": "2026-12-02T12:57:33.764Z",
+  "abgerufen_am": "2026-12-02T13:11:30.043Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -105,7 +105,7 @@
  },
  "or_119": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_119",
-  "abgerufen_am": "2026-12-02T12:57:33.764Z",
+  "abgerufen_am": "2026-12-02T13:11:30.043Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -135,7 +135,7 @@
  },
  "dsg_9": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9",
-  "abgerufen_am": "2026-12-02T12:57:44.609Z",
+  "abgerufen_am": "2026-12-02T13:11:40.926Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -167,7 +167,7 @@
  },
  "or_9999": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T12:57:46.647Z",
+  "abgerufen_am": "2026-12-02T13:11:42.896Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Art. 9999 OR existiert in der Fassung vom 2026-10-01 nicht.",
@@ -175,7 +175,7 @@
  },
  "co_100_fr": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_100",
-  "abgerufen_am": "2026-12-02T12:57:49.991Z",
+  "abgerufen_am": "2026-12-02T13:11:46.529Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -205,7 +205,7 @@
  },
  "suche_dsg": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T12:57:42.755Z",
+  "abgerufen_am": "2026-12-02T13:11:39.152Z",
   "aus_cache": true,
   "verifiziert": true,
   "treffer": [
@@ -220,7 +220,7 @@
  },
  "suche_220": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T12:57:50.703Z",
+  "abgerufen_am": "2026-12-02T13:11:46.936Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -235,7 +235,7 @@
  },
  "suche_datenschutz": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T12:57:52.743Z",
+  "abgerufen_am": "2026-12-02T13:11:48.969Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -299,7 +299,7 @@
  },
  "zitat_or": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T12:57:33.764Z",
+  "abgerufen_am": "2026-12-02T13:11:30.043Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -346,7 +346,7 @@
  },
  "zitat_uwg": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de#art_8_a",
-  "abgerufen_am": "2026-12-02T12:57:58.624Z",
+  "abgerufen_am": "2026-12-02T13:11:54.970Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -391,7 +391,7 @@
  },
  "zitat_bge_229": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T12:58:03.018Z",
+  "abgerufen_am": "2026-12-02T13:11:59.195Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "BGE 145 III 229 wurde auf entscheidsuche.ch nicht als Entscheid gefunden. Seite 229 liegt vermutlich in BGE 145 III 225 (nächster Entscheid ab Seite 241). Als Pinpoint zitieren: «BGE 145 III 225 S. 229» und diesen Entscheid selbst prüfen.",
@@ -421,7 +421,7 @@
  },
  "zitat_bge_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T12:58:03.860Z",
+  "abgerufen_am": "2026-12-02T13:12:00.146Z",
   "aus_cache": false,
   "verifiziert": true,
   "an_quelle_geprueft": true,
@@ -453,7 +453,7 @@
  },
  "zitat_falsch": {
   "quelle": null,
-  "abgerufen_am": "2026-12-02T12:58:04.762Z",
+  "abgerufen_am": "2026-12-02T13:12:01.044Z",
   "aus_cache": false,
   "verifiziert": false,
   "an_quelle_geprueft": false,
@@ -464,7 +464,7 @@
  },
  "suche_entscheide": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T12:58:05.859Z",
+  "abgerufen_am": "2026-12-02T13:12:02.108Z",
   "aus_cache": false,
   "verifiziert": true,
   "gesamt": 4,
@@ -507,7 +507,7 @@
  },
  "entscheid_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T12:58:03.860Z",
+  "abgerufen_am": "2026-12-02T13:12:00.146Z",
   "aus_cache": true,
   "verifiziert": true,
   "zitat": "BGE 145 III 225",
@@ -523,7 +523,7 @@
  },
  "eu_psd2_73_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T12:58:07.452Z",
+  "abgerufen_am": "2026-12-02T13:12:04.179Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -544,7 +544,7 @@
  },
  "eu_dsgvo_28": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T12:58:09.083Z",
+  "abgerufen_am": "2026-12-02T13:12:05.427Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -601,7 +601,7 @@
  },
  "eu_dsgvo_999": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T12:58:10.117Z",
+  "abgerufen_am": "2026-12-02T13:12:06.503Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Artikel 999 existiert in CELEX 02016R0679-20160504, 32016R0679 nicht.",
@@ -609,7 +609,7 @@
  },
  "eu_psd2_64_fr": {
   "quelle": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T12:58:11.110Z",
+  "abgerufen_am": "2026-12-02T13:12:07.567Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -642,7 +642,7 @@
  },
  "eu_auslegung_psd2": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T12:58:11.971Z",
+  "abgerufen_am": "2026-12-02T13:12:08.248Z",
   "aus_cache": false,
   "verifiziert": true,
   "urteile": [
@@ -685,7 +685,7 @@
  },
  "eu_urteil_c287_19": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T12:58:13.101Z",
+  "abgerufen_am": "2026-12-02T13:12:09.413Z",
   "aus_cache": false,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -700,7 +700,7 @@
  },
  "de_bgb_280": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
-  "abgerufen_am": "2026-12-02T12:58:16.944Z",
+  "abgerufen_am": "2026-12-02T13:12:11.850Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -720,7 +720,7 @@
  },
  "de_bgb_675u": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__675u.html",
-  "abgerufen_am": "2026-12-02T12:58:16.944Z",
+  "abgerufen_am": "2026-12-02T13:12:11.850Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -740,7 +740,7 @@
  },
  "de_zag_10": {
   "quelle": "https://www.gesetze-im-internet.de/zag_2018/__10.html",
-  "abgerufen_am": "2026-12-02T12:58:18.309Z",
+  "abgerufen_am": "2026-12-02T13:12:13.525Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -792,7 +792,7 @@
  },
  "de_bgb_9999": {
   "quelle": "https://www.gesetze-im-internet.de",
-  "abgerufen_am": "2026-12-02T12:58:18.330Z",
+  "abgerufen_am": "2026-12-02T13:12:13.559Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "§ 9999 BGB existiert in der geltenden Fassung nicht.",
@@ -800,7 +800,7 @@
  },
  "at_abgb_1295": {
   "quelle": "https://www.ris.bka.gv.at/eli/jgs/1811/946/P1295/NOR12019037",
-  "abgerufen_am": "2026-12-02T12:58:18.830Z",
+  "abgerufen_am": "2026-12-02T13:12:13.796Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -823,7 +823,7 @@
  },
  "at_zadig_56": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P56/NOR40201199",
-  "abgerufen_am": "2026-12-02T12:58:19.537Z",
+  "abgerufen_am": "2026-12-02T13:12:14.753Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -854,7 +854,7 @@
  },
  "lu_psd_58": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
-  "abgerufen_am": "2026-12-02T12:58:21.494Z",
+  "abgerufen_am": "2026-12-02T13:12:15.984Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -873,7 +873,7 @@
  },
  "lu_mehrdeutig": {
   "quelle": "https://data.legilux.public.lu/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T12:58:22.948Z",
+  "abgerufen_am": "2026-12-02T13:12:18.057Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "«services de paiement» ist mehrdeutig: loi/2009/11/10/n1 (Loi du 10 novembre 2009 relative aux services de paiement, à l'activité d'établi); loi/2016/03/15/n3 (Loi du 15 mars 2016 relative aux produits dérivés de gré à gré, aux contrepartie). Bitte ELI-Pfad angeben.",
@@ -881,7 +881,7 @@
  },
  "eu_ifr_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32015R0751",
-  "abgerufen_am": "2026-12-02T12:58:25.320Z",
+  "abgerufen_am": "2026-12-02T13:12:20.333Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -918,7 +918,7 @@
  },
  "eu_ipr_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R0886",
-  "abgerufen_am": "2026-12-02T12:58:27.247Z",
+  "abgerufen_am": "2026-12-02T13:12:22.287Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1108,7 +1108,7 @@
  },
  "de_kwg_1": {
   "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
-  "abgerufen_am": "2026-12-02T12:58:28.673Z",
+  "abgerufen_am": "2026-12-02T13:12:23.500Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1376,7 +1376,7 @@
  },
  "at_ugb_1": {
   "quelle": "https://www.ris.bka.gv.at/eli/drgbl/1897/219/P1/NOR40069773",
-  "abgerufen_am": "2026-12-02T12:58:28.930Z",
+  "abgerufen_am": "2026-12-02T13:12:23.765Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1403,7 +1403,7 @@
  },
  "at_dsg_4": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/1999/165/A2P4/NOR40212006",
-  "abgerufen_am": "2026-12-02T12:58:29.898Z",
+  "abgerufen_am": "2026-12-02T13:12:24.737Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1442,7 +1442,7 @@
  },
  "at_zadig_50": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P50/NOR40201193",
-  "abgerufen_am": "2026-12-02T12:58:30.901Z",
+  "abgerufen_am": "2026-12-02T13:12:25.727Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1461,7 +1461,7 @@
  },
  "eu_rom1_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02008R0593-20080724",
-  "abgerufen_am": "2026-12-02T12:58:32.272Z",
+  "abgerufen_am": "2026-12-02T13:12:27.066Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1498,7 +1498,7 @@
  },
  "eu_klausel_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:01993L0013-20220528",
-  "abgerufen_am": "2026-12-02T12:58:34.103Z",
+  "abgerufen_am": "2026-12-02T13:12:28.944Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1527,7 +1527,7 @@
  },
  "eu_bruessel_25": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02012R1215-20150226",
-  "abgerufen_am": "2026-12-02T12:58:36.140Z",
+  "abgerufen_am": "2026-12-02T13:12:30.949Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1564,7 +1564,7 @@
  },
  "de_bgh_xizr26_20": {
   "quelle": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
-  "abgerufen_am": "2026-12-02T12:58:37.181Z",
+  "abgerufen_am": "2026-12-02T13:12:32.003Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1584,7 +1584,7 @@
  },
  "de_bgh_erfunden": {
   "quelle": "https://www.rechtsprechung-im-internet.de",
-  "abgerufen_am": "2026-12-02T12:58:37.274Z",
+  "abgerufen_am": "2026-12-02T13:12:32.120Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Aktenzeichen «XI ZR 999/19» ist auf rechtsprechung-im-internet.de nicht verzeichnet. Dort stehen nur Entscheide der obersten Bundesgerichte, nicht der Land- und Oberlandesgerichte.",
@@ -1592,7 +1592,7 @@
  },
  "at_ogh_8ob24_18i": {
   "quelle": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
-  "abgerufen_am": "2026-12-02T12:58:37.683Z",
+  "abgerufen_am": "2026-12-02T13:12:32.503Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1631,7 +1631,7 @@
  },
  "at_ogh_erfunden": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Judikatur",
-  "abgerufen_am": "2026-12-02T12:58:38.353Z",
+  "abgerufen_am": "2026-12-02T13:12:33.201Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Geschäftszahl «8 Ob 999/18z» ist im RIS (Justiz) nicht auffindbar.",
@@ -1639,7 +1639,7 @@
  },
  "zitat_psd2": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T12:58:07.452Z",
+  "abgerufen_am": "2026-12-02T13:12:04.179Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1693,7 +1693,7 @@
  },
  "zitat_dsgvo_buchst": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T12:58:09.083Z",
+  "abgerufen_am": "2026-12-02T13:12:05.427Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1739,7 +1739,7 @@
  },
  "zitat_bgb_307": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__307.html",
-  "abgerufen_am": "2026-12-02T12:58:16.944Z",
+  "abgerufen_am": "2026-12-02T13:12:11.850Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1792,7 +1792,7 @@
  },
  "zitat_zadig_50": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P50/NOR40201193",
-  "abgerufen_am": "2026-12-02T12:58:30.901Z",
+  "abgerufen_am": "2026-12-02T13:12:25.727Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1844,7 +1844,7 @@
  },
  "zitat_bgb_9999": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
-  "abgerufen_am": "2026-12-02T12:58:39.352Z",
+  "abgerufen_am": "2026-12-02T13:12:34.205Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "DE: § 9999 BGB existiert in der geltenden Fassung nicht. | AT: § 9999 BGB wurde im RIS per 2026-12-02 nicht gefunden.",
@@ -1877,14 +1877,13 @@
  },
  "zitat_eugh": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T12:58:13.101Z",
+  "abgerufen_am": "2026-12-02T13:12:09.413Z",
   "aus_cache": true,
   "verifiziert": true,
   "celex": "62019CJ0287",
   "rechtssache": "C-287/19",
   "kopf": "URTEIL DES GERICHTSHOFS (Erste Kammer)\n11. November 2020 (\n*1\n)\n„Vorlage zur Vorabentscheidung – Verbraucherschutz – Richtlinie (EU) 2015/2366 – Zahlungsdienste im Binnenmarkt – Art. 4 Nr. 14 – Begriff ‚Zahlungsinstrument‘ – Personalisierte multifunktionale Bankkarten – Nahfeldkommunikationsfunktion (NFC) – Art. 52 Nr. 6 Buchst. a und Art. 54 Abs. 1 – Dem Nutzer zu übermittelnde Informationen – Änderungen der Bedingungen eines Rahmenvertrags – Stillschweigende Zustimmung – Art. 63 Abs. 1 Buchst. a und b – Mit Zahlungsdiensten verbundene Rechte und Pflichten – Ausnahme für Kleinbetragszahlungsinstrumente – Tatbestandsmerkmale – Zahlungsinstrument, das nicht gesperrt werden kann – Zahlungsinstrument, das anonym genutzt wird – Zeitliche Begrenzung der Wirkungen des Urteils“\nIn der Rechtssache C-287/19\nbetreffend ein Vorabentscheidungsersuchen nach Art. 267 AEUV, eingereicht vom Obersten Gerichtshof (Österreich) mit Entscheidung vom 25. Januar 2019, beim Gerichtshof eingegangen am 5. April 2019, in dem Verfahren\nDenizBank AG\ngegen\nVerein für Konsumenteninformation\nerlässt\nDER GERICHTSHOF (Erste Kammer)\nunter Mitwirkung des Kammerpräsidenten J.-C. Bonichot, des Richters L. Bay Larsen, der Richterin C. Toader sowie der Richter M. Safjan und N. Jääskinen (Berichterstatter),\nGeneralanwalt: M. Campos Sánchez-Bordona,\nKanzler: M. Krausenböck, Verwaltungsrätin,\naufgrund des schriftlichen Verfahrens und auf die mündliche Verhandlung vom 13. Februar 2020,\nunter Berücksichtigung der Erklär",
   "tenor": "für Recht erkannt:\n1.\nArt. 52 Nr. 6 Buchst. a in Verbindung mit Art. 54 Abs. 1 der Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates vom 25. November 2015 über Zahlungsdienste im Binnenmarkt, zur Änderung der Richtlinien 2002/65/EG, 2009/110/EG und 2013/36/EU und der Verordnung (EU) Nr. 1093/2010 sowie zur Aufhebung der Richtlinie 2007/64/EG ist dahin auszulegen, dass er die Informationen und Vertragsbedingungen bestimmt, die von einem Zahlungsdienstleister mitzuteilen sind, der mit dem Nutzer seiner Dienste gemäß den in diesen Bestimmungen vorgesehenen Modalitäten eine Vermutung der Zustimmung zur Änderung des zwischen ihnen geschlossenen Rahmenvertrags vereinbaren möchte, dass er aber keine Beschränkungen hinsichtlich der Eigenschaft des Nutzers oder der Art der Vertragsbedingungen, die Gegenstand einer solchen Vereinbarung sein können, festlegt; hiervon unberührt bleibt jedoch, wenn es sich bei dem Nutzer um einen Verbraucher handelt, die Möglichkeit der Prüfung, ob diese Klauseln im Licht der Bestimmungen der Richtlinie 93/13/EWG des Rates vom 5. April 1993 über missbräuchliche Klauseln in Verbraucherverträgen missbräuchlich sind.\n2.\nArt. 4 Nr. 14 der Richtlinie 2015/2366 ist dahin auszulegen, dass es sich bei der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte, mit der Kleinbetragszahlungen zulasten des verknüpften Kundenkontos getätigt werden können, um ein „Zahlungsinstrument“ im Sinne dieser Bestimmung handelt.\n3.\nArt. 63 Abs. 1 Buchst. b der Richtlinie 2015/2366 ist dahin auszulegen, dass eine kontaktlose Kleinbetragszahlung unter Verwendung der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte als „anonyme“ Nutzung des fraglichen Zahlungsinstruments im Sinne dieser Ausnahmeregelung anzusehen ist.\n4.\nArt. 63 Abs. 1 Buchst. a der Richtlinie 2015/2366 ist dahin auszulegen, dass sich ein Zahlungsdienstleister, der sich auf die in dieser Bestimmung enthaltene Ausnahmeregelung berufen möchte, nicht darauf beschränken kann, zu behaupten, das betreffende Zahlungsinstrument könne nicht gesperrt oder seine weitere Nutzung nicht verhindert werden, obwohl dies nach dem objektiven Stand der Technik nicht nachweislich unmöglich ist.\nBonichot\nBay Larsen\nToader\nSafjan\nJääskinen\nVerkündet in öffentlicher Sitzung in Luxemburg am 11. November 2020.\nDer Kanzler\nA. Calot Escobar\nDer Präsident der Ersten Kammer\nJ.-C. Bonichot\n(\n*1\n) Verfahrenssprache: Deutsch.",
-  "volltext": "",
   "volltext_laenge": 81106,
   "weiter_ab": 0,
   "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
@@ -1913,7 +1912,7 @@
  },
  "zitat_eugh_erfunden": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T12:58:39.401Z",
+  "abgerufen_am": "2026-12-02T13:12:34.252Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Rechtssache C-999/19 (CELEX 62019CJ0999) ist in CELLAR nicht als Urteil in «de» vorhanden. Möglich: Es gibt sie nicht, sie endete ohne Urteil (z. B. Beschluss), oder sie liegt nur in anderen Sprachen vor.",
@@ -1941,7 +1940,7 @@
  },
  "zitat_bgh": {
   "quelle": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
-  "abgerufen_am": "2026-12-02T12:58:37.181Z",
+  "abgerufen_am": "2026-12-02T13:12:32.003Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1952,7 +1951,6 @@
   "dokumenttyp": "Urteil",
   "leitsatz": "Die von einer Bank für eine Vielzahl von Vertragsverhältnissen vorformulierten Klauseln\na) \"Künftige Änderungen dieser Geschäftsbedingungen und der besonderen Bedingungen werden dem Kunden spätestens zwei Monate vor dem vorgeschlagenen Zeitpunkt ihres Wirksamwerdens in Textform angeboten.\nHat der Kunde mit der Bank im Rahmen der Geschäftsbeziehung einen elektronischen Kommunikationsweg vereinbart (z.B. […] Online-Banking), können die Änderungen auch auf diesem Wege angeboten werden. Die Zustimmung des Kunden gilt als erteilt, wenn er seine Ablehnung nicht vor dem vorgeschlagenen Zeitpunkt des Wirksamwerdens der Änderungen angezeigt hat. Auf diese Genehmigungswirkung wird ihn die Bank in ihrem Angebot besonders hinweisen.\nWerden dem Kunden Änderungen von Bedingungen zu Zahlungsdiensten (z. B. Überweisungsbedingungen) angeboten, kann er den von der Änderung betroffenen Zahlungsdiensterahmenvertrag vor dem vorgeschlagenen Zeitpunkt des Wirksamwerdens der Änderungen auch fristlos und kostenfrei kündigen. Auf dieses Kündigungsrecht wird ihn die Bank in ihrem Angebot besonders hinweisen.\"\nb) \"Änderungen von Entgelten für Bankleistungen, die von Kunden im Rahmen der Geschäftsverbindung typischerweise dauerhaft in Anspruch genommen werden (zum Beispiel Konto- und Depotführung), werden dem Kunden spätestens zwei Monate vor dem vorgeschlagenen Zeitpunkt ihres Wirksamwerdens in Textform angeboten.\nHat der Kunde mit der Bank im Rahmen der Geschäftsbeziehung einen elektronischen Kommunikationsweg vereinbart (z.B. das Online-Banking), können die Änderungen auch auf diesem Wege angeboten werden. Die Zustimmung des Kunden gilt als erteilt, wenn er seine Ablehnung nicht vor dem vorgeschlagenen Zeitpunkt des Wirksamwerdens der Änderung angezeigt hat. Auf diese Genehmigungswirkung wird ihn die Bank in ihrem Angebot besonders hinweisen. Werden dem Kunden die Änderungen angeboten, kann er den von der Änderung betroffenen Vertrag vor dem vorgeschlagenen Zeitpunkt des Wirksamwerdens der Änderungen auch fristlos und kostenfrei kündigen. Auf dieses Kündigungsrecht wird ihn die Bank in ihrem Angebot besonders hinweisen. Kündigt der Kunde, wird das geänderte Entgelt für die gekündigte Geschäftsbeziehung nicht zugrunde gelegt.\nDie vorstehende Vereinbarung gilt gegenüber Verbrauchern nur dann, wenn die Bank Entgelte für die Hauptleistungen ändern will, die vom Verbraucher im Rahmen der Geschäftsverbindung typischerweise dauerhaft in Anspruch genommen werden. Eine Vereinbarung über die Änderung eines Entgelts, das auf eine über die Hauptleistung hinausgehende Zahlung des Verbrauchers gerichtet ist, kann die Bank mit dem Verbraucher nur ausdrücklich vereinbaren.\"\nsind im Verkehr mit Verbrauchern gemäß § 307 Abs. 1 Satz 1, Abs. 2 Nr. 1 BGB unwirksam.",
   "normen": "§ 145 BGB, §§ 145ff BGB, § 305 Abs 2 BGB, § 307 Abs 1 S 1 BGB, § 307 Abs 2 Nr 1 BGB, § 311 Abs 1 BGB, § 675g Abs 2 BGB",
-  "volltext": "",
   "volltext_laenge": 31803,
   "weiter_ab": 0,
   "link": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
@@ -1982,7 +1980,7 @@
  },
  "zitat_ogh": {
   "quelle": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
-  "abgerufen_am": "2026-12-02T12:58:37.683Z",
+  "abgerufen_am": "2026-12-02T13:12:32.503Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1990,7 +1988,6 @@
   "geschaeftszahl": "8 Ob 24/18i",
   "datum": "2019-01-25",
   "ecli": null,
-  "volltext": "",
   "volltext_laenge": 30908,
   "weiter_ab": 0,
   "rechtssaetze": [
@@ -2042,7 +2039,7 @@
  },
  "suche_eu_zahlungskonten": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T12:58:40.532Z",
+  "abgerufen_am": "2026-12-02T13:12:35.430Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2060,7 +2057,7 @@
  },
  "suche_de_zahlungsdienste": {
   "quelle": "https://www.gesetze-im-internet.de/gii-toc.xml",
-  "abgerufen_am": "2026-12-02T12:58:14.431Z",
+  "abgerufen_am": "2026-12-02T13:12:10.706Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2090,7 +2087,7 @@
  },
  "de_pfad_kredwg": {
   "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
-  "abgerufen_am": "2026-12-02T12:58:28.673Z",
+  "abgerufen_am": "2026-12-02T13:12:23.500Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2358,7 +2355,7 @@
  },
  "zitat_bge_150_999": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T12:58:42.874Z",
+  "abgerufen_am": "2026-12-02T13:12:37.768Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "BGE 150 III 999 wurde auf entscheidsuche.ch nicht als Entscheid gefunden. Seite 999 liegt weit hinter dem letzten bekannten Entscheid dieses Bandes (ab Seite 423). Vermutlich ist das Zitat falsch.",
@@ -2388,7 +2385,7 @@
  },
  "or_100_naechste": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T12:57:33.764Z",
+  "abgerufen_am": "2026-12-02T13:11:30.043Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -2418,7 +2415,7 @@
  },
  "de_bgb_stichtag": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
-  "abgerufen_am": "2026-12-02T12:58:16.944Z",
+  "abgerufen_am": "2026-12-02T13:12:11.850Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2447,7 +2444,7 @@
  },
  "eu_9546_17": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:01995L0046-20031120",
-  "abgerufen_am": "2026-12-02T12:58:45.188Z",
+  "abgerufen_am": "2026-12-02T13:12:40.139Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2481,7 +2478,7 @@
  },
  "suche_at_zahlungsdienste": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
-  "abgerufen_am": "2026-12-02T12:58:45.374Z",
+  "abgerufen_am": "2026-12-02T13:12:40.304Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -2493,5 +2490,302 @@
    }
   ],
   "hinweis": "In artikel_holen die Abkürzung oder den Kurztitel als gesetz verwenden."
+ },
+ "pin_bge_e25": {
+  "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-135-III-1_2009.html",
+  "abgerufen_am": "2026-12-02T13:12:40.431Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "datum": "2009-01-01",
+  "regeste": "Art. 74 Abs. 2 lit. a BGG; Rechtsfrage von grundsätzlicher Bedeutung; Allgemeine Geschäftsbedingungen; Ungewöhnlichkeitsregel - Inhaltskontrolle. Voraussetzungen für das Vorliegen einer Rechtsfrage von grundsätzlicher Bedeutung (E. 1.3). Auslegung Allgemeiner Geschäftsbedingungen (E. 2). Ungewöhnlichkeit einer Klausel bejaht, die das Kündigungsrecht des Versicherungsnehmers ausschliesst, wenn das Versicherungsunternehmen den Vertrag aufgrund einer behördlichen Anordnung anpasst (E. 3).",
+  "quellenangabe": "Quelle: entscheidsuche.ch (https://entscheidsuche.ch), offene Schnittstelle. Massgeblich ist der amtlich publizierte Entscheid.",
+  "an_quelle_geprueft": true,
+  "existiert": true,
+  "pinpoint_gefunden": true,
+  "pinpoint": "E. 2.5",
+  "pinpoint_auszug": "2.5 Rechnen die Parteien bei Vertragsabschluss mit künftigen Ereignissen, können sie für diesen Fall eine Anpassung vertraglich vorsehen. Dadurch wird der einen Partei das (Gestaltungs-)Recht eingeräumt, vom Prinzip der Vertragstreue abzuweichen und einseitig die Vertragsbestimmungen zu ändern. Damit Anpassungsklauseln aber überhaupt gültig sind, müssen regelmässig sowohl das erwartete Ereignis als auch der Umfang der Anpassung vertraglich bestimmt werden; denn ein Vertrag kommt nur zustande, wenn Leistungsinhalt sowie -umfang mindestens bestimmbar sind und so auch erfüllt werden können (BGE 84 II 266 E. 2 S. 272; vgl. KRAMER, a.a.O., Allgemeine Einleitung, N. 74 f.; BUCHER, a.a.O., N. 22",
+  "format_gueltig": true,
+  "bestandteile": {
+   "art": "bge",
+   "roh": "BGE 135 III 1 E. 2.5",
+   "position": 0,
+   "band": "135",
+   "teil": "III",
+   "seite": "1",
+   "erwaegung": "2.5",
+   "normalisiert": {
+    "de": "BGE 135 III 1 E. 2.5",
+    "fr": "ATF 135 III 1 consid. 2.5",
+    "it": "DTF 135 III 1 consid. 2.5"
+   }
+  },
+  "grund": null,
+  "normalisiert": {
+   "de": "BGE 135 III 1 E. 2.5",
+   "fr": "ATF 135 III 1 consid. 2.5",
+   "it": "DTF 135 III 1 consid. 2.5"
+  }
+ },
+ "pin_bge_e99": {
+  "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-135-III-1_2009.html",
+  "abgerufen_am": "2026-12-02T13:12:40.431Z",
+  "aus_cache": true,
+  "verifiziert": false,
+  "datum": "2009-01-01",
+  "regeste": "Art. 74 Abs. 2 lit. a BGG; Rechtsfrage von grundsätzlicher Bedeutung; Allgemeine Geschäftsbedingungen; Ungewöhnlichkeitsregel - Inhaltskontrolle. Voraussetzungen für das Vorliegen einer Rechtsfrage von grundsätzlicher Bedeutung (E. 1.3). Auslegung Allgemeiner Geschäftsbedingungen (E. 2). Ungewöhnlichkeit einer Klausel bejaht, die das Kündigungsrecht des Versicherungsnehmers ausschliesst, wenn das Versicherungsunternehmen den Vertrag aufgrund einer behördlichen Anordnung anpasst (E. 3).",
+  "quellenangabe": "Quelle: entscheidsuche.ch (https://entscheidsuche.ch), offene Schnittstelle. Massgeblich ist der amtlich publizierte Entscheid.",
+  "an_quelle_geprueft": true,
+  "existiert": true,
+  "pinpoint_gefunden": false,
+  "pinpoint": "E. 9.9",
+  "format_gueltig": true,
+  "bestandteile": {
+   "art": "bge",
+   "roh": "BGE 135 III 1 E. 9.9",
+   "position": 0,
+   "band": "135",
+   "teil": "III",
+   "seite": "1",
+   "erwaegung": "9.9",
+   "normalisiert": {
+    "de": "BGE 135 III 1 E. 9.9",
+    "fr": "ATF 135 III 1 consid. 9.9",
+    "it": "DTF 135 III 1 consid. 9.9"
+   }
+  },
+  "grund": null,
+  "normalisiert": {
+   "de": "BGE 135 III 1 E. 9.9",
+   "fr": "ATF 135 III 1 consid. 9.9",
+   "it": "DTF 135 III 1 consid. 9.9"
+  },
+  "fehler": "Den Entscheid gibt es, aber E. 9.9 wurde im Volltext nicht gefunden. Pinpoint prüfen; so nicht zitieren."
+ },
+ "pin_eugh_rn47": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
+  "abgerufen_am": "2026-12-02T13:12:09.413Z",
+  "aus_cache": true,
+  "verifiziert": true,
+  "celex": "62019CJ0287",
+  "rechtssache": "C-287/19",
+  "kopf": "URTEIL DES GERICHTSHOFS (Erste Kammer)\n11. November 2020 (\n*1\n)\n„Vorlage zur Vorabentscheidung – Verbraucherschutz – Richtlinie (EU) 2015/2366 – Zahlungsdienste im Binnenmarkt – Art. 4 Nr. 14 – Begriff ‚Zahlungsinstrument‘ – Personalisierte multifunktionale Bankkarten – Nahfeldkommunikationsfunktion (NFC) – Art. 52 Nr. 6 Buchst. a und Art. 54 Abs. 1 – Dem Nutzer zu übermittelnde Informationen – Änderungen der Bedingungen eines Rahmenvertrags – Stillschweigende Zustimmung – Art. 63 Abs. 1 Buchst. a und b – Mit Zahlungsdiensten verbundene Rechte und Pflichten – Ausnahme für Kleinbetragszahlungsinstrumente – Tatbestandsmerkmale – Zahlungsinstrument, das nicht gesperrt werden kann – Zahlungsinstrument, das anonym genutzt wird – Zeitliche Begrenzung der Wirkungen des Urteils“\nIn der Rechtssache C-287/19\nbetreffend ein Vorabentscheidungsersuchen nach Art. 267 AEUV, eingereicht vom Obersten Gerichtshof (Österreich) mit Entscheidung vom 25. Januar 2019, beim Gerichtshof eingegangen am 5. April 2019, in dem Verfahren\nDenizBank AG\ngegen\nVerein für Konsumenteninformation\nerlässt\nDER GERICHTSHOF (Erste Kammer)\nunter Mitwirkung des Kammerpräsidenten J.-C. Bonichot, des Richters L. Bay Larsen, der Richterin C. Toader sowie der Richter M. Safjan und N. Jääskinen (Berichterstatter),\nGeneralanwalt: M. Campos Sánchez-Bordona,\nKanzler: M. Krausenböck, Verwaltungsrätin,\naufgrund des schriftlichen Verfahrens und auf die mündliche Verhandlung vom 13. Februar 2020,\nunter Berücksichtigung der Erklär",
+  "tenor": "für Recht erkannt:\n1.\nArt. 52 Nr. 6 Buchst. a in Verbindung mit Art. 54 Abs. 1 der Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates vom 25. November 2015 über Zahlungsdienste im Binnenmarkt, zur Änderung der Richtlinien 2002/65/EG, 2009/110/EG und 2013/36/EU und der Verordnung (EU) Nr. 1093/2010 sowie zur Aufhebung der Richtlinie 2007/64/EG ist dahin auszulegen, dass er die Informationen und Vertragsbedingungen bestimmt, die von einem Zahlungsdienstleister mitzuteilen sind, der mit dem Nutzer seiner Dienste gemäß den in diesen Bestimmungen vorgesehenen Modalitäten eine Vermutung der Zustimmung zur Änderung des zwischen ihnen geschlossenen Rahmenvertrags vereinbaren möchte, dass er aber keine Beschränkungen hinsichtlich der Eigenschaft des Nutzers oder der Art der Vertragsbedingungen, die Gegenstand einer solchen Vereinbarung sein können, festlegt; hiervon unberührt bleibt jedoch, wenn es sich bei dem Nutzer um einen Verbraucher handelt, die Möglichkeit der Prüfung, ob diese Klauseln im Licht der Bestimmungen der Richtlinie 93/13/EWG des Rates vom 5. April 1993 über missbräuchliche Klauseln in Verbraucherverträgen missbräuchlich sind.\n2.\nArt. 4 Nr. 14 der Richtlinie 2015/2366 ist dahin auszulegen, dass es sich bei der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte, mit der Kleinbetragszahlungen zulasten des verknüpften Kundenkontos getätigt werden können, um ein „Zahlungsinstrument“ im Sinne dieser Bestimmung handelt.\n3.\nArt. 63 Abs. 1 Buchst. b der Richtlinie 2015/2366 ist dahin auszulegen, dass eine kontaktlose Kleinbetragszahlung unter Verwendung der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte als „anonyme“ Nutzung des fraglichen Zahlungsinstruments im Sinne dieser Ausnahmeregelung anzusehen ist.\n4.\nArt. 63 Abs. 1 Buchst. a der Richtlinie 2015/2366 ist dahin auszulegen, dass sich ein Zahlungsdienstleister, der sich auf die in dieser Bestimmung enthaltene Ausnahmeregelung berufen möchte, nicht darauf beschränken kann, zu behaupten, das betreffende Zahlungsinstrument könne nicht gesperrt oder seine weitere Nutzung nicht verhindert werden, obwohl dies nach dem objektiven Stand der Technik nicht nachweislich unmöglich ist.\nBonichot\nBay Larsen\nToader\nSafjan\nJääskinen\nVerkündet in öffentlicher Sitzung in Luxemburg am 11. November 2020.\nDer Kanzler\nA. Calot Escobar\nDer Präsident der Ersten Kammer\nJ.-C. Bonichot\n(\n*1\n) Verfahrenssprache: Deutsch.",
+  "volltext_laenge": 81106,
+  "weiter_ab": 50000,
+  "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
+  "quellenangabe": "Quelle: Amt für Veröffentlichungen der EU (CELLAR). Massgeblich ist die in der Sammlung der Rechtsprechung veröffentlichte Fassung.",
+  "an_quelle_geprueft": true,
+  "existiert": true,
+  "pinpoint_gefunden": true,
+  "pinpoint": "Rn. 47",
+  "pinpoint_auszug": "47\nHervorzuheben ist, dass die Vermutung der stillschweigenden Zustimmung des Zahlungsdienstnutzers, deren Geltung mit dem Zahlungsdienstleister vereinbart wurde, nach diesen Bestimmungen nur „Änderungen“ der Bedingungen des Rahmenvertrags erfasst, d. h. Anpassungen, die sich auf die Bedingungen dieses Rahmenvertrags nicht in einem solchen Maße auswirken, dass der Vorschlag des Dienstleisters in Wirklichkeit dem Abschluss eines neuen Vertrags gleichkommt. Es ist Aufgabe des nationalen Gerichts, bei dem ein Rechtsstreit über eine solche stillschweigende Zustimmung anhängig ist, zu prüfen, ob diese Voraussetzung erfüllt ist.\n48\nDagegen enthält der Wortlaut von Art. 52 Nr. 6 Buchst. a der Rich",
+  "format_gueltig": true,
+  "bestandteile": {
+   "art": "eugh",
+   "roh": "C-287/19 Rn. 47",
+   "position": 0,
+   "geschaeftsnummer": "C-287/19",
+   "erwaegung": "47",
+   "normalisiert": {
+    "de": "EuGH, Rs. C-287/19, Rn. 47",
+    "fr": "CJUE, aff. C-287/19, point 47",
+    "it": "CGUE, causa C-287/19, punto 47"
+   }
+  },
+  "grund": null,
+  "normalisiert": {
+   "de": "EuGH, Rs. C-287/19, Rn. 47",
+   "fr": "CJUE, aff. C-287/19, point 47",
+   "it": "CGUE, causa C-287/19, punto 47"
+  }
+ },
+ "pin_eugh_rn999": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
+  "abgerufen_am": "2026-12-02T13:12:09.413Z",
+  "aus_cache": true,
+  "verifiziert": false,
+  "celex": "62019CJ0287",
+  "rechtssache": "C-287/19",
+  "kopf": "URTEIL DES GERICHTSHOFS (Erste Kammer)\n11. November 2020 (\n*1\n)\n„Vorlage zur Vorabentscheidung – Verbraucherschutz – Richtlinie (EU) 2015/2366 – Zahlungsdienste im Binnenmarkt – Art. 4 Nr. 14 – Begriff ‚Zahlungsinstrument‘ – Personalisierte multifunktionale Bankkarten – Nahfeldkommunikationsfunktion (NFC) – Art. 52 Nr. 6 Buchst. a und Art. 54 Abs. 1 – Dem Nutzer zu übermittelnde Informationen – Änderungen der Bedingungen eines Rahmenvertrags – Stillschweigende Zustimmung – Art. 63 Abs. 1 Buchst. a und b – Mit Zahlungsdiensten verbundene Rechte und Pflichten – Ausnahme für Kleinbetragszahlungsinstrumente – Tatbestandsmerkmale – Zahlungsinstrument, das nicht gesperrt werden kann – Zahlungsinstrument, das anonym genutzt wird – Zeitliche Begrenzung der Wirkungen des Urteils“\nIn der Rechtssache C-287/19\nbetreffend ein Vorabentscheidungsersuchen nach Art. 267 AEUV, eingereicht vom Obersten Gerichtshof (Österreich) mit Entscheidung vom 25. Januar 2019, beim Gerichtshof eingegangen am 5. April 2019, in dem Verfahren\nDenizBank AG\ngegen\nVerein für Konsumenteninformation\nerlässt\nDER GERICHTSHOF (Erste Kammer)\nunter Mitwirkung des Kammerpräsidenten J.-C. Bonichot, des Richters L. Bay Larsen, der Richterin C. Toader sowie der Richter M. Safjan und N. Jääskinen (Berichterstatter),\nGeneralanwalt: M. Campos Sánchez-Bordona,\nKanzler: M. Krausenböck, Verwaltungsrätin,\naufgrund des schriftlichen Verfahrens und auf die mündliche Verhandlung vom 13. Februar 2020,\nunter Berücksichtigung der Erklär",
+  "tenor": "für Recht erkannt:\n1.\nArt. 52 Nr. 6 Buchst. a in Verbindung mit Art. 54 Abs. 1 der Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates vom 25. November 2015 über Zahlungsdienste im Binnenmarkt, zur Änderung der Richtlinien 2002/65/EG, 2009/110/EG und 2013/36/EU und der Verordnung (EU) Nr. 1093/2010 sowie zur Aufhebung der Richtlinie 2007/64/EG ist dahin auszulegen, dass er die Informationen und Vertragsbedingungen bestimmt, die von einem Zahlungsdienstleister mitzuteilen sind, der mit dem Nutzer seiner Dienste gemäß den in diesen Bestimmungen vorgesehenen Modalitäten eine Vermutung der Zustimmung zur Änderung des zwischen ihnen geschlossenen Rahmenvertrags vereinbaren möchte, dass er aber keine Beschränkungen hinsichtlich der Eigenschaft des Nutzers oder der Art der Vertragsbedingungen, die Gegenstand einer solchen Vereinbarung sein können, festlegt; hiervon unberührt bleibt jedoch, wenn es sich bei dem Nutzer um einen Verbraucher handelt, die Möglichkeit der Prüfung, ob diese Klauseln im Licht der Bestimmungen der Richtlinie 93/13/EWG des Rates vom 5. April 1993 über missbräuchliche Klauseln in Verbraucherverträgen missbräuchlich sind.\n2.\nArt. 4 Nr. 14 der Richtlinie 2015/2366 ist dahin auszulegen, dass es sich bei der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte, mit der Kleinbetragszahlungen zulasten des verknüpften Kundenkontos getätigt werden können, um ein „Zahlungsinstrument“ im Sinne dieser Bestimmung handelt.\n3.\nArt. 63 Abs. 1 Buchst. b der Richtlinie 2015/2366 ist dahin auszulegen, dass eine kontaktlose Kleinbetragszahlung unter Verwendung der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte als „anonyme“ Nutzung des fraglichen Zahlungsinstruments im Sinne dieser Ausnahmeregelung anzusehen ist.\n4.\nArt. 63 Abs. 1 Buchst. a der Richtlinie 2015/2366 ist dahin auszulegen, dass sich ein Zahlungsdienstleister, der sich auf die in dieser Bestimmung enthaltene Ausnahmeregelung berufen möchte, nicht darauf beschränken kann, zu behaupten, das betreffende Zahlungsinstrument könne nicht gesperrt oder seine weitere Nutzung nicht verhindert werden, obwohl dies nach dem objektiven Stand der Technik nicht nachweislich unmöglich ist.\nBonichot\nBay Larsen\nToader\nSafjan\nJääskinen\nVerkündet in öffentlicher Sitzung in Luxemburg am 11. November 2020.\nDer Kanzler\nA. Calot Escobar\nDer Präsident der Ersten Kammer\nJ.-C. Bonichot\n(\n*1\n) Verfahrenssprache: Deutsch.",
+  "volltext_laenge": 81106,
+  "weiter_ab": 50000,
+  "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
+  "quellenangabe": "Quelle: Amt für Veröffentlichungen der EU (CELLAR). Massgeblich ist die in der Sammlung der Rechtsprechung veröffentlichte Fassung.",
+  "an_quelle_geprueft": true,
+  "existiert": true,
+  "pinpoint_gefunden": false,
+  "pinpoint": "Rn. 999",
+  "format_gueltig": true,
+  "bestandteile": {
+   "art": "eugh",
+   "roh": "C-287/19 Rn. 999",
+   "position": 0,
+   "geschaeftsnummer": "C-287/19",
+   "erwaegung": "999",
+   "normalisiert": {
+    "de": "EuGH, Rs. C-287/19, Rn. 999",
+    "fr": "CJUE, aff. C-287/19, point 999",
+    "it": "CGUE, causa C-287/19, punto 999"
+   }
+  },
+  "grund": null,
+  "normalisiert": {
+   "de": "EuGH, Rs. C-287/19, Rn. 999",
+   "fr": "CJUE, aff. C-287/19, point 999",
+   "it": "CGUE, causa C-287/19, punto 999"
+  },
+  "fehler": "Den Entscheid gibt es, aber Rn. 999 wurde im Volltext nicht gefunden. Pinpoint prüfen; so nicht zitieren."
+ },
+ "zitat_dsgvo_nr": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
+  "abgerufen_am": "2026-12-02T13:12:05.427Z",
+  "aus_cache": true,
+  "verifiziert": true,
+  "rechtsordnung": "EU",
+  "erlass": "CELEX 32016R0679",
+  "celex": "02016R0679-20160504",
+  "in_kraft": true,
+  "stand_der_fassung": "konsolidiert, Stand 2016-05-04",
+  "artikel": "Artikel 4",
+  "marginalie": "Begriffsbestimmungen",
+  "absaetze": [
+   {
+    "nr": "",
+    "text": "Im Sinne dieser Verordnung bezeichnet der Ausdruck:"
+   },
+   {
+    "nr": "1",
+    "text": "„personenbezogene Daten“ alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person (im Folgenden „betroffene Person“) beziehen; als identifizierbar wird eine natürliche Person angesehen, die direkt oder indirekt, insbesondere mittels Zuordnung zu einer Kennung wie einem Namen, zu einer Kennnummer, zu Standortdaten, zu einer Online-Kennung oder zu einem oder mehreren besonderen Merkmalen, die Ausdruck der physischen, physiologischen, genetischen, psychischen, wirtschaftlichen, kulturellen oder sozialen Identität dieser natürlichen Person sind, identifiziert werden kann;"
+   },
+   {
+    "nr": "2",
+    "text": "„Verarbeitung“ jeden mit oder ohne Hilfe automatisierter Verfahren ausgeführten Vorgang oder jede solche Vorgangsreihe im Zusammenhang mit personenbezogenen Daten wie das Erheben, das Erfassen, die Organisation, das Ordnen, die Speicherung, die Anpassung oder Veränderung, das Auslesen, das Abfragen, die Verwendung, die Offenlegung durch Übermittlung, Verbreitung oder eine andere Form der Bereitstellung, den Abgleich oder die Verknüpfung, die Einschränkung, das Löschen oder die Vernichtung;"
+   },
+   {
+    "nr": "3",
+    "text": "„Einschränkung der Verarbeitung“ die Markierung gespeicherter personenbezogener Daten mit dem Ziel, ihre künftige Verarbeitung einzuschränken;"
+   },
+   {
+    "nr": "4",
+    "text": "„Profiling“ jede Art der automatisierten Verarbeitung personenbezogener Daten, die darin besteht, dass diese personenbezogenen Daten verwendet werden, um bestimmte persönliche Aspekte, die sich auf eine natürliche Person beziehen, zu bewerten, insbesondere um Aspekte bezüglich Arbeitsleistung, wirtschaftliche Lage, Gesundheit, persönliche Vorlieben, Interessen, Zuverlässigkeit, Verhalten, Aufenthaltsort oder Ortswechsel dieser natürlichen Person zu analysieren oder vorherzusagen;"
+   },
+   {
+    "nr": "5",
+    "text": "„Pseudonymisierung“ die Verarbeitung personenbezogener Daten in einer Weise, dass die personenbezogenen Daten ohne Hinzuziehung zusätzlicher Informationen nicht mehr einer spezifischen betroffenen Person zugeordnet werden können, sofern diese zusätzlichen Informationen gesondert aufbewahrt werden und technischen und organisatorischen Maßnahmen unterliegen, die gewährleisten, dass die personenbezogenen Daten nicht einer identifizierten oder identifizierbaren natürlichen Person zugewiesen werden;"
+   },
+   {
+    "nr": "6",
+    "text": "„Dateisystem“ jede strukturierte Sammlung personenbezogener Daten, die nach bestimmten Kriterien zugänglich sind, unabhängig davon, ob diese Sammlung zentral, dezentral oder nach funktionalen oder geografischen Gesichtspunkten geordnet geführt wird;"
+   },
+   {
+    "nr": "7",
+    "text": "„Verantwortlicher“ die natürliche oder juristische Person, Behörde, Einrichtung oder andere Stelle, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten entscheidet; sind die Zwecke und Mittel dieser Verarbeitung durch das Unionsrecht oder das Recht der Mitgliedstaaten vorgegeben, so kann der Verantwortliche beziehungsweise können die bestimmten Kriterien seiner Benennung nach dem Unionsrecht oder dem Recht der Mitgliedstaaten vorgesehen werden;"
+   },
+   {
+    "nr": "8",
+    "text": "„Auftragsverarbeiter“ eine natürliche oder juristische Person, Behörde, Einrichtung oder andere Stelle, die personenbezogene Daten im Auftrag des Verantwortlichen verarbeitet;"
+   },
+   {
+    "nr": "9",
+    "text": "„Empfänger“ eine natürliche oder juristische Person, Behörde, Einrichtung oder andere Stelle, der personenbezogene Daten offengelegt werden, unabhängig davon, ob es sich bei ihr um einen Dritten handelt oder nicht. Behörden, die im Rahmen eines bestimmten Untersuchungsauftrags nach dem Unionsrecht oder dem Recht der Mitgliedstaaten möglicherweise personenbezogene Daten erhalten, gelten jedoch nicht als Empfänger; die Verarbeitung dieser Daten durch die genannten Behörden erfolgt im Einklang mit den geltenden Datenschutzvorschriften gemäß den Zwecken der Verarbeitung;"
+   },
+   {
+    "nr": "10",
+    "text": "„Dritter“ eine natürliche oder juristische Person, Behörde, Einrichtung oder andere Stelle, außer der betroffenen Person, dem Verantwortlichen, dem Auftragsverarbeiter und den Personen, die unter der unmittelbaren Verantwortung des Verantwortlichen oder des Auftragsverarbeiters befugt sind, die personenbezogenen Daten zu verarbeiten;"
+   },
+   {
+    "nr": "11",
+    "text": "„Einwilligung“ der betroffenen Person jede freiwillig für den bestimmten Fall, in informierter Weise und unmissverständlich abgegebene Willensbekundung in Form einer Erklärung oder einer sonstigen eindeutigen bestätigenden Handlung, mit der die betroffene Person zu verstehen gibt, dass sie mit der Verarbeitung der sie betreffenden personenbezogenen Daten einverstanden ist;"
+   },
+   {
+    "nr": "12",
+    "text": "„Verletzung des Schutzes personenbezogener Daten“ eine Verletzung der Sicherheit, die, ob unbeabsichtigt oder unrechtmäßig, zur Vernichtung, zum Verlust, zur Veränderung, oder zur unbefugten Offenlegung von beziehungsweise zum unbefugten Zugang zu personenbezogenen Daten führt, die übermittelt, gespeichert oder auf sonstige Weise verarbeitet wurden;"
+   },
+   {
+    "nr": "13",
+    "text": "„genetische Daten“ personenbezogene Daten zu den ererbten oder erworbenen genetischen Eigenschaften einer natürlichen Person, die eindeutige Informationen über die Physiologie oder die Gesundheit dieser natürlichen Person liefern und insbesondere aus der Analyse einer biologischen Probe der betreffenden natürlichen Person gewonnen wurden;"
+   },
+   {
+    "nr": "14",
+    "text": "„biometrische Daten“ mit speziellen technischen Verfahren gewonnene personenbezogene Daten zu den physischen, physiologischen oder verhaltenstypischen Merkmalen einer natürlichen Person, die die eindeutige Identifizierung dieser natürlichen Person ermöglichen oder bestätigen, wie Gesichtsbilder oder daktyloskopische Daten;"
+   },
+   {
+    "nr": "15",
+    "text": "„Gesundheitsdaten“ personenbezogene Daten, die sich auf die körperliche oder geistige Gesundheit einer natürlichen Person, einschließlich der Erbringung von Gesundheitsdienstleistungen, beziehen und aus denen Informationen über deren Gesundheitszustand hervorgehen;"
+   },
+   {
+    "nr": "16",
+    "text": "„Hauptniederlassung“\na)\nim Falle eines Verantwortlichen mit Niederlassungen in mehr als einem Mitgliedstaat den Ort seiner Hauptverwaltung in der Union, es sei denn, die Entscheidungen hinsichtlich der Zwecke und Mittel der Verarbeitung personenbezogener Daten werden in einer anderen Niederlassung des Verantwortlichen in der Union getroffen und diese Niederlassung ist befugt, diese Entscheidungen umsetzen zu lassen; in diesem Fall gilt die Niederlassung, die derartige Entscheidungen trifft, als Hauptniederlassung;\nb)\nim Falle eines Auftragsverarbeiters mit Niederlassungen in mehr als einem Mitgliedstaat den Ort seiner Hauptverwaltung in der Union oder, sofern der Auftragsverarbeiter keine Hauptverwaltung in der Union hat, die Niederlassung des Auftragsverarbeiters in der Union, in der die Verarbeitungstätigkeiten im Rahmen der Tätigkeiten einer Niederlassung eines Auftragsverarbeiters hauptsächlich stattfinden, soweit der Auftragsverarbeiter spezifischen Pflichten aus dieser Verordnung unterliegt;"
+   },
+   {
+    "nr": "17",
+    "text": "„Vertreter“ eine in der Union niedergelassene natürliche oder juristische Person, die von dem Verantwortlichen oder Auftragsverarbeiter schriftlich gemäß Artikel 27 bestellt wurde und den Verantwortlichen oder Auftragsverarbeiter in Bezug auf die ihnen jeweils nach dieser Verordnung obliegenden Pflichten vertritt;"
+   },
+   {
+    "nr": "18",
+    "text": "„Unternehmen“ eine natürliche oder juristische Person, die eine wirtschaftliche Tätigkeit ausübt, unabhängig von ihrer Rechtsform, einschließlich Personengesellschaften oder Vereinigungen, die regelmäßig einer wirtschaftlichen Tätigkeit nachgehen;"
+   },
+   {
+    "nr": "19",
+    "text": "„Unternehmensgruppe“ eine Gruppe, die aus einem herrschenden Unternehmen und den von diesem abhängigen Unternehmen besteht;"
+   },
+   {
+    "nr": "20",
+    "text": "„verbindliche interne Datenschutzvorschriften“ Maßnahmen zum Schutz personenbezogener Daten, zu deren Einhaltung sich ein im Hoheitsgebiet eines Mitgliedstaats niedergelassener Verantwortlicher oder Auftragsverarbeiter verpflichtet im Hinblick auf Datenübermittlungen oder eine Kategorie von Datenübermittlungen personenbezogener Daten an einen Verantwortlichen oder Auftragsverarbeiter derselben Unternehmensgruppe oder derselben Gruppe von Unternehmen, die eine gemeinsame Wirtschaftstätigkeit ausüben, in einem oder mehreren Drittländern;"
+   },
+   {
+    "nr": "21",
+    "text": "„Aufsichtsbehörde“ eine von einem Mitgliedstaat gemäß Artikel 51 eingerichtete unabhängige staatliche Stelle;"
+   },
+   {
+    "nr": "22",
+    "text": "„betroffene Aufsichtsbehörde“ eine Aufsichtsbehörde, die von der Verarbeitung personenbezogener Daten betroffen ist, weil\na)\nder Verantwortliche oder der Auftragsverarbeiter im Hoheitsgebiet des Mitgliedstaats dieser Aufsichtsbehörde niedergelassen ist,\nb)\ndiese Verarbeitung erhebliche Auswirkungen auf betroffene Personen mit Wohnsitz im Mitgliedstaat dieser Aufsichtsbehörde hat oder haben kann oder\nc)\neine Beschwerde bei dieser Aufsichtsbehörde eingereicht wurde;"
+   },
+   {
+    "nr": "23",
+    "text": "„grenzüberschreitende Verarbeitung“ entweder\na)\neine Verarbeitung personenbezogener Daten, die im Rahmen der Tätigkeiten von Niederlassungen eines Verantwortlichen oder eines Auftragsverarbeiters in der Union in mehr als einem Mitgliedstaat erfolgt, wenn der Verantwortliche oder Auftragsverarbeiter in mehr als einem Mitgliedstaat niedergelassen ist, oder\nb)\neine Verarbeitung personenbezogener Daten, die im Rahmen der Tätigkeiten einer einzelnen Niederlassung eines Verantwortlichen oder eines Auftragsverarbeiters in der Union erfolgt, die jedoch erhebliche Auswirkungen auf betroffene Personen in mehr als einem Mitgliedstaat hat oder haben kann;"
+   },
+   {
+    "nr": "24",
+    "text": "„maßgeblicher und begründeter Einspruch“ einen Einspruch gegen einen Beschlussentwurf im Hinblick darauf, ob ein Verstoß gegen diese Verordnung vorliegt oder ob beabsichtigte Maßnahmen gegen den Verantwortlichen oder den Auftragsverarbeiter im Einklang mit dieser Verordnung steht, wobei aus diesem Einspruch die Tragweite der Risiken klar hervorgeht, die von dem Beschlussentwurf in Bezug auf die Grundrechte und Grundfreiheiten der betroffenen Personen und gegebenenfalls den freien Verkehr personenbezogener Daten in der Union ausgehen;"
+   },
+   {
+    "nr": "25",
+    "text": "„Dienst der Informationsgesellschaft“ eine Dienstleistung im Sinne des Artikels 1 Nummer 1 Buchstabe b der Richtlinie (EU) 2015/1535 des Europäischen Parlaments und des Rates (\n1\n);"
+   },
+   {
+    "nr": "26",
+    "text": "„internationale Organisation“ eine völkerrechtliche Organisation und ihre nachgeordneten Stellen oder jede sonstige Einrichtung, die durch eine zwischen zwei oder mehr Ländern geschlossene Übereinkunft oder auf der Grundlage einer solchen Übereinkunft geschaffen wurde.\nKAPITEL II\nGrundsätze"
+   }
+  ],
+  "datei": "http://publications.europa.eu/resource/celex/02016R0679-20160504",
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß).",
+  "warnung": "Text möglicherweise unvollständig (Absatz 26 endet mitten im Satz). Bitte an der Quelle «https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504» gegenlesen und so kennzeichnen.",
+  "an_quelle_geprueft": true,
+  "existiert": true,
+  "format_gueltig": true,
+  "bestandteile": {
+   "art": "gesetz",
+   "rechtsordnung": "EU",
+   "roh": "Art. 4 Nr. 7 DSGVO",
+   "position": 0,
+   "artikel": "4",
+   "absatz": null,
+   "litera": null,
+   "ziffer": "7",
+   "gesetz": "DSGVO",
+   "normalisiert": {
+    "de": "Art. 4 Ziff. 7 DSGVO",
+    "fr": "art. 4 ch. 7 DSGVO",
+    "it": "art. 4 n. 7 DSGVO"
+   }
+  },
+  "grund": null,
+  "normalisiert": {
+   "de": "Art. 4 Ziff. 7 DSGVO",
+   "fr": "art. 4 ch. 7 DSGVO",
+   "it": "art. 4 n. 7 DSGVO"
+  }
  }
 }

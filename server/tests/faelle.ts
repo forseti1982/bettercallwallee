@@ -82,4 +82,10 @@ export const FALLE = [
   { name: "eu_9546_17", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "Richtlinie 95/46/EG", artikel: "17", stichtag: STICHTAG } },
   // Testrunde 6: Suche Österreich
   { name: "suche_at_zahlungsdienste", werkzeug: "gesetz_suchen", eingabe: { rechtsordnung: "AT", suchbegriff: "Zahlungsdienste", stichtag: STICHTAG } },
+  // Testrunde 11: Pinpoints
+  { name: "pin_bge_e25", werkzeug: "zitat_pruefen", eingabe: { zitat: "BGE 135 III 1 E. 2.5" } },
+  { name: "pin_bge_e99", werkzeug: "zitat_pruefen", eingabe: { zitat: "BGE 135 III 1 E. 9.9" } },
+  { name: "pin_eugh_rn47", werkzeug: "zitat_pruefen", eingabe: { zitat: "C-287/19 Rn. 47" } },
+  { name: "pin_eugh_rn999", werkzeug: "zitat_pruefen", eingabe: { zitat: "C-287/19 Rn. 999" } },
+  { name: "zitat_dsgvo_nr", werkzeug: "zitat_pruefen", eingabe: { zitat: "Art. 4 Nr. 7 DSGVO" } },
 ] as const;

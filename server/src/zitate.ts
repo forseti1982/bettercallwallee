@@ -40,7 +40,7 @@ const GESETZ_RE = new RegExp(
   String.raw`(?:\s?(?:Abs\.|al\.|cpv\.)\s?(${NUM}))?` +
   String.raw`(?:\s?(?:UAbs\.|Unterabs\.)\s?\d+)?` +
   String.raw`(?:\s?(?:lit\.|Bst\.|Buchst\.|let\.|lett\.)\s?([a-z]{1,2}))?` +
-  String.raw`(?:\s?(?:Ziff\.|ch\.|n\.)\s?(\d+))?` +
+  String.raw`(?:\s?(?:Ziff\.|ch\.|n\.|Nr\.)\s?(\d+))?` +
   String.raw`\s(?:des\s|der\s|du\s|de\s(?:la\s)?|del(?:la)?\s)?((?:SR\s\d+(?:\.\d+)*)|Rom\s(?:II|I)(?:-VO)?|Brüssel\s(?:Ia|I)(?:-VO)?|[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9]{0,9}(?:-[A-Za-zÄÖÜäöü]+)?)(?![\wÄÖÜäöü])`,
   "g",
 );
@@ -51,14 +51,14 @@ const PARA_RE = new RegExp(
   "g",
 );
 // EuGH und EuG: C-287/19, T-12/19
-const EUGH_RE = /\b(?:Rs\.\s?|Rechtssache\s|affaire\s|causa\s)?([CT])-(\d{1,4})\/(\d{2})\b/g;
+const EUGH_RE = /\b(?:Rs\.\s?|Rechtssache\s|affaire\s|causa\s)?([CT])-(\d{1,4})\/(\d{2})\b(?:,?\s(?:Rn\.|Randnr\.|Randnummer|Rz\.|point|punto|para\.?)\s?(\d{1,4}))?/g;
 // BGH-Zivil- und Strafsenate: XI ZR 26/20, VIII ZB 3/21, 1 StR 123/20
 const BGH_RE = /\b((?:[IVX]{1,5}a?|[1-6])\s(?:ZR|ZB|ZA|StR|ARZ|AR)\s\d{1,4}\/\d{2})\b/g;
 // OGH: 8 Ob 24/18i, 9 ObA 1/20b, 10 ObS 3/21x
 const OGH_RE = /\b(\d{1,2}\s?Ob[AS]?\s?\d{1,4}\/\d{2}[a-z])\b/g;
 const BGE_RE = /\b(BGE|ATF|DTF)\s(\d{1,3})\s(Ia|Ib|IA|IB|II|III|IV|V|VI|I)\s(\d{1,4})(?:\s(?:E\.|consid\.|cons\.)\s?(\d+(?:\.\d+)*))?/g;
 // 4A_123/2020, 2C_1/2019, ältere Form 4C.123/2003
-const BGER_RE = /\b(\d{1,2}[A-Z]{1,2}[_.]\d{1,4}\/\d{4})\b/g;
+const BGER_RE = /\b(\d{1,2}[A-Z]{1,2}[_.]\d{1,4}\/\d{4})\b(?:,?\s(?:E\.|consid\.|cons\.)\s?(\d+(?:\.\d+)*))?/g;
 
 // Häufige Wörter, die nach «Art. 5» stehen können, aber keine Erlasse sind.
 const KEIN_GESETZ = new Set(["Abs", "Satz", "Lit", "Ziff", "Bst", "ff", "f", "Und", "Bis", "Sowie", "Oder", "Der", "Die", "Das", "Des", "Et", "Ou", "E", "In"]);
@@ -97,7 +97,9 @@ export function zitateExtrahieren(text: string): Zitat[] {
   }
   for (const m of text.matchAll(EUGH_RE)) {
     const nr = `${m[1]}-${parseInt(m[2], 10)}/${m[3]}`;
-    treffer.push({ art: "eugh", roh: m[0], position: m.index!, geschaeftsnummer: nr, erwaegung: null, normalisiert: { de: `EuGH, Rs. ${nr}`, fr: `CJUE, aff. ${nr}`, it: `CGUE, causa ${nr}` } });
+    const rn = m[4] ?? null;
+    treffer.push({ art: "eugh", roh: m[0], position: m.index!, geschaeftsnummer: nr, erwaegung: rn,
+      normalisiert: { de: `EuGH, Rs. ${nr}${rn ? `, Rn. ${rn}` : ""}`, fr: `CJUE, aff. ${nr}${rn ? `, point ${rn}` : ""}`, it: `CGUE, causa ${nr}${rn ? `, punto ${rn}` : ""}` } });
   }
   for (const m of text.matchAll(BGH_RE)) {
     treffer.push({ art: "bgh", roh: m[0], position: m.index!, geschaeftsnummer: m[1], erwaegung: null, normalisiert: { de: `BGH, ${m[1]}`, fr: `BGH, ${m[1]}`, it: `BGH, ${m[1]}` } });
@@ -117,9 +119,10 @@ export function zitateExtrahieren(text: string): Zitat[] {
   }
   for (const m of text.matchAll(BGER_RE)) {
     const nr = m[1];
+    const e = m[2] ?? null;
     treffer.push({
-      art: "bger", roh: m[0], position: m.index!, geschaeftsnummer: nr, erwaegung: null,
-      normalisiert: { de: `Urteil ${nr}`, fr: `arrêt ${nr}`, it: `sentenza ${nr}` },
+      art: "bger", roh: m[0], position: m.index!, geschaeftsnummer: nr, erwaegung: e,
+      normalisiert: { de: `Urteil ${nr}${e ? ` E. ${e}` : ""}`, fr: `arrêt ${nr}${e ? ` consid. ${e}` : ""}`, it: `sentenza ${nr}${e ? ` consid. ${e}` : ""}` },
     });
   }
   return treffer.sort((a, b) => a.position - b.position);
