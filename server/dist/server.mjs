@@ -37014,7 +37014,11 @@ var EU_KURZ = {
   VRRL: "32011L0083",
   "DIGITALE-INHALTE-RL": "32019L0770",
   DSA: "32022R2065",
-  DMA: "32022R1925"
+  DMA: "32022R1925",
+  // Technische Regulierungsstandards zur starken Kundenauthentifizierung, Delegierte VO (EU) 2018/389 (geprüft 02.12.2026)
+  "RTS-SCA": "32018R0389",
+  "RTS SCA": "32018R0389",
+  "SCA-RTS": "32018R0389"
 };
 function euKurz(name) {
   const k = name.trim().toUpperCase().replace(/\s+/g, " ");
