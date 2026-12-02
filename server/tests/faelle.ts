@@ -80,4 +80,6 @@ export const FALLE = [
   { name: "or_100_naechste", werkzeug: "artikel_holen", eingabe: { gesetz: "OR", artikel: "100", stichtag: STICHTAG } },
   { name: "de_bgb_stichtag", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "BGB", artikel: "280", stichtag: "2020-01-01" } },
   { name: "eu_9546_17", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "Richtlinie 95/46/EG", artikel: "17", stichtag: STICHTAG } },
+  // Testrunde 6: Suche Österreich
+  { name: "suche_at_zahlungsdienste", werkzeug: "gesetz_suchen", eingabe: { rechtsordnung: "AT", suchbegriff: "Zahlungsdienste", stichtag: STICHTAG } },
 ] as const;

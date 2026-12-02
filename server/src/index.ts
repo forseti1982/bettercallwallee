@@ -19,9 +19,13 @@ const sprache = z.enum(["de", "fr", "it"]).optional().describe("Sprache der Fass
 const lesend = { readOnlyHint: true, openWorldHint: true };
 
 server.registerTool("gesetz_suchen", {
-  title: "Erlass suchen (CH, EU, DE)",
-  description: "Findet geltende Erlasse. CH (Standard, Fedlex): SR-Nummer, Abkürzung (OR, ZGB, DSG, CO, LPD) oder Stichwort im Titel. EU (CELLAR): Stichworte im deutschen Titel geltender Verordnungen und Richtlinien, liefert CELEX. DE (gesetze-im-internet.de): Stichworte im Titel, liefert Pfad. Nur Stichworte senden, nie Vertragstext.",
-  inputSchema: { suchbegriff: z.string().min(1).max(80), sprache, rechtsordnung: z.enum(["CH", "EU", "DE"]).optional().describe("Standard CH") },
+  title: "Erlass suchen (CH, EU, DE, AT)",
+  description: "Findet geltende Erlasse. CH (Standard, Fedlex): SR-Nummer, Abkürzung (OR, ZGB, DSG, CO, LPD) oder Stichwort im Titel. EU (CELLAR): Stichworte im deutschen Titel geltender Verordnungen und Richtlinien, liefert CELEX. DE (gesetze-im-internet.de): Stichworte im Titel, liefert Pfad. AT (RIS): Wort aus dem Titel, liefert Kurztitel und Abkürzung. Nur Stichworte senden, nie Vertragstext.",
+  inputSchema: {
+    suchbegriff: z.string().min(1).max(80), sprache,
+    rechtsordnung: z.enum(["CH", "EU", "DE", "AT"]).optional().describe("Standard CH"),
+    stichtag: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Nur AT: JJJJ-MM-TT, Standard heute"),
+  },
   annotations: lesend,
 }, async (a) => antwort(await w.gesetz_suchen(a)));
 

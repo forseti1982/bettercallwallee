@@ -5,7 +5,7 @@ import { cacheGroesse, cacheOrdner } from "./cache.ts";
 import { entscheideSuchen, entscheidHolen, QUELLENANGABE, SUCHE, type SuchParameter } from "./entscheide.ts";
 import { CELLAR_SPARQL, euArtikelHolen, euRechtsprechungZu, euSuchen, euUrteilHolen, type EuSprache } from "./eu.ts";
 import { artikelHolen, gesetzSuchen, SPARQL, type Sprache } from "./fedlex.ts";
-import { atArtikelHolen, deArtikelHolen, deSuchen, luArtikelHolen, LU_SPARQL } from "./national.ts";
+import { atArtikelHolen, atSuchen, deArtikelHolen, deSuchen, luArtikelHolen, LU_SPARQL } from "./national.ts";
 import { atEntscheidHolen, deEntscheidHolen } from "./rechtsprechung.ts";
 import { VERSION, type Abrufer } from "./http.ts";
 import { zitateExtrahieren, zitatFormat, type Zitat } from "./zitate.ts";
@@ -56,16 +56,16 @@ function vollstaendigkeitPruefen(r: Antwort): Antwort {
 
 export function werkzeuge(abruf: Abrufer) {
   return {
-    async gesetz_suchen(a: { suchbegriff: string; sprache?: Sprache; rechtsordnung?: "CH" | "EU" | "DE" }): Promise<Antwort> {
-      if (a.rechtsordnung === "EU" || a.rechtsordnung === "DE") {
+    async gesetz_suchen(a: { suchbegriff: string; sprache?: Sprache; rechtsordnung?: "CH" | "EU" | "DE" | "AT"; stichtag?: string }): Promise<Antwort> {
+      if (a.rechtsordnung === "EU" || a.rechtsordnung === "DE" || a.rechtsordnung === "AT") {
         try {
-          const r = a.rechtsordnung === "EU" ? await euSuchen(abruf, a.suchbegriff) : await deSuchen(abruf, a.suchbegriff);
+          const r = a.rechtsordnung === "EU" ? await euSuchen(abruf, a.suchbegriff) : a.rechtsordnung === "DE" ? await deSuchen(abruf, a.suchbegriff) : await atSuchen(abruf, a.suchbegriff, a.stichtag ?? heute());
           return {
-            quelle: a.rechtsordnung === "EU" ? CELLAR_SPARQL : "https://www.gesetze-im-internet.de/gii-toc.xml",
+            quelle: a.rechtsordnung === "EU" ? CELLAR_SPARQL : a.rechtsordnung === "DE" ? "https://www.gesetze-im-internet.de/gii-toc.xml" : "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
             abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: r.wert.length > 0, rechtsordnung: a.rechtsordnung,
             ...(r.wert.length === 0 && { fehler: `Kein Treffer für «${a.suchbegriff}». Die Titelsuche ist wortgenau; andere Wortform versuchen.` }),
             treffer: r.wert,
-            hinweis: a.rechtsordnung === "EU" ? "In artikel_holen die CELEX als gesetz verwenden." : "In artikel_holen den Pfad als gesetz verwenden (z. B. «kredwg»).",
+            hinweis: a.rechtsordnung === "EU" ? "In artikel_holen die CELEX als gesetz verwenden." : a.rechtsordnung === "DE" ? "In artikel_holen den Pfad als gesetz verwenden (z. B. «kredwg»)." : "In artikel_holen die Abkürzung oder den Kurztitel als gesetz verwenden.",
           };
         } catch (e) { return { ...fehler(e, a.rechtsordnung === "EU" ? CELLAR_SPARQL : "https://www.gesetze-im-internet.de"), rechtsordnung: a.rechtsordnung }; }
       }

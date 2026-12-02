@@ -277,3 +277,24 @@ export async function luArtikelHolen(abruf: Abrufer, gesetz: string, artikel: st
     },
   };
 }
+
+/** Titelsuche im RIS: je Gesetz ein Treffer (über § 1 bzw. Art. 1), mit Kurztitel und Abkürzung. */
+export async function atSuchen(abruf: Abrufer, begriff: string, stichtag: string) {
+  // RIS sucht wortgenau; mit Platzhalter findet «Zahlungsdienste» auch das «Zahlungsdienstegesetz 2018».
+  const b = nurStichwort(begriff).split(/\s+/).map((w) => `${w}*`).join(" ");
+  const url = `${AT_API}?Applikation=BrKons&Titel=${encodeURIComponent(b)}&Abschnitt.Von=1&Abschnitt.Bis=1&Abschnitt.Typ=Paragraph&Fassung.FassungVom=${stichtag}&DokumenteProSeite=OneHundred`;
+  const r = await gecacht(`at:titelsuche:${b}:${stichtag}`, TTL_GESETZ, async () => {
+    const d = await json<{ OgdSearchResult: { OgdDocumentResults?: { OgdDocumentReference?: RisDoc | RisDoc[] } } }>(abruf, url, "RIS");
+    const x = d.OgdSearchResult.OgdDocumentResults?.OgdDocumentReference;
+    const liste = x ? (Array.isArray(x) ? x : [x]) : [];
+    const gesehen = new Map<string, { abkuerzung: string | null; titel: string; link: string }>();
+    for (const doc of liste) {
+      const bb = doc.Data.Metadaten.Bundesrecht;
+      const titel = bb.Kurztitel;
+      if (!gesehen.has(titel)) gesehen.set(titel, { abkuerzung: bb.BrKons.Abkuerzung?.replace(/\s+/g, " ").trim() ?? null, titel: titel.replace(/\s+/g, " "), link: bb.Eli ?? doc.Data.Metadaten.Allgemein.DokumentUrl });
+    }
+    // Gesetze mit Abkürzung zuerst; Bekanntmachungen und Ministerialerlasse ohne Abkürzung danach
+    return [...gesehen.values()].sort((x, y) => Number(!x.abkuerzung) - Number(!y.abkuerzung)).slice(0, 20);
+  });
+  return r;
+}

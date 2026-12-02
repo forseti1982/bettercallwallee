@@ -478,3 +478,10 @@ describe("Testrunde 5: Zeit und Fassung", () => {
     assert.equal(r.marginalie, "Sicherheit der Verarbeitung");
   });
 });
+
+describe("Testrunde 6: Suche Österreich", () => {
+  test("«Zahlungsdienste» findet das ZaDiG 2018 trotz wortgenauer RIS-Suche", async () => {
+    const r = await w.gesetz_suchen({ rechtsordnung: "AT", suchbegriff: "Zahlungsdienste", stichtag: STICHTAG });
+    assert.equal((r.treffer as { abkuerzung: string }[])[0].abkuerzung, "ZaDiG 2018");
+  });
+});
