@@ -6,6 +6,7 @@ import { entscheideSuchen, entscheidHolen, QUELLENANGABE, SUCHE, type SuchParame
 import { CELLAR_SPARQL, euArtikelHolen, euRechtsprechungZu, euUrteilHolen, type EuSprache } from "./eu.ts";
 import { artikelHolen, gesetzSuchen, SPARQL, type Sprache } from "./fedlex.ts";
 import { atArtikelHolen, deArtikelHolen, luArtikelHolen, LU_SPARQL } from "./national.ts";
+import { atEntscheidHolen, deEntscheidHolen } from "./rechtsprechung.ts";
 import { VERSION, type Abrufer } from "./http.ts";
 import { zitateExtrahieren, zitatFormat, type Zitat } from "./zitate.ts";
 
@@ -37,6 +38,22 @@ function artikelUndAbsatz(s: string): { artikel: string; absatz?: string } {
   return { artikel: m[1].replace(/\s+/g, ""), absatz: m[2] ?? m[3] };
 }
 
+/**
+ * Sicherung gegen abgeschnittene Texte: Endet ein Absatz mitten im Satz (z. B. «Der Zahlungsdienstleister hat»),
+ * wird das gemeldet. Anlass: § 50 ZaDiG 2018 kam am 02.12.2026 ohne seine Aufzählung zurück.
+ */
+function vollstaendigkeitPruefen(r: Antwort): Antwort {
+  const abs = r.absaetze as { nr: string; text: string }[] | undefined;
+  if (!abs?.length) return r;
+  const verdacht = abs.filter((x) => {
+    const t = x.text.trim();
+    return t.length > 0 && !/[.!?;:)»"“…]$/.test(t) && !/^(Aufgehoben|Abrogé|Abrogato|aufgehoben|\(weggefallen\)|weggefallen)/i.test(t);
+  });
+  return verdacht.length
+    ? { ...r, warnung: `Text möglicherweise unvollständig (Absatz ${verdacht.map((v) => v.nr || "ohne Nummer").join(", ")} endet mitten im Satz). Bitte an der Quelle «${r.quelle}» gegenlesen und so kennzeichnen.` }
+    : r;
+}
+
 export function werkzeuge(abruf: Abrufer) {
   return {
     async gesetz_suchen(a: { suchbegriff: string; sprache?: Sprache }): Promise<Antwort> {
@@ -51,6 +68,10 @@ export function werkzeuge(abruf: Abrufer) {
     },
 
     async artikel_holen(a: { gesetz: string; artikel: string; sprache?: Sprache | "en"; stichtag?: string; rechtsordnung?: Rechtsordnung }): Promise<Antwort> {
+      return vollstaendigkeitPruefen(await this.artikelHolenRoh(a));
+    },
+
+    async artikelHolenRoh(a: { gesetz: string; artikel: string; sprache?: Sprache | "en"; stichtag?: string; rechtsordnung?: Rechtsordnung }): Promise<Antwort> {
       const ro = a.rechtsordnung ?? "CH";
       const stichtag = a.stichtag ?? heute();
       try {
@@ -167,11 +188,18 @@ export function werkzeuge(abruf: Abrufer) {
       } catch (e) { return fehler(e, SUCHE); }
     },
 
-    async entscheid_holen(a: { zitat_oder_nummer: string; ab_zeichen?: number; max_zeichen?: number }): Promise<Antwort> {
+    async entscheid_holen(a: { zitat_oder_nummer: string; ab_zeichen?: number; max_zeichen?: number; rechtsordnung?: "CH" | "DE" | "AT" }): Promise<Antwort> {
+      const max = Math.min(a.max_zeichen ?? 20000, 50000);
       try {
-        const r = await entscheidHolen(abruf, a.zitat_oder_nummer, a.ab_zeichen ?? 0, Math.min(a.max_zeichen ?? 20000, 50000));
+        if (a.rechtsordnung === "DE" || a.rechtsordnung === "AT") {
+          const r = a.rechtsordnung === "DE"
+            ? await deEntscheidHolen(abruf, a.zitat_oder_nummer, a.ab_zeichen ?? 0, max)
+            : await atEntscheidHolen(abruf, a.zitat_oder_nummer, a.ab_zeichen ?? 0, max);
+          return { quelle: r.wert.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, ...r.wert };
+        }
+        const r = await entscheidHolen(abruf, a.zitat_oder_nummer, a.ab_zeichen ?? 0, max);
         return { quelle: r.wert.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, ...r.wert };
-      } catch (e) { return fehler(e, SUCHE); }
+      } catch (e) { return { ...fehler(e, a.rechtsordnung === "DE" ? "https://www.rechtsprechung-im-internet.de" : a.rechtsordnung === "AT" ? "https://data.bka.gv.at/ris/api/v2.6/Judikatur" : SUCHE), rechtsordnung: a.rechtsordnung ?? "CH" }; }
     },
 
     async status(): Promise<Antwort> {

@@ -2,10 +2,10 @@
 // DE: gesetze-im-internet.de (Bundesministerium der Justiz), XML je Gesetz.
 // AT: Rechtsinformationssystem des Bundes (RIS), offene Schnittstelle v2.6 (data.bka.gv.at).
 
-import { inflateRawSync } from "node:zlib";
 import { zuText } from "./akn.ts";
 import { gecacht, TTL_GESETZ } from "./cache.ts";
 import { QuellenFehler, type Abrufer } from "./http.ts";
+import { zipErsteXml } from "./zip.ts";
 
 export const AT_API = "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht";
 
@@ -54,19 +54,6 @@ function absaetzeAus(teile: string[]): { nr: string; text: string }[] {
 
 export const DE_GII = "https://www.gesetze-im-internet.de";
 
-/** Erste Datei aus einem ZIP entpacken (nur «stored» und «deflate»), ohne Zusatzbibliothek. */
-function zipErsteXml(buf: Buffer): string {
-  let o = 0;
-  while (o + 30 <= buf.length && buf.readUInt32LE(o) === 0x04034b50) {
-    const methode = buf.readUInt16LE(o + 8), groesse = buf.readUInt32LE(o + 18);
-    const nameLen = buf.readUInt16LE(o + 26), extraLen = buf.readUInt16LE(o + 28);
-    const name = buf.toString("utf8", o + 30, o + 30 + nameLen);
-    const daten = buf.subarray(o + 30 + nameLen + extraLen, o + 30 + nameLen + extraLen + groesse);
-    if (name.endsWith(".xml")) return (methode === 8 ? inflateRawSync(daten) : daten).toString("utf8");
-    o += 30 + nameLen + extraLen + groesse;
-  }
-  throw new QuellenFehler("ZIP von gesetze-im-internet.de enthält keine XML-Datei.");
-}
 
 async function deVerzeichnis(abruf: Abrufer): Promise<string[]> {
   const r = await gecacht("de:toc", TTL_GESETZ, async () => {
@@ -107,7 +94,7 @@ export async function deArtikelHolen(abruf: Abrufer, gesetz: string, paragraph: 
   for (const s of kandidaten) {
     const x = await gecacht(`de:gii:${s}`, TTL_GESETZ, async () => {
       const res = await abrufBinär(abruf, `${DE_GII}/${s}/xml.zip`);
-      return zipErsteXml(res);
+      return zipErsteXml(res, "gesetze-im-internet.de");
     });
     const jurabk = zuText(/<jurabk>([\s\S]*?)<\/jurabk>/.exec(x.wert)?.[1] ?? "");
     const amtabk = zuText(/<amtabk>([\s\S]*?)<\/amtabk>/.exec(x.wert)?.[1] ?? "");
@@ -186,9 +173,11 @@ export async function atArtikelHolen(abruf: Abrufer, gesetz: string, paragraph: 
     if (res.status !== 200) throw new QuellenFehler(`RIS (XML) antwortet mit HTTP ${res.status}.`);
     return res.text;
   });
-  const elemente = [...xml.wert.matchAll(/<(ueberschrift|absatz)\b([^>]*ct="text"[^>]*)>([\s\S]*?)<\/\1>/g)];
+  // Alle Textelemente in Reihenfolge: Überschriften, Absätze, Listenpunkte (Ziffern, lit.), Schlussteile.
+  // Am 02.12.2026 fehlte sonst z. B. die ganze Aufzählung in § 50 Abs. 1 ZaDiG 2018.
+  const elemente = [...xml.wert.matchAll(/<(ueberschrift|absatz|listelem|schlussteil|erlText)\b([^>]*\bct="text"[^>]*)>([\s\S]*?)<\/\1>/g)];
   const marginalie = elemente.filter((e) => e[1] === "ueberschrift").map((e) => zuText(e[3])).join(" › ") || null;
-  const teile = elemente.filter((e) => e[1] === "absatz").map((e) => zuText(e[3].replace(/<gldsym>[\s\S]*?<\/gldsym>/, "")));
+  const teile = elemente.filter((e) => e[1] !== "ueberschrift").map((e) => zuText(e[3].replace(/<gldsym>[\s\S]*?<\/gldsym>/, "").replace(/<\/symbol>/g, " </symbol>")));
   return {
     abgerufen_am: xml.abgerufen_am, aus_cache: xml.aus_cache,
     wert: {

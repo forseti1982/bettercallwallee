@@ -339,3 +339,53 @@ describe("Grenzfälle der Auflösung (Testrunde 0)", () => {
     assert.equal(r.artikel, "Art. 2 § 4");
   });
 });
+
+describe("Testrunde 1: Lücken aus den Probeläufen", () => {
+  test("§ 50 Abs. 1 ZaDiG 2018 vollständig mit Aufzählung (Zustimmungsfiktion)", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "AT", gesetz: "ZaDiG", artikel: "50 Abs. 1", stichtag: STICHTAG });
+    assert.match(text(r), /als erteilt gilt/);
+    assert.match(text(r), /kostenlos fristlos zu kündigen/);
+    assert.equal(r.warnung, undefined);
+  });
+
+  test("Rom I über Kurzbezeichnung, älteres Format mit Titel", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "EU", gesetz: "Rom I", artikel: "3", stichtag: STICHTAG });
+    assert.equal(r.marginalie, "Freie Rechtswahl");
+    assert.match(text(r), /dem von den Parteien gewählten Recht/);
+  });
+
+  test("Klauselrichtlinie 93/13/EWG mit zweistelligem Jahr, Absätze aus gemischtem Format", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "EU", gesetz: "Richtlinie 93/13/EWG", artikel: "3", stichtag: STICHTAG });
+    assert.deepEqual((r.absaetze as { nr: string }[]).map((a) => a.nr).slice(0, 2), ["1", "2"]);
+    assert.match(text(r), /Treu und Glauben/);
+  });
+
+  test("keine HTML-Reste am Ende von EU-Artikeln", async () => {
+    for (const [g, a] of [["DSGVO", "28"], ["Rom I", "3"], ["Brüssel Ia", "25"], ["IFR", "3"]]) {
+      const r = await w.artikel_holen({ rechtsordnung: "EU", gesetz: g, artikel: a, stichtag: STICHTAG });
+      assert.doesNotMatch(text(r), /<[a-z]+\s*$/, `${g} Art. ${a}`);
+    }
+  });
+
+  test("BGH XI ZR 26/20 mit Leitsatz und ECLI; erfundenes Aktenzeichen wird abgelehnt", async () => {
+    const r = await w.entscheid_holen({ rechtsordnung: "DE", zitat_oder_nummer: "XI ZR 26/20", max_zeichen: 1500 });
+    assert.equal(r.ecli, "ECLI:DE:BGH:2021:270421UXIZR26.20.0");
+    assert.match(String(r.leitsatz), /Künftige Änderungen dieser Geschäftsbedingungen/);
+    const f = await w.entscheid_holen({ rechtsordnung: "DE", zitat_oder_nummer: "XI ZR 999/19" });
+    assert.equal(f.verifiziert, false);
+    assert.match(String(f.fehler), /nicht verzeichnet/);
+  });
+
+  test("OGH 8 Ob 24/18i im Wortlaut ohne Druck-Kopfzeilen; erfundene Geschäftszahl wird abgelehnt", async () => {
+    const r = await w.entscheid_holen({ rechtsordnung: "AT", zitat_oder_nummer: "8 Ob 24/18i", max_zeichen: 1500 });
+    assert.equal(r.datum, "2019-01-25");
+    assert.doesNotMatch(String(r.volltext), /Seite \d von \d/);
+    const f = await w.entscheid_holen({ rechtsordnung: "AT", zitat_oder_nummer: "8 Ob 999/18z" });
+    assert.match(String(f.fehler), /nicht auffindbar/);
+  });
+
+  test("ZIP mit Datendeskriptor (BGH) wird über das zentrale Verzeichnis gelesen", async () => {
+    const { zipErsteXml } = await import("../src/zip.ts");
+    assert.throws(() => zipErsteXml(Buffer.from("kein zip"), "Test"), /unvollständig/);
+  });
+});

@@ -88,9 +88,10 @@ server.registerTool("entscheide_suchen", {
 }, async (a) => antwort(await w.entscheide_suchen(a)));
 
 server.registerTool("entscheid_holen", {
-  title: "Entscheid im Wortlaut (entscheidsuche.ch)",
-  description: "Holt einen Entscheid nach BGE-Zitat oder Geschäftsnummer: Regeste, Volltext (seitenweise über ab_zeichen), Link und Quellenangabe.",
+  title: "Entscheid im Wortlaut (CH, DE, AT)",
+  description: "Holt einen Entscheid im Wortlaut. CH (Standard, entscheidsuche.ch): BGE-Zitat oder Geschäftsnummer wie «4A_123/2020». DE (rechtsprechung-im-internet.de, nur Bundesgerichte): Aktenzeichen wie «XI ZR 26/20». AT (RIS Justiz): Geschäftszahl wie «8 Ob 24/18i». Mit Regeste oder Leitsatz, Volltext seitenweise über ab_zeichen, Link und Quellenangabe.",
   inputSchema: {
+    rechtsordnung: z.enum(["CH", "DE", "AT"]).optional().describe("Standard CH"),
     zitat_oder_nummer: z.string().min(1).max(60),
     ab_zeichen: z.number().int().min(0).optional(),
     max_zeichen: z.number().int().min(0).max(50000).optional(),

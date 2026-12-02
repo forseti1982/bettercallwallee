@@ -28,15 +28,32 @@ export const EU_KURZ: Record<string, string> = {
   AMLR: "32024R1624", "AMLA-VO": "32024R1620", AMLD6: "32024L1640",
   TFR: "32023R1113", "GELDTRANSFER-VO": "32023R1113",
   MICA: "32023R1114", DORA: "32022R2554",
+  // Kollisionsrecht, Zuständigkeit, Verbraucher- und Digitalrecht (geprüft 02.12.2026, Titel im Dokument)
+  "ROM I": "32008R0593", "ROM-I": "32008R0593", "ROM-I-VO": "32008R0593",
+  "ROM II": "32007R0864", "ROM-II": "32007R0864", "ROM-II-VO": "32007R0864",
+  "BRÜSSEL IA": "32012R1215", "BRÜSSEL-IA": "32012R1215", EUGVVO: "32012R1215",
+  EIDAS: "32014R0910",
+  "KLAUSEL-RL": "31993L0013", "KLAUSELRICHTLINIE": "31993L0013",
+  "VERBRAUCHERRECHTE-RL": "32011L0083", VRRL: "32011L0083",
+  "DIGITALE-INHALTE-RL": "32019L0770",
+  DSA: "32022R2065", DMA: "32022R1925",
 };
 
 /** «DSGVO», «32016R0679», «Verordnung (EU) 2016/679», «Richtlinie (EU) 2015/2366», «VO 2016/679» → CELEX */
 export function celexAus(eingabe: string): string {
   const e = eingabe.trim();
-  if (EU_KURZ[e.toUpperCase()]) return EU_KURZ[e.toUpperCase()];
+  const kurz = e.toUpperCase().replace(/\s+/g, " ");
+  if (EU_KURZ[kurz]) return EU_KURZ[kurz];
   if (/^[0-9][0-9]{4}[A-Z]{1,2}[0-9]{4}(-\d{8})?$/.test(e)) return e;
   const m = /(Verordnung|VO|Regulation|Règlement|Richtlinie|RL|Directive|Beschluss|Decision|Décision)\s*(?:\((?:EU|EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{4})\/(\d{1,4})/i.exec(e)
     ?? /(Verordnung|VO|Regulation|Règlement|Richtlinie|RL|Directive|Beschluss|Decision|Décision)\s*(?:\((?:EU|EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{1,4})\/(\d{4})/i.exec(e);
+  // Ältere Bezeichnungen mit zweistelligem Jahr: «Richtlinie 93/13/EWG», «95/46/EG»
+  const alt = !m && /(Richtlinie|RL|Directive|Verordnung|VO|Regulation)\s*(?:\((?:EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{2})\/(\d{1,4})\/(EWG|EG|EU|CE|CEE)/i.exec(e);
+  if (alt) {
+    const typ = /^(Verordnung|VO|Regulation)$/i.test(alt[1]) ? "R" : "L";
+    const jahr = (parseInt(alt[2], 10) > 50 ? "19" : "20") + alt[2];
+    return `3${jahr}${typ}${alt[3].padStart(4, "0")}`;
+  }
   if (m) {
     const typ = /^(Verordnung|VO|Regulation|Règlement)$/i.test(m[1]) ? "R" : /^(Richtlinie|RL|Directive)$/i.test(m[1]) ? "L" : "D";
     // Seit 2015 Jahr/Nummer, früher Nummer/Jahr (z. B. Richtlinie 95/46/EG ist hier nicht abgedeckt)
@@ -102,12 +119,38 @@ async function dokument(abruf: Abrufer, celex: string, sprache: EuSprache, ttl: 
 
 const ARTIKELWORT: Record<EuSprache, string> = { de: "Artikel", fr: "Article", it: "Articolo", en: "Article" };
 
+/**
+ * Älteres Format konsolidierter Fassungen (z. B. Rom I, Brüssel Ia): flache Abfolge
+ * <p class="title-article-norm">Artikel 3</p>, Titel als erster <p class="norm">, dann Absätze.
+ */
+function euArtikelFlach(html: string, artikel: string, sprache: EuSprache) {
+  const nr = artikel.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const kopf = new RegExp(`<p class="title-article-norm"[^>]*>\\s*${ARTIKELWORT[sprache]}(?:\\s|&nbsp;|\\u00a0)+${nr}\\s*</p>`, "i").exec(html);
+  if (!kopf) return null;
+  const rest = html.slice(kopf.index + kopf[0].length);
+  const ende = rest.search(/class="title-article-norm"|class="title-division-\d"|class="title-annex/);
+  const block = (ende < 0 ? rest : rest.slice(0, ende)).replace(/<[^>]*$/, "");
+  const zeilen = zuText(block.replace(/<\/(p|div)>/g, "\n")).replace(/[►▼◄][A-Z]?\d*/g, "").split("\n").map((z) => z.trim()).filter(Boolean);
+  // Titel nur, wenn die erste Zeile kurz ist, keine Nummer trägt und nicht wie ein Satz endet (Rom I: «Freie Rechtswahl»)
+  let marginalie: string | null = null;
+  if (zeilen.length && !/^(\(\d|\d+\.|[a-z]\))/.test(zeilen[0]) && zeilen[0].length <= 120 && !/[.;:]$/.test(zeilen[0])) marginalie = zeilen.shift()!;
+  const absaetze: { nr: string; text: string }[] = [];
+  for (const z of zeilen) {
+    const m = /^\((\d+[a-z]?)\)\s*([\s\S]*)$/.exec(z) ?? /^(\d+[a-z]?)\.$/.exec(z)?.concat("") as RegExpExecArray | null;
+    if (m) absaetze.push({ nr: m[1], text: m[2] ?? "" });
+    else if (absaetze.length) absaetze[absaetze.length - 1].text = (absaetze[absaetze.length - 1].text + "\n" + z).trim();
+    else absaetze.push({ nr: "", text: z });
+  }
+  return { nummer: `${ARTIKELWORT[sprache]} ${artikel.trim()}`, marginalie, absaetze };
+}
+
 export function euArtikelHerausschneiden(html: string, artikel: string, sprache: EuSprache = "de") {
   const id = `art_${artikel.trim().toLowerCase()}`;
   const start = html.indexOf(`id="${id}"`);
-  if (start < 0) return null;
+  if (start < 0) return euArtikelFlach(html, artikel, sprache);
   const naechster = html.slice(start + id.length + 4).search(/class="eli-subdivision" id="art_|id="anx_|class="eli-container"/);
-  const block = html.slice(start, naechster < 0 ? undefined : start + id.length + 4 + naechster);
+  // Schnitt fällt in das Anfangs-Tag des nächsten Elements («<div class=…»): angeschnittenes Tag entfernen
+  const block = html.slice(start, naechster < 0 ? undefined : start + id.length + 4 + naechster).replace(/<[^>]*$/, "");
   const titel = /class="(?:oj-sti-art|stitle-article-norm)"[^>]*>([\s\S]*?)<\/p>/.exec(block)?.[1];
   const ohneTitel = block.replace(/<p[^>]*class="(?:oj-ti-art|title-article-norm)"[\s\S]*?<\/p>/, "").replace(/<div class="eli-title"[\s\S]*?<\/div>/, "");
   const text = zuText(ohneTitel.replace(/^[^>]*>/, "").replace(/<\/(p|div)>/g, "\n"))

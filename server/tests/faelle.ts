@@ -51,4 +51,13 @@ export const FALLE = [
   { name: "de_kwg_1", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "KWG", artikel: "1" } },
   { name: "at_ugb_1", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "AT", gesetz: "UGB", artikel: "1", stichtag: STICHTAG } },
   { name: "at_dsg_4", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "AT", gesetz: "DSG", artikel: "4", stichtag: STICHTAG } },
+  // Testrunde 1: Lücken aus den Probeläufen
+  { name: "at_zadig_50", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "AT", gesetz: "ZaDiG", artikel: "50 Abs. 1", stichtag: STICHTAG } },
+  { name: "eu_rom1_3", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "Rom I", artikel: "3", stichtag: STICHTAG } },
+  { name: "eu_klausel_3", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "Richtlinie 93/13/EWG", artikel: "3", stichtag: STICHTAG } },
+  { name: "eu_bruessel_25", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "Brüssel Ia", artikel: "25", stichtag: STICHTAG } },
+  { name: "de_bgh_xizr26_20", werkzeug: "entscheid_holen", eingabe: { rechtsordnung: "DE", zitat_oder_nummer: "XI ZR 26/20", max_zeichen: 1500 } },
+  { name: "de_bgh_erfunden", werkzeug: "entscheid_holen", eingabe: { rechtsordnung: "DE", zitat_oder_nummer: "XI ZR 999/19" } },
+  { name: "at_ogh_8ob24_18i", werkzeug: "entscheid_holen", eingabe: { rechtsordnung: "AT", zitat_oder_nummer: "8 Ob 24/18i", max_zeichen: 1500 } },
+  { name: "at_ogh_erfunden", werkzeug: "entscheid_holen", eingabe: { rechtsordnung: "AT", zitat_oder_nummer: "8 Ob 999/18z" } },
 ] as const;

@@ -1,7 +1,7 @@
 {
  "or_100": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T11:35:15.905Z",
+  "abgerufen_am": "2026-12-02T12:44:19.369Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -29,7 +29,7 @@
  },
  "or_100_abs1": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T11:35:15.905Z",
+  "abgerufen_am": "2026-12-02T12:44:19.369Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -49,7 +49,7 @@
  },
  "zgb_2": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_2",
-  "abgerufen_am": "2026-12-02T11:35:19.887Z",
+  "abgerufen_am": "2026-12-02T12:44:23.365Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -73,7 +73,7 @@
  },
  "or_19": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_19",
-  "abgerufen_am": "2026-12-02T11:35:15.905Z",
+  "abgerufen_am": "2026-12-02T12:44:19.369Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -97,7 +97,7 @@
  },
  "or_119": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_119",
-  "abgerufen_am": "2026-12-02T11:35:15.905Z",
+  "abgerufen_am": "2026-12-02T12:44:19.369Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -125,7 +125,7 @@
  },
  "dsg_9": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9",
-  "abgerufen_am": "2026-12-02T11:35:24.802Z",
+  "abgerufen_am": "2026-12-02T12:44:28.265Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -157,7 +157,7 @@
  },
  "or_9999": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T11:35:25.704Z",
+  "abgerufen_am": "2026-12-02T12:44:29.261Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Art. 9999 OR existiert in der Fassung vom 2026-10-01 nicht.",
@@ -165,7 +165,7 @@
  },
  "co_100_fr": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_100",
-  "abgerufen_am": "2026-12-02T11:35:29.015Z",
+  "abgerufen_am": "2026-12-02T12:44:32.535Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -193,7 +193,7 @@
  },
  "suche_dsg": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T11:35:22.885Z",
+  "abgerufen_am": "2026-12-02T12:44:26.410Z",
   "aus_cache": true,
   "verifiziert": true,
   "treffer": [
@@ -208,7 +208,7 @@
  },
  "suche_220": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T11:35:29.773Z",
+  "abgerufen_am": "2026-12-02T12:44:33.302Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -223,7 +223,7 @@
  },
  "suche_datenschutz": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T11:35:31.822Z",
+  "abgerufen_am": "2026-12-02T12:44:35.420Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -287,7 +287,7 @@
  },
  "zitat_or": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T11:35:15.905Z",
+  "abgerufen_am": "2026-12-02T12:44:19.369Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -331,7 +331,7 @@
  },
  "zitat_uwg": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de#art_8_a",
-  "abgerufen_am": "2026-12-02T11:35:37.697Z",
+  "abgerufen_am": "2026-12-02T12:44:41.255Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -375,7 +375,7 @@
  },
  "zitat_bge_229": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T11:35:39.995Z",
+  "abgerufen_am": "2026-12-02T12:44:43.463Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "BGE 145 III 229 wurde auf entscheidsuche.ch nicht gefunden. Das heisst nicht sicher, dass es den Entscheid nicht gibt; bei BGE kann es sich um eine Seitenangabe innerhalb eines anderen Entscheids handeln.",
@@ -405,7 +405,7 @@
  },
  "zitat_bge_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T11:35:41.038Z",
+  "abgerufen_am": "2026-12-02T12:44:44.418Z",
   "aus_cache": false,
   "verifiziert": true,
   "an_quelle_geprueft": true,
@@ -437,7 +437,7 @@
  },
  "zitat_falsch": {
   "quelle": null,
-  "abgerufen_am": "2026-12-02T11:35:41.877Z",
+  "abgerufen_am": "2026-12-02T12:44:45.346Z",
   "aus_cache": false,
   "verifiziert": false,
   "an_quelle_geprueft": false,
@@ -448,7 +448,7 @@
  },
  "suche_entscheide": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T11:35:42.995Z",
+  "abgerufen_am": "2026-12-02T12:44:46.472Z",
   "aus_cache": false,
   "verifiziert": true,
   "gesamt": 4,
@@ -491,7 +491,7 @@
  },
  "entscheid_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T11:35:41.038Z",
+  "abgerufen_am": "2026-12-02T12:44:44.418Z",
   "aus_cache": true,
   "verifiziert": true,
   "zitat": "BGE 145 III 225",
@@ -507,7 +507,7 @@
  },
  "eu_psd2_73_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T11:35:44.415Z",
+  "abgerufen_am": "2026-12-02T12:44:47.844Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -528,7 +528,7 @@
  },
  "eu_dsgvo_28": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T11:35:46.312Z",
+  "abgerufen_am": "2026-12-02T12:44:49.731Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -577,7 +577,7 @@
    },
    {
     "nr": "10",
-    "text": "Unbeschadet der Artikel 82, 83 und 84 gilt ein Auftragsverarbeiter, der unter Verstoß gegen diese Verordnung die Zwecke und Mittel der Verarbeitung bestimmt, in Bezug auf diese Verarbeitung als Verantwortlicher.\n<div"
+    "text": "Unbeschadet der Artikel 82, 83 und 84 gilt ein Auftragsverarbeiter, der unter Verstoß gegen diese Verordnung die Zwecke und Mittel der Verarbeitung bestimmt, in Bezug auf diese Verarbeitung als Verantwortlicher."
    }
   ],
   "datei": "http://publications.europa.eu/resource/celex/02016R0679-20160504",
@@ -585,7 +585,7 @@
  },
  "eu_dsgvo_999": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T11:35:46.324Z",
+  "abgerufen_am": "2026-12-02T12:44:49.746Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Artikel 999 existiert in CELEX 02016R0679-20160504 nicht.",
@@ -593,7 +593,7 @@
  },
  "eu_psd2_64_fr": {
   "quelle": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T11:35:47.348Z",
+  "abgerufen_am": "2026-12-02T12:44:50.723Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -618,7 +618,7 @@
    },
    {
     "nr": "4",
-    "text": "La procédure de consentement fait l’objet d’un accord entre le payeur et le ou les prestataires de services de paiement concernés.\n<div"
+    "text": "La procédure de consentement fait l’objet d’un accord entre le payeur et le ou les prestataires de services de paiement concernés."
    }
   ],
   "datei": "http://publications.europa.eu/resource/celex/02015L2366-20250117",
@@ -626,7 +626,7 @@
  },
  "eu_auslegung_psd2": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T11:35:48.094Z",
+  "abgerufen_am": "2026-12-02T12:44:51.530Z",
   "aus_cache": false,
   "verifiziert": true,
   "urteile": [
@@ -669,7 +669,7 @@
  },
  "eu_urteil_c287_19": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T11:35:49.298Z",
+  "abgerufen_am": "2026-12-02T12:44:52.857Z",
   "aus_cache": false,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -684,7 +684,7 @@
  },
  "de_bgb_280": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
-  "abgerufen_am": "2026-12-02T11:35:52.615Z",
+  "abgerufen_am": "2026-12-02T12:44:55.505Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -704,7 +704,7 @@
  },
  "de_bgb_675u": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__675u.html",
-  "abgerufen_am": "2026-12-02T11:35:52.615Z",
+  "abgerufen_am": "2026-12-02T12:44:55.505Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -724,7 +724,7 @@
  },
  "de_zag_10": {
   "quelle": "https://www.gesetze-im-internet.de/zag_2018/__10.html",
-  "abgerufen_am": "2026-12-02T11:35:53.852Z",
+  "abgerufen_am": "2026-12-02T12:44:56.998Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -776,7 +776,7 @@
  },
  "de_bgb_9999": {
   "quelle": "https://www.gesetze-im-internet.de",
-  "abgerufen_am": "2026-12-02T11:35:53.874Z",
+  "abgerufen_am": "2026-12-02T12:44:57.029Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "§ 9999 BGB existiert in der geltenden Fassung nicht.",
@@ -784,7 +784,7 @@
  },
  "at_abgb_1295": {
   "quelle": "https://www.ris.bka.gv.at/eli/jgs/1811/946/P1295/NOR12019037",
-  "abgerufen_am": "2026-12-02T11:35:54.196Z",
+  "abgerufen_am": "2026-12-02T12:44:57.264Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -807,7 +807,7 @@
  },
  "at_zadig_56": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P56/NOR40201199",
-  "abgerufen_am": "2026-12-02T11:35:55.069Z",
+  "abgerufen_am": "2026-12-02T12:44:58.226Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -819,7 +819,7 @@
   "absaetze": [
    {
     "nr": "1",
-    "text": "Ein Zahlungsdienstleister darf einem Zahlungsdienstnutzer für die Erfüllung der Informationspflichten oder für Berichtigungs- und Schutzmaßnahmen nach diesem Hauptstück keine Entgelte in Rechnung stellen. Nur für folgende Leistungen dürfen vom Zahlungsdienstleister Entgelte verlangt werden:"
+    "text": "Ein Zahlungsdienstleister darf einem Zahlungsdienstnutzer für die Erfüllung der Informationspflichten oder für Berichtigungs- und Schutzmaßnahmen nach diesem Hauptstück keine Entgelte in Rechnung stellen. Nur für folgende Leistungen dürfen vom Zahlungsdienstleister Entgelte verlangt werden:\n1. Mitteilung über die Ablehnung eines Zahlungsauftrages gemäß § 73 Abs. 1;\n2. Widerruf eines Zahlungsauftrages nach dem Zeitpunkt der Unwiderruflichkeit gemäß § 74 Abs. 3 und\n3. Wiederbeschaffung eines Geldbetrages wegen einer fehlerhaften Ausführung des Zahlungsvorgangs aufgrund eines vom Zahlungsdienstnutzer fehlerhaft angegebenen Kundenidentifikators (§ 79 Abs. 2 ).\nEntgelte gemäß Z 1 bis 3 sind nur zulässig, wenn sie zwischen dem Zahlungsdienstnutzer und dem Zahlungsdienstleister vereinbart werden; sie müssen angemessen und an den tatsächlichen Kosten des Zahlungsdienstleisters ausgerichtet sein."
    },
    {
     "nr": "2",
@@ -838,7 +838,7 @@
  },
  "lu_psd_58": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
-  "abgerufen_am": "2026-12-02T11:35:56.445Z",
+  "abgerufen_am": "2026-12-02T12:44:59.477Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -857,7 +857,7 @@
  },
  "lu_mehrdeutig": {
   "quelle": "https://data.legilux.public.lu/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T11:35:58.370Z",
+  "abgerufen_am": "2026-12-02T12:45:01.537Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "«services de paiement» ist mehrdeutig: loi/2009/11/10/n1 (Loi du 10 novembre 2009 relative aux services de paiement, à l'activité d'établi); loi/2016/03/15/n3 (Loi du 15 mars 2016 relative aux produits dérivés de gré à gré, aux contrepartie). Bitte ELI-Pfad angeben.",
@@ -865,7 +865,7 @@
  },
  "eu_ifr_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32015R0751",
-  "abgerufen_am": "2026-12-02T11:36:00.797Z",
+  "abgerufen_am": "2026-12-02T12:45:03.799Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -894,7 +894,7 @@
    },
    {
     "nr": "5",
-    "text": "Die in Artikel 13 genannten zuständigen Behörden fordern die Kartenzahlverfahren und/oder Zahlungsdienstleister schriftlich dazu auf, ihnen alle Informationen zu übermitteln, die erforderlich sind, um die ordnungsgemäße Anwendung der Absätze 3 und 4 dieses Artikels zu kontrollieren. Diese Informationen sind der zuständigen Behörde vor dem 1. März des auf den Bezugszeitraum gemäß Absatz 4 Satz 1 folgenden Jahres zu übermitteln. Jede weitere Information, die es den zuständigen Behörden ermöglicht, die Einhaltung der Bestimmungen dieses Kapitels zu kontrollieren, wird ihnen auf schriftliche Aufforderung innerhalb der von ihnen gesetzten Frist übermittelt. Die zuständigen Behörden können verlangen, dass diese Informationen von einem unabhängigen Prüfer bestätigt werden.\n<div"
+    "text": "Die in Artikel 13 genannten zuständigen Behörden fordern die Kartenzahlverfahren und/oder Zahlungsdienstleister schriftlich dazu auf, ihnen alle Informationen zu übermitteln, die erforderlich sind, um die ordnungsgemäße Anwendung der Absätze 3 und 4 dieses Artikels zu kontrollieren. Diese Informationen sind der zuständigen Behörde vor dem 1. März des auf den Bezugszeitraum gemäß Absatz 4 Satz 1 folgenden Jahres zu übermitteln. Jede weitere Information, die es den zuständigen Behörden ermöglicht, die Einhaltung der Bestimmungen dieses Kapitels zu kontrollieren, wird ihnen auf schriftliche Aufforderung innerhalb der von ihnen gesetzten Frist übermittelt. Die zuständigen Behörden können verlangen, dass diese Informationen von einem unabhängigen Prüfer bestätigt werden."
    }
   ],
   "datei": "http://publications.europa.eu/resource/celex/32015R0751",
@@ -902,7 +902,7 @@
  },
  "eu_ipr_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R0886",
-  "abgerufen_am": "2026-12-02T11:36:02.640Z",
+  "abgerufen_am": "2026-12-02T12:45:05.771Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1083,15 +1083,16 @@
    },
    {
     "nr": "5",
-    "text": "In Artikel 16 wird folgender Absatz angefügt:\n„(9) Wird in einem Mitgliedstaat der Euro vor dem 9. April 2027 als Währung eingeführt, so kommen die Zahlungsdienstleister in diesem Mitgliedstaat den Artikeln 5a, 5b und 5c innerhalb eines Jahres nach dem Tag der Einführung des Euro als Währung dieses Mitgliedstaats nach, sowie spätestens zu den entsprechenden Terminen, die gemäß diesen Artikeln für Zahlungsdienstleister in den Mitgliedstaaten, deren Währung nicht der Euro ist, gelten. Diese Zahlungsdienstleister sind jedoch nicht verpflichtet, den Artikeln 5a, 5b und 5c früher als zu den entsprechenden, für Zahlungsdienstleister in Mitgliedstaaten, deren Währung der Euro ist, festgelegten Terminen nachzukommen.“\n<div"
+    "text": "In Artikel 16 wird folgender Absatz angefügt:\n„(9) Wird in einem Mitgliedstaat der Euro vor dem 9. April 2027 als Währung eingeführt, so kommen die Zahlungsdienstleister in diesem Mitgliedstaat den Artikeln 5a, 5b und 5c innerhalb eines Jahres nach dem Tag der Einführung des Euro als Währung dieses Mitgliedstaats nach, sowie spätestens zu den entsprechenden Terminen, die gemäß diesen Artikeln für Zahlungsdienstleister in den Mitgliedstaaten, deren Währung nicht der Euro ist, gelten. Diese Zahlungsdienstleister sind jedoch nicht verpflichtet, den Artikeln 5a, 5b und 5c früher als zu den entsprechenden, für Zahlungsdienstleister in Mitgliedstaaten, deren Währung der Euro ist, festgelegten Terminen nachzukommen.“"
    }
   ],
   "datei": "http://publications.europa.eu/resource/celex/32024R0886",
-  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß)."
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß).",
+  "warnung": "Text möglicherweise unvollständig (Absatz 2, 1, 8, 3, 9, 4 endet mitten im Satz). Bitte an der Quelle «https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R0886» gegenlesen und so kennzeichnen."
  },
  "de_kwg_1": {
   "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
-  "abgerufen_am": "2026-12-02T11:36:04.130Z",
+  "abgerufen_am": "2026-12-02T12:45:07.374Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1359,7 +1360,7 @@
  },
  "at_ugb_1": {
   "quelle": "https://www.ris.bka.gv.at/eli/drgbl/1897/219/P1/NOR40069773",
-  "abgerufen_am": "2026-12-02T11:36:04.399Z",
+  "abgerufen_am": "2026-12-02T12:45:07.642Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1386,7 +1387,7 @@
  },
  "at_dsg_4": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/1999/165/A2P4/NOR40212006",
-  "abgerufen_am": "2026-12-02T11:36:05.406Z",
+  "abgerufen_am": "2026-12-02T12:45:08.653Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1406,7 +1407,7 @@
    },
    {
     "nr": "3",
-    "text": "Die Verarbeitung von personenbezogenen Daten über gerichtlich oder verwaltungsbehördlich strafbare Handlungen oder Unterlassungen, insbesondere auch über den Verdacht der Begehung von Straftaten, sowie über strafrechtliche Verurteilungen oder vorbeugende Maßnahmen ist unter Einhaltung der Vorgaben der DSGVO zulässig, wenn"
+    "text": "Die Verarbeitung von personenbezogenen Daten über gerichtlich oder verwaltungsbehördlich strafbare Handlungen oder Unterlassungen, insbesondere auch über den Verdacht der Begehung von Straftaten, sowie über strafrechtliche Verurteilungen oder vorbeugende Maßnahmen ist unter Einhaltung der Vorgaben der DSGVO zulässig, wenn\n1. eine ausdrückliche gesetzliche Ermächtigung oder Verpflichtung zur Verarbeitung solcher Daten besteht oder\n2. sich sonst die Zulässigkeit der Verarbeitung dieser Daten aus gesetzlichen Sorgfaltspflichten ergibt oder die Verarbeitung zur Wahrung der berechtigten Interessen des Verantwortlichen oder eines Dritten gemäß Art. 6 Abs. 1 lit. f DSGVO erforderlich ist, und die Art und Weise, in der die Datenverarbeitung vorgenommen wird, die Wahrung der Interessen der betroffenen Person nach der DSGVO und diesem Bundesgesetz gewährleistet."
    },
    {
     "nr": "4",
@@ -1422,5 +1423,202 @@
    }
   ],
   "datei": "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212006/NOR40212006.xml"
+ },
+ "at_zadig_50": {
+  "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P50/NOR40201193",
+  "abgerufen_am": "2026-12-02T12:45:09.664Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "AT",
+  "erlass": "Zahlungsdienstegesetz 2018",
+  "abkuerzung": "ZaDiG 2018",
+  "stand_der_fassung": "2018-06-01",
+  "artikel": "§ 50",
+  "marginalie": "Änderungen der Vertragsbedingungen",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Der Zahlungsdienstleister hat\n1. dem Zahlungsdienstnutzer Änderungen des Rahmenvertrags spätestens zwei Monate vor dem geplanten Zeitpunkt ihrer Anwendung in der in § 47 Abs. 1 vorgesehenen Weise vorzuschlagen und\n2. sofern eine Vereinbarung gemäß § 48 Abs. 1 Z 6 lit. a getroffen wurde, darauf hinzuweisen,\na) dass die Zustimmung des Zahlungsdienstnutzers zu den Änderungen als erteilt gilt, wenn er dem Zahlungsdienstleister seine Ablehnung nicht vor dem vorgeschlagenen Zeitpunkt der Anwendung der Änderungen angezeigt hat, und\nb) dass der Zahlungsdienstnutzer das Recht hat, den Rahmenvertrag vor dem Inkrafttreten der Änderungen kostenlos fristlos zu kündigen."
+   }
+  ],
+  "datei": "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40201193/NOR40201193.xml"
+ },
+ "eu_rom1_3": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02008R0593-20080724",
+  "abgerufen_am": "2026-12-02T12:45:11.043Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "EU",
+  "erlass": "CELEX 32008R0593",
+  "celex": "02008R0593-20080724",
+  "in_kraft": true,
+  "stand_der_fassung": "konsolidiert, Stand 2008-07-24",
+  "artikel": "Artikel 3",
+  "marginalie": "Freie Rechtswahl",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Der Vertrag unterliegt dem von den Parteien gewählten Recht. Die Rechtswahl muss ausdrücklich erfolgen oder sich eindeutig aus den Bestimmungen des Vertrags oder aus den Umständen des Falles ergeben. Die Parteien können die Rechtswahl für ihren ganzen Vertrag oder nur für einen Teil desselben treffen."
+   },
+   {
+    "nr": "2",
+    "text": "Die Parteien können jederzeit vereinbaren, dass der Vertrag nach einem anderen Recht zu beurteilen ist als dem, das zuvor entweder aufgrund einer früheren Rechtswahl nach diesem Artikel oder aufgrund anderer Vorschriften dieser Verordnung für ihn maßgebend war. Die Formgültigkeit des Vertrags im Sinne des Artikels 11 und Rechte Dritter werden durch eine nach Vertragsschluss erfolgende Änderung der Bestimmung des anzuwendenden Rechts nicht berührt."
+   },
+   {
+    "nr": "3",
+    "text": "Sind alle anderen Elemente des Sachverhalts zum Zeitpunkt der Rechtswahl in einem anderen als demjenigen Staat belegen, dessen Recht gewählt wurde, so berührt die Rechtswahl der Parteien nicht die Anwendung derjenigen Bestimmungen des Rechts dieses anderen Staates, von denen nicht durch Vereinbarung abgewichen werden kann."
+   },
+   {
+    "nr": "4",
+    "text": "Sind alle anderen Elemente des Sachverhalts zum Zeitpunkt der Rechtswahl in einem oder mehreren Mitgliedstaaten belegen, so berührt die Wahl des Rechts eines Drittstaats durch die Parteien nicht die Anwendung der Bestimmungen des Gemeinschaftsrechts — gegebenenfalls in der von dem Mitgliedstaat des angerufenen Gerichts umgesetzten Form —, von denen nicht durch Vereinbarung abgewichen werden kann."
+   },
+   {
+    "nr": "5",
+    "text": "Auf das Zustandekommen und die Wirksamkeit der Einigung der Parteien über das anzuwendende Recht finden die Artikel 10, 11 und 13 Anwendung."
+   }
+  ],
+  "datei": "http://publications.europa.eu/resource/celex/02008R0593-20080724",
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß)."
+ },
+ "eu_klausel_3": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:01993L0013-20220528",
+  "abgerufen_am": "2026-12-02T12:45:12.998Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "EU",
+  "erlass": "CELEX 31993L0013",
+  "celex": "01993L0013-20220528",
+  "in_kraft": true,
+  "stand_der_fassung": "konsolidiert, Stand 2022-05-28",
+  "artikel": "Artikel 3",
+  "marginalie": null,
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Eine Vertragsklausel, die nicht im einzelnen ausgehandelt wurde, ist als mißbräuchlich anzusehen, wenn sie entgegen dem Gebot von Treu und Glauben zum Nachteil des Verbrauchers ein erhebliches und ungerechtfertigtes Mißverhältnis der vertraglichen Rechte und Pflichten der Vertragspartner verursacht."
+   },
+   {
+    "nr": "2",
+    "text": "Eine Vertragsklausel ist immer dann als nicht im einzelnen ausgehandelt zu betrachten, wenn sie im voraus abgefaßt wurde und der Verbraucher deshalb, insbesondere im Rahmen eines vorformulierten Standardvertrags, keinen Einfluß auf ihren Inhalt nehmen konnte.\nDie Tatsache, daß bestimmte Elemente einer Vertragsklausel oder eine einzelne Klausel im einzelnen ausgehandelt worden sind, schließt die Anwendung dieses Artikels auf den übrigen Vertrag nicht aus, sofern es sich nach der Gesamtwertung dennoch um einen vorformulierten Standardvertrag handelt.\nBehauptet ein Gewerbetreibender, daß eine Standardvertragsklausel im einzelnen ausgehandelt wurde, so obliegt ihm die Beweislast."
+   },
+   {
+    "nr": "3",
+    "text": "Der Anhang enthält eine als Hinweis dienende und nicht erschöpfende Liste der Klauseln, die für mißbräuchlich erklärt werden können."
+   }
+  ],
+  "datei": "http://publications.europa.eu/resource/celex/01993L0013-20220528",
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß)."
+ },
+ "eu_bruessel_25": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02012R1215-20150226",
+  "abgerufen_am": "2026-12-02T12:45:14.919Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "EU",
+  "erlass": "CELEX 32012R1215",
+  "celex": "02012R1215-20150226",
+  "in_kraft": true,
+  "stand_der_fassung": "konsolidiert, Stand 2015-02-26",
+  "artikel": "Artikel 25",
+  "marginalie": null,
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Haben die Parteien unabhängig von ihrem Wohnsitz vereinbart, dass ein Gericht oder die Gerichte eines Mitgliedstaats über eine bereits entstandene Rechtsstreitigkeit oder über eine künftige aus einem bestimmten Rechtsverhältnis entspringende Rechtsstreitigkeit entscheiden sollen, so sind dieses Gericht oder die Gerichte dieses Mitgliedstaats zuständig, es sei denn, die Vereinbarung ist nach dem Recht dieses Mitgliedstaats materiell ungültig.  Dieses Gericht oder die Gerichte dieses Mitgliedstaats sind ausschließlich zuständig, sofern die Parteien nichts anderes vereinbart haben. Die Gerichtsstandsvereinbarung muss geschlossen werden:\na) schriftlich oder mündlich mit schriftlicher Bestätigung,\nb) in einer Form, welche den Gepflogenheiten entspricht, die zwischen den Parteien entstanden sind, oder\nc) im internationalen Handel in einer Form, die einem Handelsbrauch entspricht, den die Parteien kannten oder kennen mussten und den Parteien von Verträgen dieser Art in dem betreffenden Geschäftszweig allgemein kennen und regelmäßig beachten."
+   },
+   {
+    "nr": "2",
+    "text": "Elektronische Übermittlungen, die eine dauerhafte Aufzeichnung der Vereinbarung ermöglichen, sind der Schriftform gleichgestellt."
+   },
+   {
+    "nr": "3",
+    "text": "Ist in schriftlich niedergelegten Trust-Bedingungen bestimmt, dass über Klagen gegen einen Begründer, Trustee oder Begünstigten eines Trust ein Gericht oder die Gerichte eines Mitgliedstaats entscheiden sollen, so ist dieses Gericht oder sind diese Gerichte ausschließlich zuständig, wenn es sich um Beziehungen zwischen diesen Personen oder ihre Rechte oder Pflichten im Rahmen des Trust handelt."
+   },
+   {
+    "nr": "4",
+    "text": "Gerichtsstandsvereinbarungen und entsprechende Bestimmungen in Trust-Bedingungen haben keine rechtliche Wirkung, wenn sie den Vorschriften der Artikel 15, 19 oder 23 zuwiderlaufen oder wenn die Gerichte, deren Zuständigkeit abbedungen wird, aufgrund des Artikels 24 ausschließlich zuständig sind."
+   },
+   {
+    "nr": "5",
+    "text": "Eine Gerichtsstandsvereinbarung, die Teil eines Vertrags ist, ist als eine von den übrigen Vertragsbestimmungen unabhängige Vereinbarung zu behandeln.\nDie Gültigkeit der Gerichtsstandsvereinbarung kann nicht allein mit der Begründung in Frage gestellt werden, dass der Vertrag nicht gültig ist."
+   }
+  ],
+  "datei": "http://publications.europa.eu/resource/celex/02012R1215-20150226",
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß)."
+ },
+ "de_bgh_xizr26_20": {
+  "quelle": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
+  "abgerufen_am": "2026-12-02T12:45:15.952Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "DE",
+  "gericht": "BGH 11. Zivilsenat",
+  "datum": "2021-04-27",
+  "aktenzeichen": "XI ZR 26/20",
+  "ecli": "ECLI:DE:BGH:2021:270421UXIZR26.20.0",
+  "dokumenttyp": "Urteil",
+  "leitsatz": "Die von einer Bank für eine Vielzahl von Vertragsverhältnissen vorformulierten Klauseln\na) \"Künftige Änderungen dieser Geschäftsbedingungen und der besonderen Bedingungen werden dem Kunden spätestens zwei Monate vor dem vorgeschlagenen Zeitpunkt ihres Wirksamwerdens in Textform angeboten.\nHat der Kunde mit der Bank im Rahmen der Geschäftsbeziehung einen elektronischen Kommunikationsweg vereinbart (z.B. […] Online-Banking), können die Änderungen auch auf diesem Wege angeboten werden. Die Zustimmung des Kunden gilt als erteilt, wenn er seine Ablehnung nicht vor dem vorgeschlagenen Zeitpunkt des Wirksamwerdens der Änderungen angezeigt hat. Auf diese Genehmigungswirkung wird ihn die Bank in ihrem Angebot besonders hinweisen.\nWerden dem Kunden Änderungen von Bedingungen zu Zahlungsdiensten (z. B. Überweisungsbedingungen) angeboten, kann er den von der Änderung betroffenen Zahlungsdiensterahmenvertrag vor dem vorgeschlagenen Zeitpunkt des Wirksamwerdens der Änderungen auch fristlos und kostenfrei kündigen. Auf dieses Kündigungsrecht wird ihn die Bank in ihrem Angebot besonders hinweisen.\"\nb) \"Änderungen von Entgelten für Bankleistungen, die von Kunden im Rahmen der Geschäftsverbindung typischerweise dauerhaft in Anspruch genommen werden (zum Beispiel Konto- und Depotführung), werden dem Kunden spätestens zwei Monate vor dem vorgeschlagenen Zeitpunkt ihres Wirksamwerdens in Textform angeboten.\nHat der Kunde mit der Bank im Rahmen der Geschäftsbeziehung einen elektronischen Kommunikationsweg vereinbart (z.B. das Online-Banking), können die Änderungen auch auf diesem Wege angeboten werden. Die Zustimmung des Kunden gilt als erteilt, wenn er seine Ablehnung nicht vor dem vorgeschlagenen Zeitpunkt des Wirksamwerdens der Änderung angezeigt hat. Auf diese Genehmigungswirkung wird ihn die Bank in ihrem Angebot besonders hinweisen. Werden dem Kunden die Änderungen angeboten, kann er den von der Änderung betroffenen Vertrag vor dem vorgeschlagenen Zeitpunkt des Wirksamwerdens der Änderungen auch fristlos und kostenfrei kündigen. Auf dieses Kündigungsrecht wird ihn die Bank in ihrem Angebot besonders hinweisen. Kündigt der Kunde, wird das geänderte Entgelt für die gekündigte Geschäftsbeziehung nicht zugrunde gelegt.\nDie vorstehende Vereinbarung gilt gegenüber Verbrauchern nur dann, wenn die Bank Entgelte für die Hauptleistungen ändern will, die vom Verbraucher im Rahmen der Geschäftsverbindung typischerweise dauerhaft in Anspruch genommen werden. Eine Vereinbarung über die Änderung eines Entgelts, das auf eine über die Hauptleistung hinausgehende Zahlung des Verbrauchers gerichtet ist, kann die Bank mit dem Verbraucher nur ausdrücklich vereinbaren.\"\nsind im Verkehr mit Verbrauchern gemäß § 307 Abs. 1 Satz 1, Abs. 2 Nr. 1 BGB unwirksam.",
+  "normen": "§ 145 BGB, §§ 145ff BGB, § 305 Abs 2 BGB, § 307 Abs 1 S 1 BGB, § 307 Abs 2 Nr 1 BGB, § 311 Abs 1 BGB, § 675g Abs 2 BGB",
+  "volltext": "Tenor\nAuf die Revision des Klägers wird das Urteil des 12. Zivilsenats des Oberlandesgerichts Köln vom 19. Dezember 2019 aufgehoben.\nAuf die Berufung des Klägers wird das Urteil der 21. Zivilkammer des Landgerichts Köln vom 12. Juni 2018 teilweise abgeändert und zur Klarstellung wie folgt insgesamt neu gefasst:\nDie Beklagte wird verurteilt, es bei Meidung eines für jeden Fall der Zuwiderhandlung festzusetzenden Ordnungsgeldes bis zu 250.000 €, ersatzweise Ordnungshaft bis zu sechs Monaten, oder Ordnungshaft bis zu sechs Monaten, zu vollstrecken an ihren jeweiligen gesetzlichen Vertretern, zu unterlassen, nachfolgende oder mit diesen inhaltsgleiche Bestimmungen in Verträge über Finanzdienstleistungen mit Verbrauchern einzubeziehen sowie sich auf die Bestimmungen bei der Abwicklung derartiger Verträge, geschlossen nach dem 1. April 1977, zu berufen:\na) \"Künftige Änderungen dieser Geschäftsbedingungen und der besonderen Bedingungen werden dem Kunden spätestens zwei Monate vor dem vorgeschlagenen Zeitpunkt ihres Wirksamwerdens in Textform angeboten.\nHat der Kunde mit der Bank im Rahmen der Geschäftsbeziehung einen elektronischen Kommunikationsweg vereinbart (z.B. P. Online-Banking), können die Änderungen auch auf diesem Wege angeboten werden. Die Zustimmung des Kunden gilt als erteilt, wenn er seine Ablehnung nicht vor dem vorgeschlagenen Zeitpunkt des Wirksamwerdens der Änderungen angezeigt hat. Auf diese Genehmigungswirkung wird ihn die Bank in ihrem Angebot besonders hinweisen",
+  "volltext_laenge": 31803,
+  "weiter_ab": 1500,
+  "link": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
+  "datei": "https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KORE304152021.zip",
+  "quellenangabe": "Quelle: rechtsprechung-im-internet.de (Bundesministerium der Justiz und Bundesamt für Justiz)."
+ },
+ "de_bgh_erfunden": {
+  "quelle": "https://www.rechtsprechung-im-internet.de",
+  "abgerufen_am": "2026-12-02T12:45:16.037Z",
+  "aus_cache": false,
+  "verifiziert": false,
+  "fehler": "Aktenzeichen «XI ZR 999/19» ist auf rechtsprechung-im-internet.de nicht verzeichnet. Dort stehen nur Entscheide der obersten Bundesgerichte, nicht der Land- und Oberlandesgerichte.",
+  "rechtsordnung": "DE"
+ },
+ "at_ogh_8ob24_18i": {
+  "quelle": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
+  "abgerufen_am": "2026-12-02T12:45:16.690Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "AT",
+  "gericht": "OGH",
+  "geschaeftszahl": "8 Ob 24/18i",
+  "datum": "2019-01-25",
+  "ecli": null,
+  "volltext": "Gericht\nOGH\nEntscheidungsdatum\n25.01.2019\nGeschäftszahl\n8Ob24/18i\nKopf\nDer Oberste Gerichtshof hat als Revisionsgericht durch den Senatspräsidenten Hon.Prof. Dr. Kuras als Vorsitzenden, die Hofrätin Dr. TarmannPrentner, die Hofrätin Mag. Korn, den Hofrat Dr. Stefula und die Hofrätin Mag. WesselyKristöfel als weitere Richter in der Rechtssache der klagenden Partei V***** K*****, vertreten durch Kosesnik-Wehrle Langer Rechtsanwälte KG in Wien, gegen die beklagte Partei D***** AG, *****, vertreten durch Lansky, Ganzger Partner Rechtsanwälte GmbH in Wien, wegen Unterlassung und Urteilsveröffentlichung (Interesse 36.000 EUR), über die Revision der beklagten Partei gegen das Urteil des Oberlandesgerichts Wien als Berufungsgericht vom 20. November 2017, GZ 1 R 101/17f21, mit dem das Urteil des Handelsgerichts Wien vom 28. April 2017, GZ 11 Cg 60/16k13, teilweise bestätigt und teilweise abgeändert wurde, in nichtöffentlicher Sitzung den\nBeschluss\ngefasst:\nSpruch\nDem Gerichtshof der Europäischen Union werden folgende Fragen zur Vorabentscheidung vorgelegt:\n1. Sind die Artikel 52 Nummer 6 Buchstabe a in Verbindung mit Artikel 54 Absatz 1 der RL 2015/2366/EU (ZahlungsdiensteRL), wonach die Zustimmung des Zahlungsdienstnutzers zu einer vorgeschlagenen Änderung der Vertragsbedingungen als erteilt gilt, außer der Zahlungsdienstnutzer zeigt dem Zahlungsdienstleister seine Ablehnung vor dem vorgeschlagenen Zeitpunkt des Inkrafttretens der geänderten Bedingungen an, dahin auszulegen, dass ein",
+  "volltext_laenge": 30908,
+  "weiter_ab": 1500,
+  "rechtssaetze": [
+   {
+    "link": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJR_19871215_OGH0002_010OBS00102_8700000_001",
+    "stand": "2026-06-24"
+   },
+   {
+    "link": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJR_20070320_OGH0002_0040OB00221_06P0000_022",
+    "stand": "2026-05-20"
+   },
+   {
+    "link": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJR_20070320_OGH0002_0040OB00221_06P0000_010",
+    "stand": "2026-05-19"
+   },
+   {
+    "link": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJR_20070320_OGH0002_0040OB00227_06W0000_004",
+    "stand": "2026-05-19"
+   },
+   {
+    "link": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJR_20130411_OGH0002_0010OB00210_12G0000_001",
+    "stand": "2025-11-11"
+   }
+  ],
+  "hinweis": null,
+  "link": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
+  "quellenangabe": "Quelle: Rechtsinformationssystem des Bundes (RIS), Judikatur Justiz."
+ },
+ "at_ogh_erfunden": {
+  "quelle": "https://data.bka.gv.at/ris/api/v2.6/Judikatur",
+  "abgerufen_am": "2026-12-02T12:45:17.166Z",
+  "aus_cache": false,
+  "verifiziert": false,
+  "fehler": "Geschäftszahl «8 Ob 999/18z» ist im RIS (Justiz) nicht auffindbar.",
+  "rechtsordnung": "AT"
  }
 }
