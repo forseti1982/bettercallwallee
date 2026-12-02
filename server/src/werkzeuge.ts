@@ -253,6 +253,9 @@ export function werkzeuge(abruf: Abrufer) {
         await pruefe("EU CELLAR", CELLAR_SPARQL, { method: "POST", headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent("ASK { ?s ?p ?o }") }),
         await pruefe("DE gesetze-im-internet.de", "https://www.gesetze-im-internet.de/bgb/", { method: "HEAD" }),
         await pruefe("AT RIS", "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Titel=ABGB&Abschnitt.Von=1&Abschnitt.Bis=1&Abschnitt.Typ=Paragraph", { method: "GET" }),
+        await pruefe("DE Rechtsprechung (rechtsprechung-im-internet.de)", "https://www.rechtsprechung-im-internet.de/rii-toc.xml", { method: "HEAD" }),
+        await pruefe("AT RIS Judikatur", "https://data.bka.gv.at/ris/api/v2.6/Judikatur?Applikation=Justiz&Geschaeftszahl=8Ob24/18i&Dokumenttyp.SucheInEntscheidungstexten=true", { method: "GET" }),
+        await pruefe("AT RIS Dokumente", "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019037/NOR12019037.xml", { method: "HEAD" }),
         await pruefe("LU Legilux", LU_SPARQL, { method: "POST", headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent("ASK { ?s ?p ?o }") }),
         await pruefe("entscheidsuche.ch", SUCHE, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"size":0,"query":{"match_all":{}}}' }),
       ];
