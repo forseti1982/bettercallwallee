@@ -1,4 +1,4 @@
-# BettercallWallee 0.1.0
+# BettercallWallee 0.2.0
 
 Rechtsrecherche und Vorprüfung nach Schweizer Recht für Claude Code. 18 Fachspezialisten prüfen Rechtsfragen und Vertragsklauseln; jede Rechtsaussage wird am amtlichen Gesetzestext (Fedlex) oder an der Rechtsprechung (entscheidsuche.ch) belegt und gekennzeichnet.
 

@@ -26534,13 +26534,13 @@ function initializeContext(params) {
     external: params?.external ?? void 0
   };
 }
-function handleUnrepresentable(schema, ctx, json2, params, message) {
+function handleUnrepresentable(schema, ctx, json3, params, message) {
   const result = typeof ctx.unrepresentable === "function" ? ctx.unrepresentable({ zodSchema: schema, path: params.path, message }) : ctx.unrepresentable;
   if (result === "any")
     return false;
   if (result === void 0 || result === "throw")
     throw new Error(message);
-  Object.assign(json2, result);
+  Object.assign(json3, result);
   return true;
 }
 function processSchema(schema, ctx, _params = { path: [], schemaPath: [] }) {
@@ -26776,12 +26776,12 @@ function foldObjects(members2) {
   }
   return folded;
 }
-function foldIntersection(json2) {
-  const allOf = json2.allOf;
+function foldIntersection(json3) {
+  const allOf = json3.allOf;
   if (!Array.isArray(allOf) || allOf.length < 2)
     return;
   for (const key of FOLDABLE_KEYS)
-    if (key in json2)
+    if (key in json3)
       return;
   const unions = allOf.filter((m) => UNION_KEYS.some((k) => Array.isArray(m[k])));
   let folded = null;
@@ -26800,8 +26800,8 @@ function foldIntersection(json2) {
   }
   if (!folded)
     return;
-  delete json2.allOf;
-  assignProps(json2, folded);
+  delete json3.allOf;
+  assignProps(json3, folded);
 }
 function finalize(ctx, schema) {
   const root = ctx.seen.get(schema);
@@ -26883,20 +26883,20 @@ function finalize(ctx, schema) {
     if (ctx.intersections.length) {
       const carriers = /* @__PURE__ */ new Map();
       for (const seen of ctx.seen.values()) {
-        for (const json2 of [seen.schema, seen.def]) {
-          const allOf = json2?.allOf;
+        for (const json3 of [seen.schema, seen.def]) {
+          const allOf = json3?.allOf;
           if (!Array.isArray(allOf))
             continue;
           const existing = carriers.get(allOf);
           if (existing)
-            existing.push(json2);
+            existing.push(json3);
           else
-            carriers.set(allOf, [json2]);
+            carriers.set(allOf, [json3]);
         }
       }
       for (const allOf of ctx.intersections) {
-        for (const json2 of carriers.get(allOf) ?? [])
-          foldIntersection(json2);
+        for (const json3 of carriers.get(allOf) ?? [])
+          foldIntersection(json3);
       }
     }
   }
@@ -27131,29 +27131,29 @@ var exactPatterns = /* @__PURE__ */ new Map([
 ]);
 var exactPattern = (p) => exactPatterns.get(p) ?? p;
 var stringProcessor = (schema, ctx, _json, _params) => {
-  const json2 = _json;
-  json2.type = "string";
+  const json3 = _json;
+  json3.type = "string";
   const { minimum, maximum, format, patterns, contentEncoding, laxFormat } = aggregateChecks(schema);
   if (typeof minimum === "number")
-    json2.minLength = minimum;
+    json3.minLength = minimum;
   if (typeof maximum === "number")
-    json2.maxLength = maximum;
+    json3.maxLength = maximum;
   if (format) {
-    json2.format = formatMap[format] ?? format;
-    if (json2.format === "")
-      delete json2.format;
+    json3.format = formatMap[format] ?? format;
+    if (json3.format === "")
+      delete json3.format;
     if (format === "time" || laxFormat) {
-      delete json2.format;
+      delete json3.format;
     }
   }
   if (contentEncoding)
-    json2.contentEncoding = contentEncoding;
+    json3.contentEncoding = contentEncoding;
   if (patterns && patterns.size > 0) {
     const patternList = [...patterns].map(exactPattern);
     if (patternList.length === 1)
-      json2.pattern = patternList[0].source;
+      json3.pattern = patternList[0].source;
     else if (patternList.length > 1) {
-      json2.allOf = [
+      json3.allOf = [
         ...patternList.map((regex) => ({
           ...ctx.target === "draft-07" || ctx.target === "draft-04" || ctx.target === "openapi-3.0" ? { type: "string" } : {},
           pattern: regex.source
@@ -27163,31 +27163,31 @@ var stringProcessor = (schema, ctx, _json, _params) => {
   }
 };
 var numberProcessor = (schema, ctx, _json, params) => {
-  const json2 = _json;
+  const json3 = _json;
   const { minimum, maximum, multipleOf, exclusiveMaximum, exclusiveMinimum, isInt } = aggregateChecks(schema);
-  json2.type = isInt ? "integer" : "number";
+  json3.type = isInt ? "integer" : "number";
   const exMin = typeof exclusiveMinimum === "number" && exclusiveMinimum >= (minimum ?? Number.NEGATIVE_INFINITY);
   const exMax = typeof exclusiveMaximum === "number" && exclusiveMaximum <= (maximum ?? Number.POSITIVE_INFINITY);
   const legacy = ctx.target === "draft-04" || ctx.target === "openapi-3.0";
   if (exMin) {
     if (legacy) {
-      json2.minimum = exclusiveMinimum;
-      json2.exclusiveMinimum = true;
+      json3.minimum = exclusiveMinimum;
+      json3.exclusiveMinimum = true;
     } else {
-      json2.exclusiveMinimum = exclusiveMinimum;
+      json3.exclusiveMinimum = exclusiveMinimum;
     }
   } else if (typeof minimum === "number") {
-    json2.minimum = minimum;
+    json3.minimum = minimum;
   }
   if (exMax) {
     if (legacy) {
-      json2.maximum = exclusiveMaximum;
-      json2.exclusiveMaximum = true;
+      json3.maximum = exclusiveMaximum;
+      json3.exclusiveMaximum = true;
     } else {
-      json2.exclusiveMaximum = exclusiveMaximum;
+      json3.exclusiveMaximum = exclusiveMaximum;
     }
   } else if (typeof maximum === "number") {
-    json2.maximum = maximum;
+    json3.maximum = maximum;
   }
   if (multipleOf) {
     const divisors = /* @__PURE__ */ new Set();
@@ -27195,75 +27195,75 @@ var numberProcessor = (schema, ctx, _json, params) => {
       if (Number.isFinite(divisor) && divisor !== 0)
         divisors.add(Math.abs(divisor));
       else
-        handleUnrepresentable(schema, ctx, json2, params, `A multipleOf divisor of ${divisor} cannot be represented in JSON Schema`);
+        handleUnrepresentable(schema, ctx, json3, params, `A multipleOf divisor of ${divisor} cannot be represented in JSON Schema`);
     }
     const [first, ...rest] = divisors;
     if (first !== void 0)
-      json2.multipleOf = first;
+      json3.multipleOf = first;
     if (rest.length)
-      json2.allOf = [...json2.allOf ?? [], ...rest.map((m) => ({ multipleOf: m }))];
+      json3.allOf = [...json3.allOf ?? [], ...rest.map((m) => ({ multipleOf: m }))];
   }
 };
-var booleanProcessor = (_schema, _ctx, json2, _params) => {
-  json2.type = "boolean";
+var booleanProcessor = (_schema, _ctx, json3, _params) => {
+  json3.type = "boolean";
 };
-var bigintProcessor = (schema, ctx, json2, params) => {
-  handleUnrepresentable(schema, ctx, json2, params, "BigInt cannot be represented in JSON Schema");
+var bigintProcessor = (schema, ctx, json3, params) => {
+  handleUnrepresentable(schema, ctx, json3, params, "BigInt cannot be represented in JSON Schema");
 };
-var symbolProcessor = (schema, ctx, json2, params) => {
-  handleUnrepresentable(schema, ctx, json2, params, "Symbols cannot be represented in JSON Schema");
+var symbolProcessor = (schema, ctx, json3, params) => {
+  handleUnrepresentable(schema, ctx, json3, params, "Symbols cannot be represented in JSON Schema");
 };
-var nullProcessor = (_schema, ctx, json2, _params) => {
+var nullProcessor = (_schema, ctx, json3, _params) => {
   if (ctx.target === "openapi-3.0") {
-    json2.type = "string";
-    json2.nullable = true;
-    json2.enum = [null];
+    json3.type = "string";
+    json3.nullable = true;
+    json3.enum = [null];
   } else {
-    json2.type = "null";
+    json3.type = "null";
   }
 };
-var undefinedProcessor = (schema, ctx, json2, params) => {
-  handleUnrepresentable(schema, ctx, json2, params, "Undefined cannot be represented in JSON Schema");
+var undefinedProcessor = (schema, ctx, json3, params) => {
+  handleUnrepresentable(schema, ctx, json3, params, "Undefined cannot be represented in JSON Schema");
 };
-var voidProcessor = (schema, ctx, json2, params) => {
-  handleUnrepresentable(schema, ctx, json2, params, "Void cannot be represented in JSON Schema");
+var voidProcessor = (schema, ctx, json3, params) => {
+  handleUnrepresentable(schema, ctx, json3, params, "Void cannot be represented in JSON Schema");
 };
-var neverProcessor = (_schema, _ctx, json2, _params) => {
-  json2.not = {};
+var neverProcessor = (_schema, _ctx, json3, _params) => {
+  json3.not = {};
 };
 var anyProcessor = (_schema, _ctx, _json, _params) => {
 };
 var unknownProcessor = (_schema, _ctx, _json, _params) => {
 };
-var dateProcessor = (schema, ctx, json2, params) => {
-  handleUnrepresentable(schema, ctx, json2, params, "Date cannot be represented in JSON Schema");
+var dateProcessor = (schema, ctx, json3, params) => {
+  handleUnrepresentable(schema, ctx, json3, params, "Date cannot be represented in JSON Schema");
 };
-var enumProcessor = (schema, _ctx, json2, _params) => {
+var enumProcessor = (schema, _ctx, json3, _params) => {
   const def = schema._zod.def;
   const values = getEnumValues(def.entries);
   if (values.length === 0) {
-    json2.not = {};
+    json3.not = {};
     return;
   }
   if (values.every((v) => typeof v === "number"))
-    json2.type = "number";
+    json3.type = "number";
   if (values.every((v) => typeof v === "string"))
-    json2.type = "string";
-  json2.enum = values;
+    json3.type = "string";
+  json3.enum = values;
 };
-var literalProcessor = (schema, ctx, json2, params) => {
+var literalProcessor = (schema, ctx, json3, params) => {
   const def = schema._zod.def;
   if (def.values.length === 0) {
-    json2.not = {};
+    json3.not = {};
     return;
   }
   const vals = [];
   for (const val of def.values) {
     if (val === void 0) {
-      if (handleUnrepresentable(schema, ctx, json2, params, "Literal `undefined` cannot be represented in JSON Schema"))
+      if (handleUnrepresentable(schema, ctx, json3, params, "Literal `undefined` cannot be represented in JSON Schema"))
         return;
     } else if (typeof val === "bigint") {
-      if (handleUnrepresentable(schema, ctx, json2, params, "BigInt literals cannot be represented in JSON Schema"))
+      if (handleUnrepresentable(schema, ctx, json3, params, "BigInt literals cannot be represented in JSON Schema"))
         return;
       vals.push(Number(val));
     } else {
@@ -27273,37 +27273,37 @@ var literalProcessor = (schema, ctx, json2, params) => {
   if (vals.length === 0) {
   } else if (vals.length === 1) {
     const val = vals[0];
-    json2.type = val === null ? "null" : typeof val;
+    json3.type = val === null ? "null" : typeof val;
     if (ctx.target === "draft-04" || ctx.target === "openapi-3.0") {
-      json2.enum = [val];
+      json3.enum = [val];
     } else {
-      json2.const = val;
+      json3.const = val;
     }
   } else {
     if (vals.every((v) => typeof v === "number"))
-      json2.type = "number";
+      json3.type = "number";
     if (vals.every((v) => typeof v === "string"))
-      json2.type = "string";
+      json3.type = "string";
     if (vals.every((v) => typeof v === "boolean"))
-      json2.type = "boolean";
+      json3.type = "boolean";
     if (vals.every((v) => v === null))
-      json2.type = "null";
-    json2.enum = vals;
+      json3.type = "null";
+    json3.enum = vals;
   }
 };
-var nanProcessor = (schema, ctx, json2, params) => {
-  handleUnrepresentable(schema, ctx, json2, params, "NaN cannot be represented in JSON Schema");
+var nanProcessor = (schema, ctx, json3, params) => {
+  handleUnrepresentable(schema, ctx, json3, params, "NaN cannot be represented in JSON Schema");
 };
-var templateLiteralProcessor = (schema, _ctx, json2, _params) => {
-  const _json = json2;
+var templateLiteralProcessor = (schema, _ctx, json3, _params) => {
+  const _json = json3;
   const pattern = schema._zod.pattern;
   if (!pattern)
     throw new Error("Pattern not found in template literal");
   _json.type = "string";
   _json.pattern = pattern.source;
 };
-var fileProcessor = (schema, _ctx, json2, _params) => {
-  const _json = json2;
+var fileProcessor = (schema, _ctx, json3, _params) => {
+  const _json = json3;
   _json.type = "string";
   _json.format = "binary";
   _json.contentEncoding = "binary";
@@ -27321,34 +27321,34 @@ var fileProcessor = (schema, _ctx, json2, _params) => {
   else
     _json.anyOf = mime.map((m) => ({ contentMediaType: m }));
 };
-var successProcessor = (_schema, _ctx, json2, _params) => {
-  json2.type = "boolean";
+var successProcessor = (_schema, _ctx, json3, _params) => {
+  json3.type = "boolean";
 };
-var customProcessor = (schema, ctx, json2, params) => {
-  handleUnrepresentable(schema, ctx, json2, params, "Custom types cannot be represented in JSON Schema");
+var customProcessor = (schema, ctx, json3, params) => {
+  handleUnrepresentable(schema, ctx, json3, params, "Custom types cannot be represented in JSON Schema");
 };
-var functionProcessor = (schema, ctx, json2, params) => {
-  handleUnrepresentable(schema, ctx, json2, params, "Function types cannot be represented in JSON Schema");
+var functionProcessor = (schema, ctx, json3, params) => {
+  handleUnrepresentable(schema, ctx, json3, params, "Function types cannot be represented in JSON Schema");
 };
-var transformProcessor = (schema, ctx, json2, params) => {
-  handleUnrepresentable(schema, ctx, json2, params, "Transforms cannot be represented in JSON Schema");
+var transformProcessor = (schema, ctx, json3, params) => {
+  handleUnrepresentable(schema, ctx, json3, params, "Transforms cannot be represented in JSON Schema");
 };
-var mapProcessor = (schema, ctx, json2, params) => {
-  handleUnrepresentable(schema, ctx, json2, params, "Map cannot be represented in JSON Schema");
+var mapProcessor = (schema, ctx, json3, params) => {
+  handleUnrepresentable(schema, ctx, json3, params, "Map cannot be represented in JSON Schema");
 };
-var setProcessor = (schema, ctx, json2, params) => {
-  handleUnrepresentable(schema, ctx, json2, params, "Set cannot be represented in JSON Schema");
+var setProcessor = (schema, ctx, json3, params) => {
+  handleUnrepresentable(schema, ctx, json3, params, "Set cannot be represented in JSON Schema");
 };
 var arrayProcessor = (schema, ctx, _json, params) => {
-  const json2 = _json;
+  const json3 = _json;
   const def = schema._zod.def;
   const { minimum, maximum } = aggregateChecks(schema);
   if (typeof minimum === "number")
-    json2.minItems = minimum;
+    json3.minItems = minimum;
   if (typeof maximum === "number")
-    json2.maxItems = maximum;
-  json2.type = "array";
-  json2.items = processSchema(def.element, ctx, {
+    json3.maxItems = maximum;
+  json3.type = "array";
+  json3.items = processSchema(def.element, ctx, {
     ...params,
     path: [...params.path, "items"]
   });
@@ -27364,17 +27364,17 @@ function inputOptin(schema) {
   return schema._zod.optin;
 }
 var objectProcessor = (schema, ctx, _json, params) => {
-  const json2 = _json;
+  const json3 = _json;
   const def = schema._zod.def;
   const shape = def.shape;
   const symbolKeys = Object.getOwnPropertySymbols(shape);
-  if (symbolKeys.length && handleUnrepresentable(schema, ctx, json2, params, "Symbol keys cannot be represented in JSON Schema")) {
+  if (symbolKeys.length && handleUnrepresentable(schema, ctx, json3, params, "Symbol keys cannot be represented in JSON Schema")) {
     return;
   }
-  json2.type = "object";
-  json2.properties = {};
+  json3.type = "object";
+  json3.properties = {};
   for (const key in shape) {
-    assignProp(json2.properties, key, processSchema(shape[key], ctx, {
+    assignProp(json3.properties, key, processSchema(shape[key], ctx, {
       ...params,
       path: [...params.path, "properties", key]
     }));
@@ -27387,21 +27387,21 @@ var objectProcessor = (schema, ctx, _json, params) => {
     }
   }
   if (requiredKeys.length > 0) {
-    json2.required = requiredKeys;
+    json3.required = requiredKeys;
   }
   if (def.catchall?._zod.def.type === "never") {
-    json2.additionalProperties = false;
+    json3.additionalProperties = false;
   } else if (!def.catchall) {
     if (ctx.io === "output")
-      json2.additionalProperties = false;
+      json3.additionalProperties = false;
   } else if (def.catchall) {
-    json2.additionalProperties = processSchema(def.catchall, ctx, {
+    json3.additionalProperties = processSchema(def.catchall, ctx, {
       ...params,
       path: [...params.path, "additionalProperties"]
     });
   }
 };
-var unionProcessor = (schema, ctx, json2, params) => {
+var unionProcessor = (schema, ctx, json3, params) => {
   const def = schema._zod.def;
   const isExclusive = def.inclusive === false;
   const options = def.options.map((x, i) => processSchema(x, ctx, {
@@ -27409,12 +27409,12 @@ var unionProcessor = (schema, ctx, json2, params) => {
     path: [...params.path, isExclusive ? "oneOf" : "anyOf", i]
   }));
   if (isExclusive) {
-    json2.oneOf = options;
+    json3.oneOf = options;
   } else {
-    json2.anyOf = options;
+    json3.anyOf = options;
   }
 };
-var intersectionProcessor = (schema, ctx, json2, params) => {
+var intersectionProcessor = (schema, ctx, json3, params) => {
   const def = schema._zod.def;
   const a = processSchema(def.left, ctx, {
     ...params,
@@ -27429,13 +27429,13 @@ var intersectionProcessor = (schema, ctx, json2, params) => {
     ...isSimpleIntersection(a) ? a.allOf : [a],
     ...isSimpleIntersection(b) ? b.allOf : [b]
   ];
-  json2.allOf = allOf;
+  json3.allOf = allOf;
   ctx.intersections.push(allOf);
 };
 var tupleProcessor = (schema, ctx, _json, params) => {
-  const json2 = _json;
+  const json3 = _json;
   const def = schema._zod.def;
-  json2.type = "array";
+  json3.type = "array";
   const prefixPath = ctx.target === "draft-2020-12" ? "prefixItems" : "items";
   const restPath = ctx.target === "draft-2020-12" ? "items" : ctx.target === "openapi-3.0" ? "items" : "additionalItems";
   const prefixItems = def.items.map((x, i) => processSchema(x, ctx, {
@@ -27457,70 +27457,70 @@ var tupleProcessor = (schema, ctx, _json, params) => {
   const maxItems = def.items.length;
   const isClosed = !def.rest;
   if (ctx.target === "draft-2020-12") {
-    json2.prefixItems = prefixItems;
+    json3.prefixItems = prefixItems;
     if (isClosed) {
-      json2.items = false;
+      json3.items = false;
     } else if (rest) {
-      json2.items = rest;
+      json3.items = rest;
     }
     if (minItems > 0)
-      json2.minItems = minItems;
+      json3.minItems = minItems;
     if (isClosed)
-      json2.maxItems = maxItems;
+      json3.maxItems = maxItems;
   } else if (ctx.target === "openapi-3.0") {
-    json2.items = {
+    json3.items = {
       anyOf: prefixItems
     };
     if (rest) {
-      json2.items.anyOf.push(rest);
+      json3.items.anyOf.push(rest);
     }
     if (minItems > 0)
-      json2.minItems = minItems;
+      json3.minItems = minItems;
     if (isClosed)
-      json2.maxItems = maxItems;
+      json3.maxItems = maxItems;
   } else {
-    json2.items = prefixItems;
+    json3.items = prefixItems;
     if (isClosed) {
-      json2.additionalItems = false;
+      json3.additionalItems = false;
     } else if (rest) {
-      json2.additionalItems = rest;
+      json3.additionalItems = rest;
     }
     if (minItems > 0)
-      json2.minItems = minItems;
+      json3.minItems = minItems;
     if (isClosed)
-      json2.maxItems = maxItems;
+      json3.maxItems = maxItems;
   }
   const { minimum, maximum } = aggregateChecks(schema);
   if (typeof minimum === "number")
-    json2.minItems = minimum;
+    json3.minItems = minimum;
   if (typeof maximum === "number")
-    json2.maxItems = maximum;
+    json3.maxItems = maximum;
 };
-function stringifyKeyNames(bySchema, json2, visited) {
-  if (json2.$ref) {
-    if (visited.has(json2))
-      return json2;
-    visited.add(json2);
-    const def = bySchema.get(json2)?.def;
+function stringifyKeyNames(bySchema, json3, visited) {
+  if (json3.$ref) {
+    if (visited.has(json3))
+      return json3;
+    visited.add(json3);
+    const def = bySchema.get(json3)?.def;
     if (!def)
-      return json2;
+      return json3;
     const inlined = stringifyKeyNames(bySchema, def, visited);
-    return inlined === def ? json2 : inlined;
+    return inlined === def ? json3 : inlined;
   }
   for (const keyword of ["anyOf", "oneOf"]) {
-    const branches = json2[keyword];
+    const branches = json3[keyword];
     if (!Array.isArray(branches))
       continue;
     const mapped = branches.map((branch) => stringifyKeyNames(bySchema, branch, visited));
     if (mapped.some((branch, i) => branch !== branches[i]))
-      json2 = { ...json2, [keyword]: mapped };
+      json3 = { ...json3, [keyword]: mapped };
   }
-  const types = Array.isArray(json2.type) ? json2.type : [json2.type];
+  const types = Array.isArray(json3.type) ? json3.type : [json3.type];
   const numericType = !types.includes("string") && types.some((t) => t === "number" || t === "integer");
-  const values = json2.enum ?? (json2.const !== void 0 ? [json2.const] : void 0);
+  const values = json3.enum ?? (json3.const !== void 0 ? [json3.const] : void 0);
   if (!numericType && !values?.some((v) => typeof v === "number"))
-    return json2;
-  const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format, id, ...rest } = json2;
+    return json3;
+  const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format, id, ...rest } = json3;
   if (rest.enum)
     rest.enum = rest.enum.map((v) => typeof v === "number" ? String(v) : v);
   else if (typeof rest.const === "number")
@@ -27560,9 +27560,9 @@ function rewriteKeyNames(ctx) {
   }
 }
 var recordProcessor = (schema, ctx, _json, params) => {
-  const json2 = _json;
+  const json3 = _json;
   const def = schema._zod.def;
-  json2.type = "object";
+  json3.type = "object";
   const keyType = def.keyType;
   const patterns = aggregateChecks(keyType).patterns;
   if (def.mode === "loose" && patterns && patterns.size > 0) {
@@ -27570,13 +27570,13 @@ var recordProcessor = (schema, ctx, _json, params) => {
       ...params,
       path: [...params.path, "patternProperties", "*"]
     });
-    json2.patternProperties = {};
+    json3.patternProperties = {};
     for (const pattern of patterns) {
-      assignProp(json2.patternProperties, exactPattern(pattern).source, valueSchema);
+      assignProp(json3.patternProperties, exactPattern(pattern).source, valueSchema);
     }
   } else {
     if (ctx.target === "draft-07" || ctx.target === "draft-2020-12") {
-      json2.propertyNames = processSchema(def.keyType, ctx, {
+      json3.propertyNames = processSchema(def.keyType, ctx, {
         ...params,
         path: [...params.path, "propertyNames"]
       });
@@ -27588,7 +27588,7 @@ var recordProcessor = (schema, ctx, _json, params) => {
       }
       pending.push(schema);
     }
-    json2.additionalProperties = processSchema(def.valueType, ctx, {
+    json3.additionalProperties = processSchema(def.valueType, ctx, {
       ...params,
       path: [...params.path, "additionalProperties"]
     });
@@ -27598,19 +27598,19 @@ var recordProcessor = (schema, ctx, _json, params) => {
   if (keyValues && !def.partial && !omittableOnInput) {
     const validKeyValues = [...keyValues].filter((v) => typeof v === "string" || typeof v === "number");
     if (validKeyValues.length > 0) {
-      json2.required = validKeyValues.map(String);
+      json3.required = validKeyValues.map(String);
     }
   }
 };
-var nullableProcessor = (schema, ctx, json2, params) => {
+var nullableProcessor = (schema, ctx, json3, params) => {
   const def = schema._zod.def;
   const inner = processSchema(def.innerType, ctx, params);
   const seen = ctx.seen.get(schema);
   if (ctx.target === "openapi-3.0") {
     seen.ref = def.innerType;
-    json2.nullable = true;
+    json3.nullable = true;
   } else {
-    json2.anyOf = [inner, { type: "null" }];
+    json3.anyOf = [inner, { type: "null" }];
   }
 };
 var nonoptionalProcessor = (schema, ctx, _json, params) => {
@@ -27620,7 +27620,7 @@ var nonoptionalProcessor = (schema, ctx, _json, params) => {
   seen.ref = def.innerType;
 };
 var UNREPRESENTABLE_DEFAULT = /* @__PURE__ */ Symbol();
-function serializeDefaultValue(value, schema, ctx, json2, params) {
+function serializeDefaultValue(value, schema, ctx, json3, params) {
   let unrepresentable = false;
   const serialized = JSON.stringify(value, (_, val) => {
     if (typeof val !== "bigint")
@@ -27630,30 +27630,30 @@ function serializeDefaultValue(value, schema, ctx, json2, params) {
   });
   if (!unrepresentable)
     return JSON.parse(serialized);
-  handleUnrepresentable(schema, ctx, json2, params, "BigInt defaults cannot be represented in JSON Schema");
+  handleUnrepresentable(schema, ctx, json3, params, "BigInt defaults cannot be represented in JSON Schema");
   return UNREPRESENTABLE_DEFAULT;
 }
-var defaultProcessor = (schema, ctx, json2, params) => {
+var defaultProcessor = (schema, ctx, json3, params) => {
   const def = schema._zod.def;
   processSchema(def.innerType, ctx, params);
   const seen = ctx.seen.get(schema);
   seen.ref = def.innerType;
-  const value = serializeDefaultValue(def.defaultValue, schema, ctx, json2, params);
+  const value = serializeDefaultValue(def.defaultValue, schema, ctx, json3, params);
   if (value !== UNREPRESENTABLE_DEFAULT)
-    json2.default = value;
+    json3.default = value;
 };
-var prefaultProcessor = (schema, ctx, json2, params) => {
+var prefaultProcessor = (schema, ctx, json3, params) => {
   const def = schema._zod.def;
   processSchema(def.innerType, ctx, params);
   const seen = ctx.seen.get(schema);
   seen.ref = def.innerType;
   if (ctx.io !== "input")
     return;
-  const value = serializeDefaultValue(def.defaultValue, schema, ctx, json2, params);
+  const value = serializeDefaultValue(def.defaultValue, schema, ctx, json3, params);
   if (value !== UNREPRESENTABLE_DEFAULT)
-    json2._prefault = value;
+    json3._prefault = value;
 };
-var catchProcessor = (schema, ctx, json2, params) => {
+var catchProcessor = (schema, ctx, json3, params) => {
   const def = schema._zod.def;
   processSchema(def.innerType, ctx, params);
   const seen = ctx.seen.get(schema);
@@ -27662,10 +27662,10 @@ var catchProcessor = (schema, ctx, json2, params) => {
   try {
     catchValue = def.catchValue(void 0);
   } catch {
-    handleUnrepresentable(schema, ctx, json2, params, "Dynamic catch values are not supported in JSON Schema");
+    handleUnrepresentable(schema, ctx, json3, params, "Dynamic catch values are not supported in JSON Schema");
     return;
   }
-  json2.default = catchValue;
+  json3.default = catchValue;
 };
 var pipeProcessor = (schema, ctx, _json, params) => {
   const def = schema._zod.def;
@@ -27675,12 +27675,12 @@ var pipeProcessor = (schema, ctx, _json, params) => {
   const seen = ctx.seen.get(schema);
   seen.ref = innerType;
 };
-var readonlyProcessor = (schema, ctx, json2, params) => {
+var readonlyProcessor = (schema, ctx, json3, params) => {
   const def = schema._zod.def;
   processSchema(def.innerType, ctx, params);
   const seen = ctx.seen.get(schema);
   seen.ref = def.innerType;
-  json2.readOnly = true;
+  json3.readOnly = true;
 };
 var promiseProcessor = (schema, ctx, _json, params) => {
   const def = schema._zod.def;
@@ -28966,7 +28966,7 @@ var _ZodString = /* @__PURE__ */ $constructor(
   (inst, def) => {
     $ZodString.init(inst, def);
     ZodType2.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json2, params) => stringProcessor(inst, ctx, json2, params);
+    inst._zod.processJSONSchema = (ctx, json3, params) => stringProcessor(inst, ctx, json3, params);
   },
   /* @__PURE__ */ util_exports.derived({
     format: (inst) => aggregateChecks(inst).format ?? null,
@@ -29325,7 +29325,7 @@ var ZodNumber2 = /* @__PURE__ */ $constructor(
   (inst, def) => {
     $ZodNumber.init(inst, def);
     ZodType2.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json2, params) => numberProcessor(inst, ctx, json2, params);
+    inst._zod.processJSONSchema = (ctx, json3, params) => numberProcessor(inst, ctx, json3, params);
     inst.isFinite = true;
   },
   /* @__PURE__ */ util_exports.derived({
@@ -29415,7 +29415,7 @@ function uint32(params) {
 var ZodBoolean2 = /* @__PURE__ */ $constructor("ZodBoolean", (inst, def) => {
   $ZodBoolean.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => booleanProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => booleanProcessor(inst, ctx, json3, params);
 });
 function boolean2(params) {
   return _boolean(ZodBoolean2, params);
@@ -29425,7 +29425,7 @@ var ZodBigInt2 = /* @__PURE__ */ $constructor(
   (inst, def) => {
     $ZodBigInt.init(inst, def);
     ZodType2.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json2, params) => bigintProcessor(inst, ctx, json2, params);
+    inst._zod.processJSONSchema = (ctx, json3, params) => bigintProcessor(inst, ctx, json3, params);
   },
   /* @__PURE__ */ util_exports.derived({
     minValue: (inst) => aggregateChecks(inst).minimum ?? null,
@@ -29483,7 +29483,7 @@ function uint64(params) {
 var ZodSymbol2 = /* @__PURE__ */ $constructor("ZodSymbol", (inst, def) => {
   $ZodSymbol.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => symbolProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => symbolProcessor(inst, ctx, json3, params);
 });
 function symbol(params) {
   return _symbol(ZodSymbol2, params);
@@ -29491,7 +29491,7 @@ function symbol(params) {
 var ZodUndefined2 = /* @__PURE__ */ $constructor("ZodUndefined", (inst, def) => {
   $ZodUndefined.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => undefinedProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => undefinedProcessor(inst, ctx, json3, params);
 });
 function _undefined3(params) {
   return _undefined2(ZodUndefined2, params);
@@ -29499,7 +29499,7 @@ function _undefined3(params) {
 var ZodNull2 = /* @__PURE__ */ $constructor("ZodNull", (inst, def) => {
   $ZodNull.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => nullProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => nullProcessor(inst, ctx, json3, params);
 });
 function _null3(params) {
   return _null2(ZodNull2, params);
@@ -29507,7 +29507,7 @@ function _null3(params) {
 var ZodAny2 = /* @__PURE__ */ $constructor("ZodAny", (inst, def) => {
   $ZodAny.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => anyProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => anyProcessor(inst, ctx, json3, params);
 });
 function any() {
   return _any(ZodAny2);
@@ -29515,7 +29515,7 @@ function any() {
 var ZodUnknown2 = /* @__PURE__ */ $constructor("ZodUnknown", (inst, def) => {
   $ZodUnknown.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => unknownProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => unknownProcessor(inst, ctx, json3, params);
 });
 function unknown() {
   return _unknown(ZodUnknown2);
@@ -29523,7 +29523,7 @@ function unknown() {
 var ZodNever2 = /* @__PURE__ */ $constructor("ZodNever", (inst, def) => {
   $ZodNever.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => neverProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => neverProcessor(inst, ctx, json3, params);
 });
 function never(params) {
   return _never(ZodNever2, params);
@@ -29531,7 +29531,7 @@ function never(params) {
 var ZodVoid2 = /* @__PURE__ */ $constructor("ZodVoid", (inst, def) => {
   $ZodVoid.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => voidProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => voidProcessor(inst, ctx, json3, params);
 });
 function _void2(params) {
   return _void(ZodVoid2, params);
@@ -29541,7 +29541,7 @@ var ZodDate2 = /* @__PURE__ */ $constructor(
   (inst, def) => {
     $ZodDate.init(inst, def);
     ZodType2.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json2, params) => dateProcessor(inst, ctx, json2, params);
+    inst._zod.processJSONSchema = (ctx, json3, params) => dateProcessor(inst, ctx, json3, params);
     inst.min = (value, params) => inst.check(_gte(value, params));
     inst.max = (value, params) => inst.check(_lte(value, params));
   },
@@ -29563,7 +29563,7 @@ var ZodArray2 = /* @__PURE__ */ $constructor("ZodArray", (inst, def) => {
   _ensureDefaultMemoizer();
   $ZodArray.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => arrayProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => arrayProcessor(inst, ctx, json3, params);
   inst.element = def.element;
 }, {
   min(n, params) {
@@ -29593,7 +29593,7 @@ var ZodObject2 = /* @__PURE__ */ $constructor("ZodObject", (inst, def) => {
   _ensureDefaultMemoizer();
   $ZodObjectJIT.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => objectProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => objectProcessor(inst, ctx, json3, params);
   util_exports.installLazyProp(inst, "shape", (self) => self._zod.def.shape, false);
 }, {
   keyof() {
@@ -29666,7 +29666,7 @@ function looseObject(shape, params) {
 var ZodUnion2 = /* @__PURE__ */ $constructor("ZodUnion", (inst, def) => {
   $ZodUnion.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => unionProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => unionProcessor(inst, ctx, json3, params);
   inst.options = def.options;
 });
 function union(options, params) {
@@ -29679,7 +29679,7 @@ function union(options, params) {
 var ZodXor = /* @__PURE__ */ $constructor("ZodXor", (inst, def) => {
   ZodUnion2.init(inst, def);
   $ZodXor.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => unionProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => unionProcessor(inst, ctx, json3, params);
   inst.options = def.options;
 });
 function xor(options, params) {
@@ -29705,7 +29705,7 @@ function discriminatedUnion(discriminator, options, params) {
 var ZodIntersection2 = /* @__PURE__ */ $constructor("ZodIntersection", (inst, def) => {
   $ZodIntersection.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => intersectionProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => intersectionProcessor(inst, ctx, json3, params);
 });
 function intersection(left, right) {
   return new ZodIntersection2({
@@ -29718,7 +29718,7 @@ var ZodTuple2 = /* @__PURE__ */ $constructor("ZodTuple", (inst, def) => {
   _ensureDefaultMemoizer();
   $ZodTuple.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => tupleProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => tupleProcessor(inst, ctx, json3, params);
 }, {
   rest(rest) {
     return this.clone({
@@ -29751,7 +29751,7 @@ var ZodRecord2 = /* @__PURE__ */ $constructor("ZodRecord", (inst, def) => {
   _ensureDefaultMemoizer();
   $ZodRecord.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => recordProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => recordProcessor(inst, ctx, json3, params);
   inst.keyType = def.keyType;
   inst.valueType = def.valueType;
 });
@@ -29793,7 +29793,7 @@ var ZodMap2 = /* @__PURE__ */ $constructor("ZodMap", (inst, def) => {
   _ensureDefaultMemoizer();
   $ZodMap.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => mapProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => mapProcessor(inst, ctx, json3, params);
   inst.keyType = def.keyType;
   inst.valueType = def.valueType;
   inst.min = (...args) => inst.check(_minSize(...args));
@@ -29813,7 +29813,7 @@ var ZodSet2 = /* @__PURE__ */ $constructor("ZodSet", (inst, def) => {
   _ensureDefaultMemoizer();
   $ZodSet.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => setProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => setProcessor(inst, ctx, json3, params);
   inst.min = (...args) => inst.check(_minSize(...args));
   inst.nonempty = (params) => inst.check(_minSize(1, params));
   inst.max = (...args) => inst.check(_maxSize(...args));
@@ -29829,7 +29829,7 @@ function set(valueType, params) {
 var ZodEnum2 = /* @__PURE__ */ $constructor("ZodEnum", (inst, def) => {
   $ZodEnum.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => enumProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => enumProcessor(inst, ctx, json3, params);
   inst.enum = def.entries;
   inst.options = [...inst._zod.values];
   const keys = new Set(Object.keys(def.entries));
@@ -29882,7 +29882,7 @@ function nativeEnum(entries, params) {
 var ZodLiteral2 = /* @__PURE__ */ $constructor("ZodLiteral", (inst, def) => {
   $ZodLiteral.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => literalProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => literalProcessor(inst, ctx, json3, params);
   inst.values = new Set(def.values);
   Object.defineProperty(inst, "value", {
     get() {
@@ -29903,7 +29903,7 @@ function literal(value, params) {
 var ZodFile = /* @__PURE__ */ $constructor("ZodFile", (inst, def) => {
   $ZodFile.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => fileProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => fileProcessor(inst, ctx, json3, params);
   inst.min = (size, params) => inst.check(_minSize(size, params));
   inst.max = (size, params) => inst.check(_maxSize(size, params));
   inst.mime = (types, params) => inst.check(_mime(Array.isArray(types) ? types : [types], params));
@@ -29915,7 +29915,7 @@ var ZodTransform = /* @__PURE__ */ $constructor("ZodTransform", (inst, def) => {
   _ensureDefaultMemoizer();
   $ZodTransform.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => transformProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => transformProcessor(inst, ctx, json3, params);
   inst._zod.parse = (payload, _ctx) => {
     if (_ctx.direction === "backward") {
       throw new $ZodEncodeError(inst.constructor.name);
@@ -29954,7 +29954,7 @@ function transform(fn) {
 var ZodOptional2 = /* @__PURE__ */ $constructor("ZodOptional", (inst, def) => {
   $ZodOptional.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => optionalProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => optionalProcessor(inst, ctx, json3, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function optional(innerType) {
@@ -29966,7 +29966,7 @@ function optional(innerType) {
 var ZodExactOptional = /* @__PURE__ */ $constructor("ZodExactOptional", (inst, def) => {
   $ZodExactOptional.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => optionalProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => optionalProcessor(inst, ctx, json3, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function exactOptional(innerType) {
@@ -29978,7 +29978,7 @@ function exactOptional(innerType) {
 var ZodNullable2 = /* @__PURE__ */ $constructor("ZodNullable", (inst, def) => {
   $ZodNullable.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => nullableProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => nullableProcessor(inst, ctx, json3, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function nullable(innerType) {
@@ -29993,7 +29993,7 @@ function nullish2(innerType) {
 var ZodDefault2 = /* @__PURE__ */ $constructor("ZodDefault", (inst, def) => {
   $ZodDefault.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => defaultProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => defaultProcessor(inst, ctx, json3, params);
   inst.unwrap = () => inst._zod.def.innerType;
   inst.removeDefault = inst.unwrap;
 });
@@ -30009,7 +30009,7 @@ function _default2(innerType, defaultValue) {
 var ZodPrefault = /* @__PURE__ */ $constructor("ZodPrefault", (inst, def) => {
   $ZodPrefault.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => prefaultProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => prefaultProcessor(inst, ctx, json3, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function prefault(innerType, defaultValue) {
@@ -30024,7 +30024,7 @@ function prefault(innerType, defaultValue) {
 var ZodNonOptional = /* @__PURE__ */ $constructor("ZodNonOptional", (inst, def) => {
   $ZodNonOptional.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => nonoptionalProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => nonoptionalProcessor(inst, ctx, json3, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function nonoptional(innerType, params) {
@@ -30037,7 +30037,7 @@ function nonoptional(innerType, params) {
 var ZodSuccess = /* @__PURE__ */ $constructor("ZodSuccess", (inst, def) => {
   $ZodSuccess.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => successProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => successProcessor(inst, ctx, json3, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function success(innerType) {
@@ -30049,7 +30049,7 @@ function success(innerType) {
 var ZodCatch2 = /* @__PURE__ */ $constructor("ZodCatch", (inst, def) => {
   $ZodCatch.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => catchProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => catchProcessor(inst, ctx, json3, params);
   inst.unwrap = () => inst._zod.def.innerType;
   inst.removeCatch = inst.unwrap;
 });
@@ -30063,7 +30063,7 @@ function _catch2(innerType, catchValue) {
 var ZodNaN2 = /* @__PURE__ */ $constructor("ZodNaN", (inst, def) => {
   $ZodNaN.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => nanProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => nanProcessor(inst, ctx, json3, params);
 });
 function nan(params) {
   return _nan(ZodNaN2, params);
@@ -30071,7 +30071,7 @@ function nan(params) {
 var ZodPipe = /* @__PURE__ */ $constructor("ZodPipe", (inst, def) => {
   $ZodPipe.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => pipeProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => pipeProcessor(inst, ctx, json3, params);
   inst.in = def.in;
   inst.out = def.out;
 });
@@ -30113,7 +30113,7 @@ var ZodPreprocess = /* @__PURE__ */ $constructor("ZodPreprocess", (inst, def) =>
 var ZodReadonly2 = /* @__PURE__ */ $constructor("ZodReadonly", (inst, def) => {
   $ZodReadonly.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => readonlyProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => readonlyProcessor(inst, ctx, json3, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function readonly(innerType) {
@@ -30125,7 +30125,7 @@ function readonly(innerType) {
 var ZodTemplateLiteral = /* @__PURE__ */ $constructor("ZodTemplateLiteral", (inst, def) => {
   $ZodTemplateLiteral.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => templateLiteralProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => templateLiteralProcessor(inst, ctx, json3, params);
 });
 function templateLiteral(parts, params) {
   return new ZodTemplateLiteral({
@@ -30137,7 +30137,7 @@ function templateLiteral(parts, params) {
 var ZodLazy2 = /* @__PURE__ */ $constructor("ZodLazy", (inst, def) => {
   $ZodLazy.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => lazyProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => lazyProcessor(inst, ctx, json3, params);
   inst.unwrap = () => inst._zod.def.getter();
 });
 function lazy(getter) {
@@ -30149,7 +30149,7 @@ function lazy(getter) {
 var ZodPromise2 = /* @__PURE__ */ $constructor("ZodPromise", (inst, def) => {
   $ZodPromise.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => promiseProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => promiseProcessor(inst, ctx, json3, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function promise(innerType) {
@@ -30161,7 +30161,7 @@ function promise(innerType) {
 var ZodFunction2 = /* @__PURE__ */ $constructor("ZodFunction", (inst, def) => {
   $ZodFunction.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => functionProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => functionProcessor(inst, ctx, json3, params);
 });
 function _function(params) {
   return new ZodFunction2({
@@ -30173,7 +30173,7 @@ function _function(params) {
 var ZodCustom = /* @__PURE__ */ $constructor("ZodCustom", (inst, def) => {
   $ZodCustom.init(inst, def);
   ZodType2.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json2, params) => customProcessor(inst, ctx, json2, params);
+  inst._zod.processJSONSchema = (ctx, json3, params) => customProcessor(inst, ctx, json3, params);
 });
 function check(fn) {
   const ch = new $ZodCheck({
@@ -36644,8 +36644,8 @@ var StdioServerTransport = class {
   }
   send(message) {
     return new Promise((resolve) => {
-      const json2 = serializeMessage(message);
-      if (this._stdout.write(json2)) {
+      const json3 = serializeMessage(message);
+      if (this._stdout.write(json3)) {
         resolve();
       } else {
         this._stdout.once("drain", resolve);
@@ -36716,7 +36716,7 @@ function artikelEid(artikel) {
 }
 var ENTITAETEN = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 function zuText(xml) {
-  return xml.replace(/<authorialNote\b[\s\S]*?<\/authorialNote>/g, "").replace(/<br\s*\/?>/g, " ").replace(/<item\b/g, "\n<item").replace(/<[^>]+>/g, "").replace(/&(#x?[0-9a-f]+|\w+);/gi, (_, e) => e.startsWith("#x") ? String.fromCodePoint(parseInt(e.slice(2), 16)) : e.startsWith("#") ? String.fromCodePoint(parseInt(e.slice(1), 10)) : ENTITAETEN[e] ?? `&${e};`).replace(/[ \t\r]+/g, " ").replace(/ *\n */g, "\n").trim();
+  return xml.replace(/<authorialNote\b[\s\S]*?<\/authorialNote>/g, "").replace(/<br\s*\/?>/g, " ").replace(/<item\b/g, "\n<item").replace(/<[^>]+>/g, "").replace(/&(#x?[0-9a-f]+|\w+);/gi, (_, e) => e.startsWith("#x") ? String.fromCodePoint(parseInt(e.slice(2), 16)) : e.startsWith("#") ? String.fromCodePoint(parseInt(e.slice(1), 10)) : ENTITAETEN[e] ?? `&${e};`).replace(/[ \t\r\u00a0\u202f]+/g, " ").replace(/ *\n */g, "\n").trim();
 }
 function marginalienBis(xml, ende) {
   const tagRe = /<(\/?)([A-Za-z][\w:.-]*)([^>]*?)(\/?)>/g;
@@ -36769,7 +36769,7 @@ function artikelHerausschneiden(xml, artikel) {
 
 // src/http.ts
 import { appendFileSync } from "node:fs";
-var VERSION = "0.1.0";
+var VERSION = "0.2.0";
 var USER_AGENT = `bettercallwallee/${VERSION} (Claude-Plugin; Rechtsrecherche)`;
 var QuellenFehler = class extends Error {
 };
@@ -36803,7 +36803,7 @@ var netzAbrufer = async (url2, init = {}) => {
         body: init.body,
         signal: AbortSignal.timeout(TIMEOUT_MS)
       });
-      const text = await res.text();
+      const text = init.binaer ? Buffer.from(await res.arrayBuffer()).toString("latin1") : await res.text();
       if (res.status >= 500 || res.status === 429) {
         letzterFehler = `HTTP ${res.status}`;
         continue;
@@ -36951,6 +36951,206 @@ async function entscheidHolen(abruf, angabe, ab = 0, maxZeichen = 2e4) {
   };
 }
 
+// src/eu.ts
+var CELLAR_SPARQL = "https://publications.europa.eu/webapi/rdf/sparql";
+var CELLAR_CELEX = "http://publications.europa.eu/resource/celex/";
+var SPRACHE = { de: "deu", fr: "fra", it: "ita", en: "eng" };
+var EU_KURZ = {
+  DSGVO: "32016R0679",
+  GDPR: "32016R0679",
+  RGPD: "32016R0679",
+  PSD2: "32015L2366",
+  DSP2: "32015L2366",
+  ZDRL: "32015L2366",
+  IFR: "32015R0751",
+  "INTERCHANGE-VO": "32015R0751",
+  EMD2: "32009L0110",
+  "E-GELD-RL": "32009L0110",
+  "INSTANT-PAYMENTS-VO": "32024R0886",
+  IPR: "32024R0886",
+  "SEPA-VO": "32012R0260",
+  CBPR: "32021R1230",
+  AMLR: "32024R1624",
+  "AMLA-VO": "32024R1620",
+  AMLD6: "32024L1640",
+  TFR: "32023R1113",
+  "GELDTRANSFER-VO": "32023R1113",
+  MICA: "32023R1114",
+  DORA: "32022R2554"
+};
+function celexAus(eingabe) {
+  const e = eingabe.trim();
+  if (EU_KURZ[e.toUpperCase()]) return EU_KURZ[e.toUpperCase()];
+  if (/^[0-9][0-9]{4}[A-Z]{1,2}[0-9]{4}(-\d{8})?$/.test(e)) return e;
+  const m = /(Verordnung|VO|Regulation|Règlement|Richtlinie|RL|Directive|Beschluss|Decision|Décision)\s*(?:\((?:EU|EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{4})\/(\d{1,4})/i.exec(e) ?? /(Verordnung|VO|Regulation|Règlement|Richtlinie|RL|Directive|Beschluss|Decision|Décision)\s*(?:\((?:EU|EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{1,4})\/(\d{4})/i.exec(e);
+  if (m) {
+    const typ = /^(Verordnung|VO|Regulation|Règlement)$/i.test(m[1]) ? "R" : /^(Richtlinie|RL|Directive)$/i.test(m[1]) ? "L" : "D";
+    const [jahr, nr] = m[2].length === 4 ? [m[2], m[3]] : [m[3], m[2]];
+    return `3${jahr}${typ}${nr.padStart(4, "0")}`;
+  }
+  throw new Error(`\xAB${eingabe}\xBB ist keine bekannte EU-Bezeichnung. Erwartet z. B. \xABDSGVO\xBB, \xAB32016R0679\xBB oder \xABVerordnung (EU) 2016/679\xBB.`);
+}
+async function sparql(abruf, abfrage) {
+  const res = await abruf(CELLAR_SPARQL, {
+    method: "POST",
+    headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" },
+    body: "query=" + encodeURIComponent(`PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+${abfrage}`)
+  });
+  if (res.status !== 200) throw new QuellenFehler(`CELLAR-SPARQL antwortet mit HTTP ${res.status}.`);
+  try {
+    return JSON.parse(res.text).results.bindings;
+  } catch {
+    throw new QuellenFehler("CELLAR-SPARQL lieferte keine lesbare Antwort.");
+  }
+}
+async function euRechtsakt(abruf, celex, stichtag) {
+  if (!/^[0-9A-Z-]+$/.test(celex)) throw new Error("Ung\xFCltige CELEX-Nummer.");
+  return gecacht(`eu:akt:${celex}:${stichtag}`, TTL_GESETZ, async () => {
+    const z2 = await sparql(abruf, `SELECT ?inkraft ?kons WHERE {
+  ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string .
+  OPTIONAL { ?w cdm:resource_legal_in-force ?inkraft }
+  OPTIONAL { ?c cdm:act_consolidated_consolidates_resource_legal ?w ; cdm:resource_legal_id_celex ?kons .
+             # Nur Fassungen genau dieses Akts (32016R0679 \u2192 02016R0679-\u2026); CELLAR verkn\xFCpft
+             # sonst z. B. die DSGVO mit konsolidierten Fassungen der aufgehobenen Richtlinie 95/46.
+             FILTER(STRSTARTS(STR(?kons), "0${celex.slice(1)}-")) }
+} LIMIT 200`);
+    if (z2.length === 0) throw new Error(`Rechtsakt CELEX ${celex} ist in CELLAR nicht bekannt.`);
+    const grenze = stichtag.replace(/-/g, "");
+    const fassungen = z2.map((r) => r.kons?.value).filter((k) => !!k && k.slice(-8) <= grenze).sort();
+    const neueste = fassungen.at(-1) ?? null;
+    const inkraft = z2.find((r) => r.inkraft)?.inkraft?.value;
+    return {
+      celex,
+      in_kraft: inkraft === void 0 ? null : inkraft === "1" || inkraft === "true",
+      konsolidiert: neueste,
+      fassungen: [...fassungen].reverse(),
+      stand: neueste ? `${neueste.slice(-8, -4)}-${neueste.slice(-4, -2)}-${neueste.slice(-2)}` : null
+    };
+  });
+}
+async function dokument(abruf, celex, sprache2, ttl) {
+  return gecacht(`eu:doc:${celex}:${sprache2}`, ttl, async () => {
+    const res = await abruf(CELLAR_CELEX + celex, { headers: { Accept: "application/xhtml+xml, text/html;q=0.9", "Accept-Language": SPRACHE[sprache2] } });
+    if (res.status === 404) throw new Error(`CELEX ${celex} hat in CELLAR keine Fassung in \xAB${sprache2}\xBB.`);
+    if (res.status !== 200) throw new QuellenFehler(`CELLAR antwortet mit HTTP ${res.status}.`);
+    return res.text;
+  });
+}
+var ARTIKELWORT = { de: "Artikel", fr: "Article", it: "Articolo", en: "Article" };
+function euArtikelHerausschneiden(html, artikel, sprache2 = "de") {
+  const id = `art_${artikel.trim().toLowerCase()}`;
+  const start = html.indexOf(`id="${id}"`);
+  if (start < 0) return null;
+  const naechster = html.slice(start + id.length + 4).search(/class="eli-subdivision" id="art_|id="anx_|class="eli-container"/);
+  const block = html.slice(start, naechster < 0 ? void 0 : start + id.length + 4 + naechster);
+  const titel = /class="(?:oj-sti-art|stitle-article-norm)"[^>]*>([\s\S]*?)<\/p>/.exec(block)?.[1];
+  const ohneTitel = block.replace(/<p[^>]*class="(?:oj-ti-art|title-article-norm)"[\s\S]*?<\/p>/, "").replace(/<div class="eli-title"[\s\S]*?<\/div>/, "");
+  const text = zuText(ohneTitel.replace(/^[^>]*>/, "").replace(/<\/(p|div)>/g, "\n")).replace(/[►▼◄][A-Z]?\d*/g, "").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+  const absaetze = [];
+  for (const zeile of text.split("\n").map((z2) => z2.trim()).filter(Boolean)) {
+    const m = /^\((\d+[a-z]?)\)\s*(.*)$/.exec(zeile) ?? /^(\d+[a-z]?)\.$/.exec(zeile)?.concat("");
+    if (m) absaetze.push({ nr: m[1], text: m[2] });
+    else if (absaetze.length) absaetze[absaetze.length - 1].text = (absaetze[absaetze.length - 1].text + "\n" + zeile).trim();
+    else absaetze.push({ nr: "", text: zeile });
+  }
+  return { nummer: `${ARTIKELWORT[sprache2]} ${artikel}`, marginalie: titel ? zuText(titel) : null, absaetze };
+}
+async function euArtikelHolen(abruf, akt, artikel, sprache2, stichtag, absatz) {
+  const basis = celexAus(akt);
+  const meta3 = await euRechtsakt(abruf, basis.replace(/-\d{8}$/, ""), stichtag);
+  const kandidaten = /-\d{8}$/.test(basis) ? [basis] : [...meta3.wert.fassungen.slice(0, 3), meta3.wert.celex];
+  let doc = null;
+  let celex = kandidaten[0];
+  const ohneText = [];
+  for (const k of kandidaten) {
+    try {
+      doc = await dokument(abruf, k, sprache2, TTL_GESETZ);
+      celex = k;
+      break;
+    } catch (e) {
+      if (e instanceof QuellenFehler) throw e;
+      ohneText.push(k);
+    }
+  }
+  if (!doc) throw new Error(`Zu ${meta3.wert.celex} gibt es in CELLAR keinen Text in \xAB${sprache2}\xBB (gepr\xFCft: ${ohneText.join(", ")}).`);
+  const art = euArtikelHerausschneiden(doc.wert, artikel, sprache2);
+  if (!art) throw new Error(`Artikel ${artikel} existiert in CELEX ${celex} nicht.`);
+  if (absatz) {
+    const a = art.absaetze.filter((x) => x.nr === absatz);
+    if (!a.length) throw new Error(`Artikel ${artikel} (CELEX ${celex}) hat keinen Absatz ${absatz}.`);
+    art.absaetze = a;
+  }
+  return {
+    abgerufen_am: doc.abgerufen_am,
+    aus_cache: doc.aus_cache,
+    wert: {
+      celex,
+      basis_celex: meta3.wert.celex,
+      in_kraft: meta3.wert.in_kraft,
+      fassung: celex === meta3.wert.celex ? meta3.wert.konsolidiert ? `Amtsblatt; konsolidierte Fassung ${meta3.wert.konsolidiert} ohne Text in CELLAR` : "Amtsblatt (keine konsolidierte Fassung bis Stichtag)" : `konsolidiert, Stand ${celex.slice(-8, -4)}-${celex.slice(-4, -2)}-${celex.slice(-2)}${ohneText.length ? ` (neuere ohne Text: ${ohneText.join(", ")})` : ""}`,
+      artikel: art,
+      // Link zum Lesen im Browser (EUR-Lex); der Abruf selbst lief über CELLAR
+      link: `https://eur-lex.europa.eu/legal-content/${sprache2.toUpperCase()}/TXT/?uri=CELEX:${celex}`,
+      datei: CELLAR_CELEX + celex
+    }
+  };
+}
+async function euRechtsprechungZu(abruf, akt) {
+  const celex = celexAus(akt).replace(/-\d{8}$/, "");
+  return gecacht(`eu:auslegung:${celex}`, TTL_URTEIL, async () => {
+    const z2 = await sparql(abruf, `SELECT DISTINCT ?celex ?ecli ?datum WHERE {
+  ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string .
+  ?c cdm:case-law_interpretes_resource_legal ?w ; cdm:resource_legal_id_celex ?celex .
+  OPTIONAL { ?c cdm:case-law_ecli ?ecli } OPTIONAL { ?c cdm:work_date_document ?datum }
+} ORDER BY DESC(?datum) LIMIT 20`);
+    return z2.map((r) => ({
+      celex: r.celex.value,
+      ecli: r.ecli?.value ?? null,
+      datum: r.datum?.value ?? null,
+      rechtssache: rechtssacheAus(r.celex.value),
+      link: `https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:${r.celex.value}`
+    }));
+  });
+}
+function rechtssacheAus(celex) {
+  const m = /^6(\d{4})(CJ|TJ|CC|CO|TO)(\d{4})$/.exec(celex);
+  if (!m) return null;
+  return `${m[2].startsWith("T") ? "T" : "C"}-${parseInt(m[3], 10)}/${m[1].slice(2)}`;
+}
+function urteilCelex(eingabe) {
+  const e = eingabe.trim();
+  if (/^6\d{4}[A-Z]{2}\d{4}$/.test(e)) return e;
+  const m = /^([CT])\s*-\s*(\d{1,4})\/(\d{2})$/i.exec(e);
+  if (m) {
+    const jahr = (parseInt(m[3], 10) > 50 ? "19" : "20") + m[3];
+    return `6${jahr}${m[1].toUpperCase()}J${m[2].padStart(4, "0")}`;
+  }
+  throw new Error(`\xAB${eingabe}\xBB ist keine Rechtssache wie \xABC-287/19\xBB und keine CELEX wie \xAB62019CJ0287\xBB. ECLI bitte \xFCber eu_rechtsprechung suchen.`);
+}
+async function euUrteilHolen(abruf, eingabe, sprache2, ab = 0, max = 2e4) {
+  const celex = urteilCelex(eingabe);
+  const doc = await dokument(abruf, celex, sprache2, TTL_URTEIL);
+  const text = zuText(doc.wert.replace(/<(script|style|head)\b[\s\S]*?<\/\1>/gi, "").replace(/<\/(p|div|tr|li|h\d)>/gi, "\n")).replace(/\n\s*\n+/g, "\n");
+  const tenor = text.search(/(für Recht erkannt|déclare et arrête|dichiara e statuisce|hereby rules)/i);
+  return {
+    abgerufen_am: doc.abgerufen_am,
+    aus_cache: doc.aus_cache,
+    wert: {
+      celex,
+      rechtssache: rechtssacheAus(celex),
+      kopf: text.slice(0, 1500),
+      tenor: tenor >= 0 ? text.slice(tenor, tenor + 3e3) : null,
+      volltext: text.slice(ab, ab + max),
+      volltext_laenge: text.length,
+      weiter_ab: ab + max < text.length ? ab + max : null,
+      link: `https://eur-lex.europa.eu/legal-content/${sprache2.toUpperCase()}/TXT/?uri=CELEX:${celex}`,
+      quellenangabe: "Quelle: Amt f\xFCr Ver\xF6ffentlichungen der EU (CELLAR). Massgeblich ist die in der Sammlung der Rechtsprechung ver\xF6ffentlichte Fassung."
+    }
+  };
+}
+
 // src/fedlex.ts
 var SPARQL = "https://fedlex.data.admin.ch/sparqlendpoint";
 var SPRACHEN = { de: "DEU", fr: "FRA", it: "ITA" };
@@ -36958,7 +37158,7 @@ var PRAEFIX = `PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jo
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 `;
-async function sparql(abruf, abfrage) {
+async function sparql2(abruf, abfrage) {
   const res = await abruf(SPARQL, {
     method: "POST",
     headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" },
@@ -37002,7 +37202,7 @@ async function gesetzSuchen(abruf, eingabe, sprache2 = "de") {
   const sr = SR_MUSTER.exec(e);
   const lit = literal2(sr ? sr[1] : e);
   return gecacht(`fedlex:suche:${sprache2}:${e}`, TTL_GESETZ, async () => {
-    const holen = async (filter) => (await sparql(abruf, erlassMuster(sprache2, filter))).map((z2) => zuErlass(z2, sprache2));
+    const holen = async (filter) => (await sparql2(abruf, erlassMuster(sprache2, filter))).map((z2) => zuErlass(z2, sprache2));
     if (sr) return holen(`FILTER(STR(?sr) = ${lit})`);
     if (/^[\p{L}\-]{1,12}$/u.test(e)) {
       const treffer = await holen(`?act jolux:isRealizedBy ?e2 . ?e2 jolux:titleShort ?k . FILTER(STR(?k) = ${lit})`);
@@ -37030,7 +37230,7 @@ async function geltendeFassung(abruf, eli, sprache2, stichtag) {
   ?ce jolux:isEmbodiedBy ?m . ?m jolux:isExemplifiedBy ?datei .
   FILTER(CONTAINS(STR(?datei), "/xml/"))
 } ORDER BY DESC(?datum) LIMIT 1`;
-  const z2 = (await sparql(abruf, q))[0];
+  const z2 = (await sparql2(abruf, q))[0];
   if (!z2) throw new QuellenFehler(`Zu ${eli} gibt es per ${stichtag} keine konsolidierte XML-Fassung in \xAB${sprache2}\xBB.`);
   return { fassung: z2.cons.value, stand: z2.datum.value, xml: z2.datei.value };
 }
@@ -37060,6 +37260,264 @@ async function artikelHolen(abruf, gesetz, artikelText, sprache2, stichtag) {
     ergebnis: { erlass, stand: fassung.stand, artikel: art, link: `${erlass.link}#${artikelEid(artikel)}`, datei: fassung.xml },
     abgerufen_am: datei.abgerufen_am,
     aus_cache: datei.aus_cache
+  };
+}
+
+// src/national.ts
+import { inflateRawSync } from "node:zlib";
+var AT_API = "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht";
+async function json2(abruf, url2, wer) {
+  const res = await abruf(url2, { headers: { Accept: "application/json" } });
+  if (res.status !== 200) throw new QuellenFehler(`${wer} antwortet mit HTTP ${res.status}.`);
+  try {
+    return JSON.parse(res.text);
+  } catch {
+    throw new QuellenFehler(`${wer} lieferte keine lesbare Antwort.`);
+  }
+}
+function nurStichwort(s) {
+  if (!/^[\p{L}\p{N} .\-]{1,40}$/u.test(s)) throw new Error(`\xAB${s}\xBB enth\xE4lt unzul\xE4ssige Zeichen.`);
+  return s.trim();
+}
+function paragraphNr(s) {
+  const m = /^(?:§\s*|Art\.?\s*)?(\d+\s*[a-z]*)$/i.exec(s.trim());
+  if (!m) throw new Error(`Paragrafenangabe \xAB${s}\xBB nicht lesbar. Beispiel: \xAB280\xBB, \xAB675u\xBB.`);
+  return m[1].replace(/\s+/g, "").toLowerCase();
+}
+function absaetzeAus(teile) {
+  const out = [];
+  for (const t of teile.map((x) => x.trim()).filter(Boolean)) {
+    const m = /^\((\d+[a-z]?)\)\s*([\s\S]*)$/.exec(t);
+    if (m) out.push({ nr: m[1], text: m[2].trim() });
+    else if (out.length) out[out.length - 1].text += "\n" + t;
+    else out.push({ nr: "", text: t });
+  }
+  return out;
+}
+var DE_GII = "https://www.gesetze-im-internet.de";
+function zipErsteXml(buf) {
+  let o = 0;
+  while (o + 30 <= buf.length && buf.readUInt32LE(o) === 67324752) {
+    const methode = buf.readUInt16LE(o + 8), groesse = buf.readUInt32LE(o + 18);
+    const nameLen = buf.readUInt16LE(o + 26), extraLen = buf.readUInt16LE(o + 28);
+    const name = buf.toString("utf8", o + 30, o + 30 + nameLen);
+    const daten = buf.subarray(o + 30 + nameLen + extraLen, o + 30 + nameLen + extraLen + groesse);
+    if (name.endsWith(".xml")) return (methode === 8 ? inflateRawSync(daten) : daten).toString("utf8");
+    o += 30 + nameLen + extraLen + groesse;
+  }
+  throw new QuellenFehler("ZIP von gesetze-im-internet.de enth\xE4lt keine XML-Datei.");
+}
+async function deVerzeichnis(abruf) {
+  const r = await gecacht("de:toc", TTL_GESETZ, async () => {
+    const res = await abruf(`${DE_GII}/gii-toc.xml`);
+    if (res.status !== 200) throw new QuellenFehler(`gesetze-im-internet.de antwortet mit HTTP ${res.status}.`);
+    return [...res.text.matchAll(/gesetze-im-internet\.de\/([^/<]+)\/xml\.zip/g)].map((m) => m[1]);
+  });
+  return r.wert;
+}
+async function deTeilliste(abruf, abk) {
+  const buchstabe = abk.trim()[0].toUpperCase().replace(/[ÄÖÜ]/, (c) => ({ \u00C4: "A", \u00D6: "O", \u00DC: "U" })[c]);
+  if (!/^[A-Z]$/.test(buchstabe)) return [];
+  const r = await gecacht(`de:teilliste:${buchstabe}`, TTL_GESETZ, async () => {
+    const res = await abruf(`${DE_GII}/Teilliste_${buchstabe}.html`, { binaer: true });
+    if (res.status !== 200) return [];
+    const html = Buffer.from(res.text, "latin1").toString("latin1");
+    return [...html.matchAll(/<a href="\.\/([^/"]+)\/index\.html"><abbr[^>]*>\s*([^<]+?)\s*<\/abbr>/g)].map((m) => [m[1], m[2]]);
+  });
+  return r.wert.filter(([, a]) => a.toLowerCase() === abk.trim().toLowerCase()).map(([p]) => p);
+}
+async function deArtikelHolen(abruf, gesetz, paragraph) {
+  const abk = nurStichwort(gesetz);
+  const nr = paragraphNr(paragraph);
+  const k = abk.toLowerCase().replace(/[\s-]+/g, "_");
+  const ausListe = await deTeilliste(abruf, abk);
+  const verzeichnis = await deVerzeichnis(abruf);
+  const kandidaten = [.../* @__PURE__ */ new Set([
+    ...ausListe,
+    ...verzeichnis.filter((s) => s === k || s.startsWith(k + "_")).slice(0, 3)
+  ])].slice(0, 4);
+  let gesetzXml = null;
+  let slug = "";
+  for (const s of kandidaten) {
+    const x = await gecacht(`de:gii:${s}`, TTL_GESETZ, async () => {
+      const res = await abrufBin\u00E4r(abruf, `${DE_GII}/${s}/xml.zip`);
+      return zipErsteXml(res);
+    });
+    const jurabk = zuText(/<jurabk>([\s\S]*?)<\/jurabk>/.exec(x.wert)?.[1] ?? "");
+    const amtabk = zuText(/<amtabk>([\s\S]*?)<\/amtabk>/.exec(x.wert)?.[1] ?? "");
+    if ([jurabk, amtabk].some((a) => a.toLowerCase() === abk.toLowerCase())) {
+      gesetzXml = x;
+      slug = s;
+      break;
+    }
+  }
+  if (!gesetzXml) throw new Error(`Kein deutsches Bundesgesetz mit der Abk\xFCrzung \xAB${abk}\xBB gefunden.`);
+  const titel = zuText(/<langue>([\s\S]*?)<\/langue>/.exec(gesetzXml.wert)?.[1] ?? abk);
+  const stand = /builddate="(\d{4})(\d{2})(\d{2})/.exec(gesetzXml.wert);
+  let norm = null;
+  for (const m of gesetzXml.wert.matchAll(/<norm\b[\s\S]*?<\/norm>/g)) {
+    const enbez = zuText(/<enbez>([\s\S]*?)<\/enbez>/.exec(m[0])?.[1] ?? "").replace(/\s+/g, "").toLowerCase();
+    if (enbez === `\xA7${nr}` || enbez === `art${nr}` || enbez === `artikel${nr}`) {
+      norm = m[0];
+      break;
+    }
+  }
+  if (!norm) throw new Error(`\xA7 ${nr} ${abk} existiert in der geltenden Fassung nicht.`);
+  const nummer = zuText(/<enbez>([\s\S]*?)<\/enbez>/.exec(norm)?.[1] ?? "");
+  const ueberschrift = /<titel[^>]*>([\s\S]*?)<\/titel>/.exec(norm)?.[1];
+  const inhalt = /<Content>([\s\S]*?)<\/Content>/.exec(norm)?.[1] ?? "";
+  const teile = [...inhalt.matchAll(/<P>([\s\S]*?)<\/P>/g)].map((p) => zuText(p[1].replace(/<DD\b/g, "\n<DD").replace(/<\/DT>/g, " </DT>")));
+  const linkNr = nummer.startsWith("\xA7") ? `__${nr}` : `art_${nr}`;
+  return {
+    abgerufen_am: gesetzXml.abgerufen_am,
+    aus_cache: gesetzXml.aus_cache,
+    wert: {
+      rechtsordnung: "DE",
+      erlass: titel,
+      abkuerzung: abk,
+      stand: stand ? `${stand[1]}-${stand[2]}-${stand[3]}` : null,
+      artikel: { nummer, marginalie: ueberschrift ? zuText(ueberschrift) : null, absaetze: absaetzeAus(teile.length ? teile : [zuText(inhalt)]) },
+      link: `${DE_GII}/${slug}/${linkNr}.html`,
+      datei: `${DE_GII}/${slug}/xml.zip`
+    }
+  };
+}
+async function abrufBin\u00E4r(abruf, url2) {
+  const res = await abruf(url2, { headers: { Accept: "application/zip" }, binaer: true });
+  if (res.status !== 200) throw new QuellenFehler(`gesetze-im-internet.de antwortet mit HTTP ${res.status}.`);
+  return Buffer.from(res.text, "latin1");
+}
+async function atArtikelHolen(abruf, gesetz, paragraph, stichtag) {
+  const abk = nurStichwort(gesetz);
+  const nr = paragraphNr(paragraph);
+  const zahl = parseInt(nr, 10);
+  const url2 = `${AT_API}?Applikation=BrKons&Titel=${encodeURIComponent(abk)}&Abschnitt.Von=${zahl}&Abschnitt.Bis=${zahl}&Abschnitt.Typ=Paragraph&Fassung.FassungVom=${stichtag}`;
+  const such = await gecacht(`at:suche:${url2}`, TTL_GESETZ, async () => {
+    const d2 = await json2(abruf, url2, "RIS");
+    const r = d2.OgdSearchResult.OgdDocumentResults?.OgdDocumentReference;
+    return r ? Array.isArray(r) ? r : [r] : [];
+  });
+  const norm = (s) => (s ?? "").replace(/\s+/g, "").toLowerCase();
+  const passt = (name) => {
+    const n = norm(name);
+    return !!n && (n === norm(abk) || new RegExp(`^${norm(abk).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\d{4}$`).test(n));
+  };
+  const desGesetzes = such.wert.filter((d2) => passt(d2.Data.Metadaten.Bundesrecht.BrKons.Abkuerzung) || passt(d2.Data.Metadaten.Bundesrecht.Kurztitel));
+  const p = (d2) => norm(d2.Data.Metadaten.Bundesrecht.BrKons.ArtikelParagraphAnlage);
+  const direkt = desGesetzes.filter((d2) => p(d2) === `\xA7${nr}`);
+  const treffer = direkt.length ? direkt : desGesetzes.filter((d2) => /^art\.\d+[a-z]*§/.test(p(d2)) && p(d2).endsWith(`\xA7${nr}`));
+  if (new Set(treffer.map((d2) => d2.Data.Metadaten.Bundesrecht.BrKons.ArtikelParagraphAnlage)).size > 1) {
+    throw new Error(`\xA7 ${nr} ${abk} ist mehrdeutig: ${treffer.map((d2) => d2.Data.Metadaten.Bundesrecht.BrKons.ArtikelParagraphAnlage).join("; ")}.`);
+  }
+  if (treffer.length === 0) throw new Error(`\xA7 ${nr} ${abk} wurde im RIS per ${stichtag} nicht gefunden.`);
+  const d = treffer[0];
+  const b = d.Data.Metadaten.Bundesrecht;
+  const cr = d.Data.Dokumentliste.ContentReference;
+  const urls = (Array.isArray(cr) ? cr[0] : cr).Urls.ContentUrl;
+  const xmlUrl = urls.find((u) => u.DataType === "Xml")?.Url;
+  if (!xmlUrl) throw new QuellenFehler("RIS liefert f\xFCr diesen Paragrafen kein XML.");
+  const xml = await gecacht(`at:xml:${xmlUrl}`, TTL_GESETZ, async () => {
+    const res = await abruf(xmlUrl);
+    if (res.status !== 200) throw new QuellenFehler(`RIS (XML) antwortet mit HTTP ${res.status}.`);
+    return res.text;
+  });
+  const elemente = [...xml.wert.matchAll(/<(ueberschrift|absatz)\b([^>]*ct="text"[^>]*)>([\s\S]*?)<\/\1>/g)];
+  const marginalie = elemente.filter((e) => e[1] === "ueberschrift").map((e) => zuText(e[3])).join(" \u203A ") || null;
+  const teile = elemente.filter((e) => e[1] === "absatz").map((e) => zuText(e[3].replace(/<gldsym>[\s\S]*?<\/gldsym>/, "")));
+  return {
+    abgerufen_am: xml.abgerufen_am,
+    aus_cache: xml.aus_cache,
+    wert: {
+      rechtsordnung: "AT",
+      erlass: b.Kurztitel,
+      abkuerzung: (b.BrKons.Abkuerzung ?? b.Kurztitel ?? abk).replace(/\s+/g, " ").trim(),
+      stand: b.BrKons.Inkrafttretensdatum ?? null,
+      artikel: { nummer: (b.BrKons.ArtikelParagraphAnlage ?? `\xA7 ${nr}`).replace(/\s+/g, " "), marginalie, absaetze: absaetzeAus(teile) },
+      link: b.Eli ?? d.Data.Metadaten.Allgemein.DokumentUrl,
+      datei: xmlUrl
+    }
+  };
+}
+var LU_SPARQL = "https://data.legilux.public.lu/sparqlendpoint";
+var LU_ELI = "http://data.legilux.public.lu/eli/etat/leg/";
+async function luSparql(abruf, abfrage) {
+  const res = await abruf(LU_SPARQL, {
+    method: "POST",
+    headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" },
+    body: "query=" + encodeURIComponent(`PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>
+${abfrage}`)
+  });
+  if (res.status !== 200) throw new QuellenFehler(`Legilux-SPARQL antwortet mit HTTP ${res.status}.`);
+  try {
+    return JSON.parse(res.text).results.bindings;
+  } catch {
+    throw new QuellenFehler("Legilux-SPARQL lieferte keine lesbare Antwort.");
+  }
+}
+async function luArtikelHolen(abruf, gesetz, artikel, stichtag) {
+  const g = gesetz.trim();
+  let werk;
+  let titel = "";
+  const eli = /((?:loi|rgd|code|agd|rmin)\/\d{4}\/\d{2}\/\d{2}\/[a-z]\d+)/i.exec(g);
+  if (eli) {
+    werk = LU_ELI + eli[1].toLowerCase();
+  } else {
+    const wort = nurStichwort(g).toLowerCase().replace(/'/g, "\u2019");
+    const t = await gecacht(`lu:titel:${wort}`, TTL_GESETZ, () => luSparql(abruf, `SELECT DISTINCT ?werk ?titel WHERE {
+  ?akt jolux:isMemberOf ?werk ; jolux:isRealizedBy ?e ; jolux:typeDocument <http://data.legilux.public.lu/resource/authority/resource-type/LOI> .
+  ?e jolux:title ?titel . FILTER(STRSTARTS(STR(?akt), STR(?werk))) FILTER(CONTAINS(LCASE(STR(?titel)), "${wort}"))
+  FILTER(STRSTARTS(LCASE(STR(?titel)), "loi du"))
+  FILTER EXISTS { ?k jolux:isMemberOf ?werk ; a jolux:Consolidation }
+} LIMIT 10`));
+    if (t.wert.length === 0) throw new Error(`Kein luxemburgisches Gesetz mit konsolidierter Fassung zu \xAB${g}\xBB gefunden. Tipp: ELI-Pfad wie \xABloi/2009/11/10/n1\xBB angeben.`);
+    if (t.wert.length > 1) throw new Error(`\xAB${g}\xBB ist mehrdeutig: ${t.wert.map((r) => `${r.werk.value.replace(LU_ELI, "")} (${r.titel.value.slice(0, 80)})`).join("; ")}. Bitte ELI-Pfad angeben.`);
+    werk = t.wert[0].werk.value;
+    titel = t.wert[0].titel.value;
+  }
+  const k = await gecacht(`lu:kons:${werk}:${stichtag}`, TTL_GESETZ, () => luSparql(abruf, `SELECT ?k ?f WHERE {
+  ?k jolux:isMemberOf <${werk}> ; a jolux:Consolidation .
+  FILTER(STRAFTER(STR(?k), "/consolide/") <= "${stichtag.replace(/-/g, "")}")
+  BIND(IRI(CONCAT(STR(?k), "/fr/xml")) AS ?man) ?man jolux:isExemplifiedBy ?f .
+} ORDER BY DESC(?k) LIMIT 1`));
+  if (k.wert.length === 0) throw new Error(`Zu ${werk.replace(LU_ELI, "")} gibt es per ${stichtag} keine konsolidierte Fassung.`);
+  const datei = k.wert[0].f.value.replace(/^http:/, "https:");
+  const stand = /\/consolide\/(\d{4})(\d{2})(\d{2})/.exec(k.wert[0].k.value);
+  const xml = await gecacht(`lu:xml:${datei}`, TTL_GESETZ, async () => {
+    const res = await abruf(datei);
+    if (res.status !== 200) throw new QuellenFehler(`Legilux-Datei antwortet mit HTTP ${res.status}.`);
+    return res.text;
+  });
+  const nr = artikel.trim().replace(/^(?:Art(?:icle)?\.?\s*)/i, "").toLowerCase();
+  const ids = nr === "1" || nr === "1er" ? ["article_1er", "article_1"] : [`article_${nr}`];
+  let block = null;
+  for (const id of ids) {
+    const i = xml.wert.indexOf(`<article id="${id}"`);
+    if (i >= 0) {
+      block = xml.wert.slice(i, xml.wert.indexOf("</article>", i));
+      break;
+    }
+  }
+  if (!block) throw new Error(`Article ${nr} existiert in der konsolidierten Fassung vom ${stand[1]}-${stand[2]}-${stand[3]} nicht.`);
+  const sauber2 = block.replace(/<scl:JOLUXWork>[\s\S]*?<\/scl:JOLUXWork>/g, "");
+  const nummer = zuText(/<num>([\s\S]*?)<\/num>/.exec(sauber2)?.[1] ?? `Article ${nr}`).replace(/\.$/, "");
+  const ueberschrift = /<heading\b[^>]*>([\s\S]*?)<\/heading>/.exec(sauber2)?.[1];
+  const teile = [...sauber2.matchAll(/<paragraph\b[\s\S]*?<\/paragraph>/g)].map((p) => zuText(p[0].replace(/<\/(p|num)>/g, " </$1>\n")).replace(/\n\s*/g, "\n"));
+  if (!titel) {
+    const t = await gecacht(`lu:werktitel:${werk}`, TTL_GESETZ, () => luSparql(abruf, `SELECT ?titel WHERE { <${werk}/jo> jolux:isRealizedBy ?e . ?e jolux:title ?titel } LIMIT 1`));
+    titel = t.wert[0]?.titel.value ?? werk.replace(LU_ELI, "");
+  }
+  return {
+    abgerufen_am: xml.abgerufen_am,
+    aus_cache: xml.aus_cache,
+    wert: {
+      rechtsordnung: "LU",
+      erlass: titel.replace(/\\n/g, " ").replace(/\s+/g, " ").trim(),
+      abkuerzung: werk.replace(LU_ELI, ""),
+      stand: `${stand[1]}-${stand[2]}-${stand[3]}`,
+      artikel: { nummer, marginalie: ueberschrift ? zuText(ueberschrift).replace(/\.$/, "") : null, absaetze: absaetzeAus(teile.length ? teile : [zuText(sauber2.replace(/<num>[\s\S]*?<\/num>/, ""))]) },
+      link: `https://legilux.public.lu/eli/etat/leg/${werk.replace(LU_ELI, "")}/consolide/${stand[1]}${stand[2]}${stand[3]}/fr/html`,
+      datei
+    }
   };
 }
 
@@ -37143,6 +37601,18 @@ var heute = () => (/* @__PURE__ */ new Date()).toLocaleDateString("sv-SE", { tim
 function fehler(e, quelle) {
   return { quelle, abgerufen_am: jetzt(), aus_cache: false, verifiziert: false, fehler: e instanceof Error ? e.message : String(e) };
 }
+var QUELLE_JE_RO = {
+  CH: SPARQL,
+  EU: CELLAR_SPARQL,
+  DE: "https://www.gesetze-im-internet.de",
+  AT: "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
+  LU: LU_SPARQL
+};
+function artikelUndAbsatz(s) {
+  const m = /^(?:Art(?:ikel)?\.?\s*|§\s*)?(\d+\s*[a-z]*)\s*(?:(?:Abs\.|al\.|cpv\.|para\.?)\s*(\d+[a-z]?)|\((\d+[a-z]?)\))?\s*$/i.exec(s.trim());
+  if (!m) throw new Error(`Artikelangabe \xAB${s}\xBB nicht lesbar. Beispiele: \xAB28\xBB, \xAB28 Abs. 3\xBB, \xAB675u\xBB.`);
+  return { artikel: m[1].replace(/\s+/g, ""), absatz: m[2] ?? m[3] };
+}
 function werkzeuge(abruf) {
   return {
     async gesetz_suchen(a) {
@@ -37161,14 +37631,64 @@ function werkzeuge(abruf) {
       }
     },
     async artikel_holen(a) {
+      const ro = a.rechtsordnung ?? "CH";
+      const stichtag = a.stichtag ?? heute();
       try {
-        const r = await artikelHolen(abruf, a.gesetz, a.artikel, a.sprache ?? "de", a.stichtag ?? heute());
+        if (ro === "EU") {
+          const { artikel, absatz } = artikelUndAbsatz(a.artikel);
+          const r2 = await euArtikelHolen(abruf, a.gesetz, artikel, a.sprache ?? "de", stichtag, absatz);
+          const w2 = r2.wert;
+          return {
+            quelle: w2.link,
+            abgerufen_am: r2.abgerufen_am,
+            aus_cache: r2.aus_cache,
+            verifiziert: true,
+            rechtsordnung: "EU",
+            erlass: `CELEX ${w2.basis_celex}`,
+            celex: w2.celex,
+            in_kraft: w2.in_kraft,
+            stand_der_fassung: w2.fassung,
+            artikel: w2.artikel.nummer,
+            marginalie: w2.artikel.marginalie,
+            absaetze: w2.artikel.absaetze,
+            datei: w2.datei,
+            hinweis: "Amtlicher EU-Wortlaut, unver\xE4ndert (inklusive \xDF)."
+          };
+        }
+        if (ro === "DE" || ro === "AT" || ro === "LU") {
+          const { artikel, absatz } = ro === "LU" ? { artikel: a.artikel.replace(/\s*(?:Abs\.|al\.|para\.?)\s*(\d+[a-z]?)$|\s*\((\d+[a-z]?)\)$/i, ""), absatz: /(?:Abs\.|al\.|para\.?)\s*(\d+[a-z]?)$|\((\d+[a-z]?)\)$/i.exec(a.artikel)?.slice(1).find(Boolean) } : artikelUndAbsatz(a.artikel);
+          const r2 = ro === "DE" ? await deArtikelHolen(abruf, a.gesetz, artikel) : ro === "AT" ? await atArtikelHolen(abruf, a.gesetz, artikel, stichtag) : await luArtikelHolen(abruf, a.gesetz, artikel, stichtag);
+          const w2 = r2.wert;
+          let absaetze = w2.artikel.absaetze;
+          if (absatz) {
+            absaetze = absaetze.filter((x) => x.nr === absatz);
+            if (!absaetze.length) throw new Error(`${w2.artikel.nummer} ${w2.abkuerzung} hat keinen Absatz ${absatz}.`);
+          }
+          return {
+            quelle: w2.link,
+            abgerufen_am: r2.abgerufen_am,
+            aus_cache: r2.aus_cache,
+            verifiziert: true,
+            rechtsordnung: ro,
+            erlass: w2.erlass,
+            abkuerzung: w2.abkuerzung,
+            stand_der_fassung: w2.stand,
+            artikel: w2.artikel.nummer,
+            marginalie: w2.artikel.marginalie,
+            absaetze,
+            datei: w2.datei,
+            ...ro === "DE" && { hinweis: "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt." }
+          };
+        }
+        if (ro !== "CH") throw new Error(`Rechtsordnung \xAB${ro}\xBB ist noch nicht angebunden. Verf\xFCgbar: CH, EU, DE, AT, LU. Litauen (LT): amtliche Portale blocken maschinelle Abrufe. Frankreich (FR): braucht ein L\xE9gifrance-Konto (PISTE).`);
+        const r = await artikelHolen(abruf, a.gesetz, a.artikel, a.sprache ?? "de", stichtag);
         const e = r.ergebnis;
         return {
           quelle: e.link,
           abgerufen_am: r.abgerufen_am,
           aus_cache: r.aus_cache,
           verifiziert: true,
+          rechtsordnung: "CH",
           erlass: `${e.erlass.titel} (SR ${e.erlass.sr})`,
           abkuerzung: e.erlass.abkuerzung,
           sr: e.erlass.sr,
@@ -37179,7 +37699,30 @@ function werkzeuge(abruf) {
           datei: e.datei
         };
       } catch (e) {
-        return fehler(e, SPARQL);
+        return { ...fehler(e, QUELLE_JE_RO[ro] ?? SPARQL), rechtsordnung: ro };
+      }
+    },
+    async eu_rechtsprechung(a) {
+      try {
+        const r = await euRechtsprechungZu(abruf, a.rechtsakt);
+        return {
+          quelle: CELLAR_SPARQL,
+          abgerufen_am: r.abgerufen_am,
+          aus_cache: r.aus_cache,
+          verifiziert: r.wert.length > 0,
+          ...r.wert.length === 0 && { fehler: "CELLAR verzeichnet keine EuGH-Urteile, die diesen Rechtsakt auslegen. Das heisst nicht, dass es keine gibt." },
+          urteile: r.wert
+        };
+      } catch (e) {
+        return fehler(e, CELLAR_SPARQL);
+      }
+    },
+    async eu_urteil_holen(a) {
+      try {
+        const r = await euUrteilHolen(abruf, a.rechtssache, a.sprache ?? "de", a.ab_zeichen ?? 0, Math.min(a.max_zeichen ?? 2e4, 5e4));
+        return { quelle: r.wert.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, ...r.wert };
+      } catch (e) {
+        return fehler(e, CELLAR_SPARQL);
       }
     },
     zitate_extrahieren(a) {
@@ -37267,6 +37810,10 @@ function werkzeuge(abruf) {
       const quellen = [
         await pruefe("Fedlex SPARQL", SPARQL, { method: "POST", headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent("ASK { ?s ?p ?o }") }),
         await pruefe("Fedlex Dateiablage", "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/27/317_321_377/", { method: "HEAD" }),
+        await pruefe("EU CELLAR", CELLAR_SPARQL, { method: "POST", headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent("ASK { ?s ?p ?o }") }),
+        await pruefe("DE gesetze-im-internet.de", "https://www.gesetze-im-internet.de/bgb/", { method: "HEAD" }),
+        await pruefe("AT RIS", "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Titel=ABGB&Abschnitt.Von=1&Abschnitt.Bis=1&Abschnitt.Typ=Paragraph", { method: "GET" }),
+        await pruefe("LU Legilux", LU_SPARQL, { method: "POST", headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent("ASK { ?s ?p ?o }") }),
         await pruefe("entscheidsuche.ch", SUCHE, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"size":0,"query":{"match_all":{}}}' })
       ];
       return {
@@ -37299,16 +37846,34 @@ server.registerTool("gesetz_suchen", {
   annotations: lesend
 }, async (a) => antwort(await w.gesetz_suchen(a)));
 server.registerTool("artikel_holen", {
-  title: "Gesetzesartikel im Wortlaut (Fedlex)",
-  description: "Holt einen Artikel eines Bundeserlasses im amtlichen Wortlaut aus der am Stichtag geltenden Fassung, mit Abs\xE4tzen, Marginalie, Stand und Link. Artikel z. B. \xAB100\xBB, \xAB100 Abs. 1\xBB, \xAB8a\xBB.",
+  title: "Gesetzesartikel im Wortlaut (CH, EU, DE, AT)",
+  description: "Holt einen Artikel im amtlichen Wortlaut aus der am Stichtag geltenden Fassung, mit Abs\xE4tzen, Titel, Stand und Link. rechtsordnung: CH (Fedlex, Standard), EU (CELLAR; gesetz = DSGVO, PSD2, CELEX oder \xABVerordnung (EU) 2016/679\xBB), DE (gesetze-im-internet.de; Abk\xFCrzung wie BGB, ZAG, GwG), AT (RIS; Abk\xFCrzung wie ABGB, ZaDiG), LU (Legilux; ELI-Pfad wie \xABloi/2009/11/10/n1\xBB oder Stichworte aus dem Titel; nur Franz\xF6sisch). LT und FR sind nicht angebunden. Artikel z. B. \xAB100\xBB, \xAB100 Abs. 1\xBB, \xAB675u\xBB.",
   inputSchema: {
-    gesetz: external_exports.string().min(1).max(40).describe("Abk\xFCrzung oder SR-Nummer, z. B. \xABOR\xBB oder \xAB220\xBB"),
+    rechtsordnung: external_exports.enum(["CH", "EU", "DE", "AT", "LU"]).optional().describe("Standard CH"),
+    gesetz: external_exports.string().min(1).max(60).describe("Abk\xFCrzung, SR-Nummer oder EU-Bezeichnung"),
     artikel: external_exports.string().min(1).max(40),
-    sprache,
+    sprache: external_exports.enum(["de", "fr", "it", "en"]).optional().describe("Sprache der Fassung, Standard de; en nur EU"),
     stichtag: external_exports.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("JJJJ-MM-TT, Standard heute")
   },
   annotations: lesend
 }, async (a) => antwort(await w.artikel_holen(a)));
+server.registerTool("eu_rechtsprechung", {
+  title: "EuGH-Urteile zu einem EU-Rechtsakt (CELLAR)",
+  description: "Listet Urteile des Gerichtshofs der EU, die einen Rechtsakt auslegen, laut den amtlichen Metadaten (z. B. \xABPSD2\xBB, \xABDSGVO\xBB, CELEX). Mit Rechtssache, ECLI, Datum und Link.",
+  inputSchema: { rechtsakt: external_exports.string().min(1).max(60) },
+  annotations: lesend
+}, async (a) => antwort(await w.eu_rechtsprechung(a)));
+server.registerTool("eu_urteil_holen", {
+  title: "EuGH-Urteil im Wortlaut (CELLAR)",
+  description: "Holt ein Urteil des Gerichtshofs der EU nach Rechtssache (\xABC-287/19\xBB) oder CELEX: Kopf, Tenor, Volltext seitenweise, Link und Quellenangabe.",
+  inputSchema: {
+    rechtssache: external_exports.string().min(1).max(40),
+    sprache: external_exports.enum(["de", "fr", "it", "en"]).optional(),
+    ab_zeichen: external_exports.number().int().min(0).optional(),
+    max_zeichen: external_exports.number().int().min(0).max(5e4).optional()
+  },
+  annotations: lesend
+}, async (a) => antwort(await w.eu_urteil_holen(a)));
 server.registerTool("zitate_extrahieren", {
   title: "Zitate im Text finden (lokal)",
   description: "Findet Gesetzeszitate, BGE-Zitate und Gesch\xE4ftsnummern des Bundesgerichts in einem Text, mit Position. L\xE4uft rein lokal ohne Netz; der Text verl\xE4sst den Rechner nicht.",

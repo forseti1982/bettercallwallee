@@ -1,6 +1,6 @@
 ---
 name: frage
-description: Beantwortet eine Rechtsfrage nach Schweizer Recht mit den passenden BettercallWallee-Fachspezialisten und belegt jede Aussage an Fedlex oder entscheidsuche.ch. Verwenden bei Rechtsfragen, «ist das zulässig», «was gilt nach Schweizer Recht», «welche Frist», «wer haftet».
+description: Beantwortet eine Rechtsfrage nach Schweizer, EU-, deutschem, österreichischem oder luxemburgischem Recht mit den passenden BettercallWallee-Anwälten, lässt das Ergebnis vom Gegenanwalt angreifen und belegt jede Aussage an der amtlichen Quelle. Verwenden bei Rechtsfragen, «ist das zulässig», «was gilt nach Schweizer Recht», «welche Frist», «wer haftet».
 argument-hint: "[Rechtsfrage mit Sachverhalt]"
 ---
 
@@ -12,7 +12,13 @@ Du koordinierst die Fachspezialisten von BettercallWallee. Ziel ist eine belegte
 
 Halte Sachverhalt und Frage in zwei, drei Sätzen fest. Fehlt etwas, das das Ergebnis ändert (Rolle, Datum, Kanton, Konsument oder Unternehmen, Auslandsbezug), stelle **eine** Frage mit Optionen und Empfehlung. Was sich vernünftig annehmen lässt, nimmst du an und nennst die Annahme.
 
-## 2 Fachgebiete wählen
+## 2 Rechtsordnung bestimmen
+
+Bevor du Anwälte beauftragst: Welches Recht ist anwendbar? Prüfe Rechtswahl, Sitz der Parteien, Ort der Leistung, Kunde Konsument oder Unternehmen. Oft sind es mehrere (Schweizer Vertrag mit Kunde in Deutschland: Schweizer Recht plus zwingendes deutsches oder EU-Recht). Prioritäre Länder für wallee: CH, DE, AT, LU, LT, danach FR.
+
+## 3 Fachgebiete wählen
+
+**Schweizer Recht**
 
 | Agent | Gebiet |
 |---|---|
@@ -35,27 +41,46 @@ Halte Sachverhalt und Frage in zwei, drei Sätzen fest. Fehlt etwas, das das Erg
 | `bettercallwallee:migrationsrecht` | Aufenthalt, Arbeitsbewilligung, Einbürgerung |
 | `bettercallwallee:internationales-privatrecht` | IPR, Gerichtsstand und Rechtswahl international |
 
+**EU-Recht und andere Rechtsordnungen**
+
+| Agent | Gebiet |
+|---|---|
+| `bettercallwallee:eu-zahlungsverkehr` | PSD2, Interchange, E-Geld, Instant Payments, SEPA |
+| `bettercallwallee:eu-datenschutz` | DSGVO |
+| `bettercallwallee:eu-geldwaescherei-krypto` | AMLR, AMLD6, Geldtransfer-VO, MiCA |
+| `bettercallwallee:eu-digitale-resilienz` | DORA |
+| `bettercallwallee:anwalt-deutschland` | BGB, HGB, ZAG, KWG, GwG, BDSG, UWG |
+| `bettercallwallee:anwalt-oesterreich` | ABGB, UGB, ZaDiG 2018, FM-GwG, KSchG |
+| `bettercallwallee:anwalt-luxemburg` | Loi 2009 services de paiement u. a. |
+| `bettercallwallee:anwalt-litauen` | nur EU-Recht belegbar, Landesrecht nicht abrufbar |
+| `bettercallwallee:anwalt-frankreich` | nur EU-Recht belegbar, Landesrecht nicht angebunden |
+
 - Ein Gebiet genügt: einen Spezialisten beauftragen.
 - Mehrere Gebiete: höchstens drei Spezialisten, parallel, jeder mit seiner Teilfrage.
 - Ganz einfache Fragen (eine Norm nachschlagen): selbst mit `artikel_holen` beantworten, ohne Spezialisten.
 
-## 3 Auftrag an den Spezialisten
+## 4 Auftrag an die Anwälte
 
-Gib jedem Spezialisten: Sachverhalt, genau seine Teilfrage, deine Annahmen und den Hinweis, dass jede Aussage nach seiner Arbeitsweise zu kennzeichnen ist.
+Gib jedem Anwalt: Sachverhalt, Rechtsordnung, genau seine Teilfrage, deine Annahmen und den Hinweis, dass jede Aussage nach seiner Arbeitsweise zu kennzeichnen ist.
 
-## 4 Zusammenführen
+## 5 Zusammenführen
 
-- Übernimm nur, was mit `[Fedlex]`, `[BGer]` oder `[Entscheid]` belegt ist, als gesichert.
+- Übernimm nur, was mit einer Quellenmarke (`[Fedlex]`, `[EU]`, `[DE]`, `[AT]`, `[LU]`, `[BGer]`, `[EuGH]`, `[Entscheid]`) belegt ist, als gesichert.
 - Widersprechen sich Spezialisten, nenne den Widerspruch und welche Norm vorgeht. Zwingendes Recht geht Vertrag und Playbook vor.
 - Prüfe stichprobenweise einen Beleg selbst mit `artikel_holen`.
 
-## 5 Ausgabe
+## 6 Gegenanwalt
+
+Bei hohem Risiko (Haftung, Aufsichtsrecht, Strafrecht, Fristen, mehrere Rechtsordnungen) oder auf Wunsch: Gib das zusammengeführte Ergebnis an `bettercallwallee:gegenanwalt`. Arbeite dessen Befunde ein. Was er widerlegt, streichst oder korrigierst du; was ungeprüft bleibt, kennzeichnest du.
+
+## 7 Ausgabe
 
 1. **Kurzantwort** in zwei Sätzen
-2. **Rechtsfragen** als Tabelle: Frage | Ergebnis | Beleg (Marke und Link)
-3. **Begründung** im Gutachtenstil, knapp
-4. **Unsicherheiten, offene Fragen, Fristen**
-5. Schlusszeile: «Recherche und Vorprüfung durch KI, keine Rechtsberatung. Bei Fristen, Streit oder hohem Risiko eine Anwältin oder einen Anwalt beiziehen.»
+2. **Anwendbares Recht** in einem Satz
+3. **Rechtsfragen** als Tabelle: Frage | Rechtsordnung | Ergebnis | Beleg (Marke und Link)
+4. **Begründung** im Gutachtenstil, knapp, mit der stärksten Gegenposition
+5. **Unsicherheiten, offene Fragen, Fristen**, dazu das Urteil des Gegenanwalts, falls beigezogen
+6. Schlusszeile: «Recherche und Vorprüfung durch KI, keine Rechtsberatung. Bei Fristen, Streit oder hohem Risiko eine Anwältin oder einen Anwalt beiziehen.»
 
 ## Vertraulichkeit
 

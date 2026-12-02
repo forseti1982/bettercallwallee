@@ -10,7 +10,7 @@ argument-hint: "[Klauseltext oder Datei, optional Rolle]"
 
 - Dokumentart (Partnervertrag, AGB, Datenschutzhinweis, Kauf, Dienstleistung, Lizenz …)
 - Rolle der eigenen Seite: Anbieterin oder Kundin, Unternehmen oder Konsument
-- Auslandsbezug (dann zusätzlich `internationales-privatrecht`)
+- Anwendbares Recht und Auslandsbezug (dann zusätzlich `internationales-privatrecht` und der Anwalt der betroffenen Rechtsordnung, z. B. `anwalt-deutschland` oder `eu-zahlungsverkehr`)
 
 Fehlt die Rolle, frag einmal nach. Empfehlung: aus Sicht der eigenen Firma als Anbieterin.
 
@@ -42,6 +42,8 @@ Zwingendes Recht geht dem Playbook vor. Einen Widerspruch meldest du, du wendest
 3. **Formulierungsvorschläge** als kleinstmögliche Änderung am bestehenden Text (alt → neu)
 4. **Restrisiken**
 
-Jede Rechtsaussage trägt genau eine Marke: `[Fedlex]`, `[BGer]`, `[Entscheid]` (jeweils mit Link) oder `[nicht verifiziert]`.
+Jede Rechtsaussage trägt genau eine Marke: `[Fedlex]`, `[EU]`, `[DE]`, `[AT]`, `[LU]`, `[BGer]`, `[EuGH]`, `[Entscheid]` (jeweils mit Link) oder `[nicht verifiziert]`.
+
+Vor der Ausgabe: Ergebnis an `bettercallwallee:gegenanwalt` geben und seine Befunde einarbeiten.
 
 Schlusszeile immer: «Vorprüfung durch KI, keine Rechtsberatung. Freigabe durch Legal (Sascha Krüsi).»
