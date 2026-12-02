@@ -37850,8 +37850,8 @@ var PARA_RE = new RegExp(
   "g"
 );
 var EUGH_RE = /\b(?:Rs\.\s?|Rechtssache\s|affaire\s|causa\s)?([CT])-(\d{1,4})\/(\d{2})\b(?:,?\s(?:Rn\.|Randnr\.|Randnummer|Rz\.|point|punto|para\.?)\s?(\d{1,4}))?/g;
-var BGH_RE = /\b((?:[IVX]{1,5}a?|[1-6])\s(?:ZR|ZB|ZA|StR|ARZ|AR)\s\d{1,4}\/\d{2})\b/g;
-var OGH_RE = /\b(\d{1,2}\s?Ob[AS]?\s?\d{1,4}\/\d{2}[a-z])\b/g;
+var BGH_RE = /\b((?:[IVX]{1,5}a?|[1-6])\s(?:ZR|ZB|ZA|StR|ARZ|AR)\s\d{1,4}\/\d{2})\b(?:,?\s(?:Rn\.|Rz\.|Randnr\.)\s?(\d{1,4}))?/g;
+var OGH_RE = /\b(\d{1,2}\s?Ob[AS]?\s?\d{1,4}\/\d{2}[a-z])\b(?:,?\s(?:Pkt\.|Punkt|E\.)\s?(\d+(?:\.\d+)*))?/g;
 var BGE_RE = /\b(BGE|ATF|DTF)\s(\d{1,3})\s(Ia|Ib|IA|IB|II|III|IV|V|VI|I)\s(\d{1,4})(?:\s(?:E\.|consid\.|cons\.)\s?(\d+(?:\.\d+)*))?/g;
 var BGER_RE = /\b(\d{1,2}[A-Z]{1,2}[_.]\d{1,4}\/\d{4})\b(?:,?\s(?:E\.|consid\.|cons\.)\s?(\d+(?:\.\d+)*))?/g;
 var KEIN_GESETZ = /* @__PURE__ */ new Set(["Abs", "Satz", "Lit", "Ziff", "Bst", "ff", "f", "Und", "Bis", "Sowie", "Oder", "Der", "Die", "Das", "Des", "Et", "Ou", "E", "In"]);
@@ -37905,11 +37905,15 @@ function zitateExtrahieren(text) {
     });
   }
   for (const m of text.matchAll(BGH_RE)) {
-    treffer.push({ art: "bgh", roh: m[0], position: m.index, geschaeftsnummer: m[1], erwaegung: null, normalisiert: { de: `BGH, ${m[1]}`, fr: `BGH, ${m[1]}`, it: `BGH, ${m[1]}` } });
+    const rn = m[2] ?? null;
+    const de = `BGH, ${m[1]}${rn ? ` Rn. ${rn}` : ""}`;
+    treffer.push({ art: "bgh", roh: m[0], position: m.index, geschaeftsnummer: m[1], erwaegung: rn, normalisiert: { de, fr: de, it: de } });
   }
   for (const m of text.matchAll(OGH_RE)) {
     const gz = m[1].replace(/^(\d+)\s?(Ob[AS]?)\s?/, "$1 $2 ");
-    treffer.push({ art: "ogh", roh: m[0], position: m.index, geschaeftsnummer: gz, erwaegung: null, normalisiert: { de: `OGH ${gz}`, fr: `OGH ${gz}`, it: `OGH ${gz}` } });
+    const pkt = m[2] ?? null;
+    const de = `OGH ${gz}${pkt ? ` Pkt. ${pkt}` : ""}`;
+    treffer.push({ art: "ogh", roh: m[0], position: m.index, geschaeftsnummer: gz, erwaegung: pkt, normalisiert: { de, fr: de, it: de } });
   }
   for (const m of text.matchAll(BGE_RE)) {
     const [, , band, teilRoh, seite, erw] = m;
@@ -38149,8 +38153,8 @@ function werkzeuge(abruf) {
         return { ...letzte, fehler: fehlerJe.join(" | "), an_quelle_geprueft: true, existiert: false, ...basis, normalisiert: z2.normalisiert };
       }
       if (z2.art === "eugh" || z2.art === "bgh" || z2.art === "ogh") {
-        const r = z2.art === "eugh" ? await this.euUrteilVoll(z2.geschaeftsnummer, Boolean(z2.erwaegung)) : await this.entscheid_holen({ rechtsordnung: z2.art === "bgh" ? "DE" : "AT", zitat_oder_nummer: z2.geschaeftsnummer, max_zeichen: 0 });
-        if (!r.fehler && z2.art === "eugh" && z2.erwaegung) return this.pinpointAntwort(r, z2, basis, `Rn. ${z2.erwaegung}`);
+        const r = z2.art === "eugh" ? await this.euUrteilVoll(z2.geschaeftsnummer, Boolean(z2.erwaegung)) : await this.nationalEntscheidVoll(z2.art === "bgh" ? "DE" : "AT", z2.geschaeftsnummer, Boolean(z2.erwaegung));
+        if (!r.fehler && z2.erwaegung) return this.pinpointAntwort(r, z2, basis, z2.art === "ogh" ? `Pkt. ${z2.erwaegung}` : `Rn. ${z2.erwaegung}`);
         return { ...r, volltext: void 0, an_quelle_geprueft: true, existiert: !r.fehler, ...basis, normalisiert: z2.normalisiert };
       }
       if (z2.art === "gesetz") {
@@ -38196,6 +38200,15 @@ function werkzeuge(abruf) {
         };
       } catch (e) {
         return { ...fehler(e, SUCHE), an_quelle_geprueft: true, existiert: false, ...basis, normalisiert: z2.normalisiert };
+      }
+    },
+    /** BGH- oder OGH-Entscheid für die Pinpoint-Prüfung: ganzer Volltext (Randnummer bzw. Punkt am Zeilenanfang). */
+    async nationalEntscheidVoll(ro, nummer, mitText) {
+      try {
+        const r = ro === "DE" ? await deEntscheidHolen(abruf, nummer, 0, mitText ? 2e6 : 0) : await atEntscheidHolen(abruf, nummer, 0, mitText ? 2e6 : 0);
+        return { quelle: r.wert.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, ...r.wert };
+      } catch (e) {
+        return { ...fehler(e, ro === "DE" ? "https://www.rechtsprechung-im-internet.de" : "https://data.bka.gv.at/ris/api/v2.6/Judikatur"), rechtsordnung: ro };
       }
     },
     /** EuGH-Urteil für die Pinpoint-Prüfung: ganzer Volltext, unabhängig von der 50'000-Zeichen-Grenze der Ausgabe. */
