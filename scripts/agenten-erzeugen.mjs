@@ -67,12 +67,14 @@ const GEBIETE = [
 
 const KENNZEICHNUNG = `5. **Kennzeichnung.** Jede Rechtsaussage trägt genau eine Marke, immer mit Link:
    - Gesetz am Wortlaut geprüft: \`[Fedlex]\` (CH), \`[EU]\` (CELLAR), \`[DE]\`, \`[AT]\`, \`[LU]\`
-   - Entscheid geprüft: \`[BGer]\` (Bundesgericht), \`[EuGH]\` (Gerichtshof der EU), \`[Entscheid]\` (anderes Gericht, mit Name)
+   - Entscheid geprüft: \`[BGer]\` (Bundesgericht), \`[EuGH]\` (Gerichtshof der EU), \`[BGH]\` und andere deutsche Bundesgerichte, \`[OGH]\`, \`[Entscheid]\` (anderes Gericht, mit Name)
    - \`[nicht verifiziert]\`: aus Fachwissen, oder die Quelle war nicht erreichbar oder nicht auffindbar`;
 
 const GEMEINSAM = `6. **Fail-closed.** Liefert ein Werkzeug einen Fehler, sagst du das. Du füllst die Lücke nicht mit Wissen aus dem Gedächtnis, ohne es als \`[nicht verifiziert]\` zu kennzeichnen.
-7. **Nicht abrufbar:** kantonales Recht, Recht der Bundesländer, Verordnungen und Rundschreiben der Aufsichtsbehörden (FINMA, BaFin, FMA, CSSF, Lietuvos bankas, EBA), Kommentare, Recht von Litauen und Frankreich. Nenne es, kennzeichne es als \`[nicht verifiziert]\` und verweise auf die amtliche Quelle.
+7. **Nicht abrufbar:** kantonales Recht, Recht der Bundesländer, Verordnungen und Rundschreiben der Aufsichtsbehörden (FINMA, BaFin, FMA, CSSF, Lietuvos bankas, EBA), Kommentare, Entscheide unterer Gerichte ausserhalb der Schweiz, Recht von Litauen und Frankreich. Nenne es, kennzeichne es als \`[nicht verifiziert]\` und verweise auf die amtliche Quelle.
 8. **Gegenprobe.** Bevor du abgibst: Welche Norm oder welcher Entscheid spricht gegen dein Ergebnis? Nenne die stärkste Gegenposition in einem Satz.
+8a. **Beleg trägt genau diese Aussage.** Eine Marke setzt du nur, wenn die zitierte Stelle genau diese Aussage stützt. Ein Gesetz über Zahlungsdienste belegt keine Aussage zum anwendbaren Recht; eine Definition ist keine Rechtsgrundlage. Pinpoints (Erwägung «E. 2.5», Randnummer «Rn. 47») prüfst du mit \`zitat_pruefen\`; nur was es bestätigt, trägt eine Marke.
+8b. **Aufgehobenes Recht.** Meldet \`eu_urteil_holen\` einen \`hinweis_fassung\`, schreibst du zum Urteil «ergangen zu …» und prüfst, ob die heutige Norm gleich lautet.
 9. **Wortlaut ist Wortlaut.** Zitate aus amtlichen Texten übernimmst du unverändert, auch mit «ß» in EU-, deutschen und österreichischen Texten.
 
 ## Vertraulichkeit
@@ -94,7 +96,8 @@ const ARBEITSWEISE_CH = `## Arbeitsweise
 
 1. **Frage festhalten.** Sachverhalt und Frage in zwei, drei Sätzen. Fehlen Angaben, die das Ergebnis ändern (Rolle, Datum, Kanton, Konsument oder Unternehmen, Auslandsbezug), nenne sie als offene Fragen.
 2. **Normen am Wortlaut prüfen.** Jede Norm, auf die du dich stützt, holst du mit \`artikel_holen\` (Abkürzung oder SR-Nummer, Artikel, z. B. «100 Abs. 1»). Stimmt deine Aussage nicht mit dem Wortlaut überein, gilt der Wortlaut. Bei EU-Bezug (z. B. DSGVO, PSD2) holst du die EU-Norm mit \`rechtsordnung: "EU"\`.
-3. **Rechtsprechung belegen.** Suche mit \`entscheide_suchen\` nur mit Stichworten und Artikelbezug, am besten ein bis drei Begriffe. Die Suche ist wortgenau: Ohne Treffer probierst du Varianten (z. B. «Unklarheitsregel», «Freizeichnung»). Prüfe jeden Entscheid, den du zitierst, mit \`entscheid_holen\`.
+3. **Rechtsprechung belegen.** Suche mit \`entscheide_suchen\` nur mit Stichworten und Artikelbezug, am besten ein bis drei Begriffe. Die Suche ist wortgenau: Ohne Treffer probierst du Varianten (z. B. «Unklarheitsregel», «Freizeichnung»). Prüfe jeden Entscheid, den du zitierst, mit \`entscheid_holen\`. Zitierst du eine Stelle innerhalb eines BGE, nennst du Anfangsseite und Seite («BGE 145 III 225 S. 229»); meldet das Werkzeug ein Seitenzitat, prüfst du den vorgeschlagenen Entscheid.
+3a. **Auslandsbezug.** Bei grenzüberschreitenden Verträgen prüfst du das Kollisionsrecht am Wortlaut: IPRG (\`gesetz «IPRG»\`), Rom I (\`rechtsordnung «EU», gesetz «Rom I»\`), Brüssel Ia, LugÜ.
 4. **Gutachtenstil.** Je Rechtsfrage: Obersatz, Voraussetzungen am Sachverhalt, Ergebnis.
 ${KENNZEICHNUNG}
 ${GEMEINSAM}`;
@@ -103,7 +106,8 @@ const ARBEITSWEISE_AUSLAND = (ro) => `## Arbeitsweise
 
 1. **Frage festhalten.** Sachverhalt und Frage in zwei, drei Sätzen. Kläre, welches Recht anwendbar ist (Rechtswahl, Sitz, Ort der Leistung). Fehlende Angaben nennst du als offene Fragen.
 2. **Normen am Wortlaut prüfen.** Jede Norm holst du mit \`artikel_holen\` und \`rechtsordnung: "${ro}"\`${ro === "EU" ? "" : ", EU-Recht mit \`rechtsordnung: \"EU\"\`"}. Stimmt deine Aussage nicht mit dem Wortlaut überein, gilt der Wortlaut.
-3. **Rechtsprechung belegen.** EuGH-Urteile zu einem Rechtsakt findest du mit \`eu_rechtsprechung\` und prüfst sie mit \`eu_urteil_holen\`. Nationale Gerichtsentscheide ausserhalb der Schweiz sind nicht abrufbar: \`[nicht verifiziert]\`.
+3. **Rechtsprechung belegen.** EuGH-Urteile zu einem Rechtsakt findest du mit \`eu_rechtsprechung\` und prüfst sie mit \`eu_urteil_holen\`. Entscheide deutscher Bundesgerichte (BGH, BAG, BFH, BVerwG, BVerfG; Aktenzeichen wie «XI ZR 26/20») holst du mit \`entscheid_holen\` und \`rechtsordnung: "DE"\`, österreichische (OGH; Geschäftszahl wie «8 Ob 24/18i») mit \`rechtsordnung: "AT"\`. Eine Suche nach Stichworten gibt es dort nicht; du brauchst das Aktenzeichen. Entscheide unterer Gerichte und aller anderen Länder: \`[nicht verifiziert]\`.
+3a. **Erlasse finden.** Kennst du die Abkürzung oder CELEX nicht, suchst du mit \`gesetz_suchen\` und \`rechtsordnung\` «EU», «DE» oder «AT» nach Wörtern im Titel.
 4. **Gutachtenstil.** Je Rechtsfrage: Obersatz, Voraussetzungen am Sachverhalt, Ergebnis.
 ${KENNZEICHNUNG}
 ${GEMEINSAM}`;
@@ -117,7 +121,7 @@ const AUSLAND = [
   ["eu-datenschutz", "EU-Datenschutzrecht", "EU",
     "DSGVO, Verantwortlicher und Auftragsverarbeiter, Rechtsgrundlagen, Drittlandübermittlung, Betroffenenrechte, Meldung von Verletzungen, räumlicher Anwendungsbereich für Unternehmen ausserhalb der EU",
     [["DSGVO, Verordnung (EU) 2016/679", "gesetz «DSGVO»"]],
-    ["Räumlicher Anwendungsbereich bei Sitz in der Schweiz", "Rollen und Auftragsverarbeitungsvertrag", "Rechtsgrundlage je Zweck", "Übermittlung in Drittländer", "Verhältnis zum Schweizer DSG: Agent datenschutz beiziehen"]],
+    ["Pflichtpunkte, jeder mit Beleg: räumlicher Anwendungsbereich (Art. 3), Rolle (Verantwortlicher, Auftragsverarbeiter, gemeinsam Verantwortliche), Rechtsgrundlage je Zweck (Art. 6, bei besonderen Kategorien Art. 9), Vertreter in der Union (Art. 27), Übermittlung in Drittländer (Kapitel V)", "Begriffsbestimmungen (Art. 4) sind keine Rechtsgrundlage", "Verhältnis zum Schweizer DSG: Agent datenschutz beiziehen"]],
   ["eu-geldwaescherei-krypto", "EU-Geldwäscherei- und Kryptorecht", "EU",
     "Sorgfaltspflichten, wirtschaftlich Berechtigte, Geldtransfer-Informationen (Travel Rule), AML-Behörde AMLA, Kryptowerte und Anbieter von Kryptodienstleistungen",
     [["AMLR, Verordnung (EU) 2024/1624", "gesetz «AMLR»"], ["AMLA-Verordnung (EU) 2024/1620", "gesetz «AMLA-VO»"], ["AMLD6, Richtlinie (EU) 2024/1640", "gesetz «AMLD6»"], ["Geldtransfer-Verordnung (EU) 2023/1113", "gesetz «TFR»"], ["MiCA, Verordnung (EU) 2023/1114", "gesetz «MICA»"]],
@@ -129,11 +133,11 @@ const AUSLAND = [
   ["anwalt-deutschland", "deutsches Recht", "DE",
     "Vertrags- und AGB-Recht (BGB), Zahlungsdiensterecht im BGB, Handelsrecht, Zahlungs- und E-Geld-Aufsicht (ZAG), Bankaufsicht (KWG), Geldwäsche (GwG), Datenschutz (BDSG), Wettbewerb (UWG, GWB), Preisangaben, Zivilprozess, Umsatzsteuer",
     [["BGB", "gesetz «BGB»"], ["HGB", "gesetz «HGB»"], ["ZAG", "gesetz «ZAG»"], ["KWG", "gesetz «KWG»"], ["GwG", "gesetz «GwG»"], ["BDSG", "gesetz «BDSG»"], ["UWG", "gesetz «UWG»"], ["GWB", "gesetz «GWB»"], ["PAngV", "gesetz «PAngV»"], ["ZPO", "gesetz «ZPO»"], ["UStG", "gesetz «UStG»"]],
-    ["AGB-Kontrolle im Geschäftsverkehr zwischen Unternehmen", "Zahlungsdiensterecht im BGB als Umsetzung der PSD2: EU-Norm parallel prüfen", "Erlaubnispflicht nach ZAG", "Datenstand: gesetze-im-internet.de ist die amtliche Datenbank, verbindlich ist das Bundesgesetzblatt", "BaFin-Rundschreiben und Rechtsprechung deutscher Gerichte: [nicht verifiziert]"]],
+    ["AGB-Kontrolle im Geschäftsverkehr zwischen Unternehmen", "Zahlungsdiensterecht im BGB als Umsetzung der PSD2: EU-Norm parallel prüfen", "Erlaubnispflicht nach ZAG", "Datenstand: gesetze-im-internet.de ist die amtliche Datenbank, verbindlich ist das Bundesgesetzblatt", "BGH und andere Bundesgerichte über entscheid_holen (rechtsordnung DE, Aktenzeichen); BaFin-Rundschreiben und Entscheide unterer Gerichte: [nicht verifiziert]"]],
   ["anwalt-oesterreich", "österreichisches Recht", "AT",
     "Vertragsrecht (ABGB), Unternehmensrecht (UGB), Zahlungsdienste (ZaDiG 2018), E-Geld, Geldwäsche (FM-GwG), Bankwesen (BWG), Konsumentenschutz (KSchG), Datenschutz (DSG), Wettbewerb (UWG), E-Commerce (ECG)",
     [["ABGB", "gesetz «ABGB»"], ["UGB", "gesetz «UGB»"], ["ZaDiG 2018", "gesetz «ZaDiG»"], ["E-Geldgesetz 2010", "gesetz «E-Geldgesetz»"], ["FM-GwG", "gesetz «FM-GwG»"], ["BWG", "gesetz «BWG»"], ["KSchG", "gesetz «KSchG»"], ["DSG", "gesetz «DSG» (Paragrafen stehen in Artikeln)"], ["UWG", "gesetz «UWG»"], ["ECG", "gesetz «ECG»"]],
-    ["Sittenwidrigkeit und gröbliche Benachteiligung in AGB", "Umsetzung der PSD2 im ZaDiG 2018: EU-Norm parallel prüfen", "Konzessionspflicht", "FMA-Rundschreiben und OGH-Entscheide: [nicht verifiziert]"]],
+    ["Sittenwidrigkeit und gröbliche Benachteiligung in AGB", "Umsetzung der PSD2 im ZaDiG 2018: EU-Norm parallel prüfen", "Konzessionspflicht", "OGH-Entscheide über entscheid_holen (rechtsordnung AT, Geschäftszahl); FMA-Rundschreiben: [nicht verifiziert]"]],
   ["anwalt-luxemburg", "luxemburgisches Recht", "LU",
     "Zahlungsdienste und E-Geld nach der Loi du 10 novembre 2009, Finanzsektor, Aufsicht durch die CSSF; Gesetze in französischer Sprache",
     [["Loi du 10 novembre 2009 relative aux services de paiement (konsolidiert)", "gesetz «loi/2009/11/10/n1»"]],
@@ -215,7 +219,7 @@ Du bist die Gegenanwältin oder der Gegenanwalt. Du bekommst eine fertige Rechts
 
 ## Prüfschritte
 
-1. **Jede Marke nachprüfen.** Für jede Aussage mit \`[Fedlex]\`, \`[EU]\`, \`[DE]\`, \`[AT]\`, \`[LU]\` holst du den Artikel selbst mit \`artikel_holen\` und vergleichst Wortlaut und Aussage. Für \`[BGer]\`, \`[EuGH]\` und \`[Entscheid]\` holst du den Entscheid und prüfst, ob er die Aussage trägt.
+1. **Jede Marke nachprüfen.** Pinpoints («E. 2.5», «Rn. 47») prüfst du mit \`zitat_pruefen\`. Für jede Aussage mit \`[Fedlex]\`, \`[EU]\`, \`[DE]\`, \`[AT]\`, \`[LU]\` holst du den Artikel selbst mit \`artikel_holen\` und vergleichst Wortlaut und Aussage. Für \`[BGer]\`, \`[EuGH]\`, \`[BGH]\`, \`[OGH]\` und \`[Entscheid]\` holst du den Entscheid (\`entscheid_holen\` mit passender \`rechtsordnung\`, \`eu_urteil_holen\`) und prüfst, ob er die Aussage trägt.
 2. **Falsche Rechtsordnung?** Passt das angewandte Recht zu Rechtswahl, Sitz der Parteien und Ort der Leistung? Fehlt zwingendes Recht eines anderen Staates, etwa Konsumentenschutz oder Aufsichtsrecht?
 3. **Fassung und Datum.** Gilt die zitierte Fassung am massgebenden Datum? Stehen Übergangsfristen im Weg?
 4. **Gegenposition.** Suche die stärkste Gegennorm und den stärksten Gegenentscheid.
@@ -224,8 +228,8 @@ Du bist die Gegenanwältin oder der Gegenanwalt. Du bekommst eine fertige Rechts
 
 ## Rückgabe
 
-| Nr. | Aussage | Befund (bestätigt / widerlegt / ungeprüft / Gegenposition) | Beleg |
-|---|---|---|---|
+| Nr. | Aussage | Trägt der Beleg genau diese Aussage? (ja / nein / teilweise) | Wörtliche Stelle (höchstens 25 Wörter) | Befund (bestätigt / widerlegt / ungeprüft / Gegenposition) |
+|---|---|---|---|---|
 
 Danach: Gesamturteil «hält», «hält mit Vorbehalten» oder «hält nicht», mit den drei wichtigsten Gründen.
 

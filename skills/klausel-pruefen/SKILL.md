@@ -44,6 +44,6 @@ Zwingendes Recht geht dem Playbook vor. Einen Widerspruch meldest du, du wendest
 
 Jede Rechtsaussage trägt genau eine Marke: `[Fedlex]`, `[EU]`, `[DE]`, `[AT]`, `[LU]`, `[BGer]`, `[EuGH]`, `[Entscheid]` (jeweils mit Link) oder `[nicht verifiziert]`.
 
-Vor der Ausgabe: Ergebnis an `bettercallwallee:gegenanwalt` geben und seine Befunde einarbeiten.
+Vor der Ausgabe: Ergebnis an `bettercallwallee:gegenanwalt` geben und seine Befunde einarbeiten. Danach Selbstkontrolle wie im Skill `frage` (Schritt 7). Die Ausgabe beginnt direkt mit dem Kurzurteil, ohne Zwischenmeldungen.
 
 Schlusszeile immer: «Vorprüfung durch KI, keine Rechtsberatung. Freigabe durch Legal (Sascha Krüsi).»
