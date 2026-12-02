@@ -323,3 +323,19 @@ describe("Luxemburg und EU-Rückfall", () => {
     assert.match(String(r.marginalie), /Interbankenentgelte/);
   });
 });
+
+describe("Grenzfälle der Auflösung (Testrunde 0)", () => {
+  test("KWG liegt unter kredwg und wird über die amtliche Teilliste gefunden", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "DE", gesetz: "KWG", artikel: "1" });
+    assert.match(String(r.quelle), /\/kredwg\/__1\.html$/);
+  });
+  test("UGB trifft das Unternehmensgesetzbuch, nicht die UGB-Schwellenwerte-Verordnung", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "AT", gesetz: "UGB", artikel: "1", stichtag: STICHTAG });
+    assert.equal(r.erlass, "Unternehmensgesetzbuch");
+    assert.equal(r.artikel, "§ 1");
+  });
+  test("österreichisches DSG: Paragraf innerhalb eines Artikels", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "AT", gesetz: "DSG", artikel: "4", stichtag: STICHTAG });
+    assert.equal(r.artikel, "Art. 2 § 4");
+  });
+});

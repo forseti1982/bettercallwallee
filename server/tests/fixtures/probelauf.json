@@ -1,7 +1,7 @@
 {
  "or_100": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T11:31:00.078Z",
+  "abgerufen_am": "2026-12-02T11:35:15.905Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -29,7 +29,7 @@
  },
  "or_100_abs1": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T11:31:00.078Z",
+  "abgerufen_am": "2026-12-02T11:35:15.905Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -49,7 +49,7 @@
  },
  "zgb_2": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_2",
-  "abgerufen_am": "2026-12-02T11:31:04.086Z",
+  "abgerufen_am": "2026-12-02T11:35:19.887Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -73,7 +73,7 @@
  },
  "or_19": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_19",
-  "abgerufen_am": "2026-12-02T11:31:00.078Z",
+  "abgerufen_am": "2026-12-02T11:35:15.905Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -97,7 +97,7 @@
  },
  "or_119": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_119",
-  "abgerufen_am": "2026-12-02T11:31:00.078Z",
+  "abgerufen_am": "2026-12-02T11:35:15.905Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -125,7 +125,7 @@
  },
  "dsg_9": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9",
-  "abgerufen_am": "2026-12-02T11:31:08.202Z",
+  "abgerufen_am": "2026-12-02T11:35:24.802Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -157,7 +157,7 @@
  },
  "or_9999": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T11:31:09.240Z",
+  "abgerufen_am": "2026-12-02T11:35:25.704Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Art. 9999 OR existiert in der Fassung vom 2026-10-01 nicht.",
@@ -165,7 +165,7 @@
  },
  "co_100_fr": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_100",
-  "abgerufen_am": "2026-12-02T11:31:13.505Z",
+  "abgerufen_am": "2026-12-02T11:35:29.015Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -193,7 +193,7 @@
  },
  "suche_dsg": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T11:31:06.320Z",
+  "abgerufen_am": "2026-12-02T11:35:22.885Z",
   "aus_cache": true,
   "verifiziert": true,
   "treffer": [
@@ -208,7 +208,7 @@
  },
  "suche_220": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T11:31:13.656Z",
+  "abgerufen_am": "2026-12-02T11:35:29.773Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -223,7 +223,7 @@
  },
  "suche_datenschutz": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T11:31:15.770Z",
+  "abgerufen_am": "2026-12-02T11:35:31.822Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -287,7 +287,7 @@
  },
  "zitat_or": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T11:31:00.078Z",
+  "abgerufen_am": "2026-12-02T11:35:15.905Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -331,7 +331,7 @@
  },
  "zitat_uwg": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de#art_8_a",
-  "abgerufen_am": "2026-12-02T11:31:21.602Z",
+  "abgerufen_am": "2026-12-02T11:35:37.697Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -375,7 +375,7 @@
  },
  "zitat_bge_229": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T11:31:24.019Z",
+  "abgerufen_am": "2026-12-02T11:35:39.995Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "BGE 145 III 229 wurde auf entscheidsuche.ch nicht gefunden. Das heisst nicht sicher, dass es den Entscheid nicht gibt; bei BGE kann es sich um eine Seitenangabe innerhalb eines anderen Entscheids handeln.",
@@ -405,7 +405,7 @@
  },
  "zitat_bge_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T11:31:24.973Z",
+  "abgerufen_am": "2026-12-02T11:35:41.038Z",
   "aus_cache": false,
   "verifiziert": true,
   "an_quelle_geprueft": true,
@@ -437,7 +437,7 @@
  },
  "zitat_falsch": {
   "quelle": null,
-  "abgerufen_am": "2026-12-02T11:31:25.949Z",
+  "abgerufen_am": "2026-12-02T11:35:41.877Z",
   "aus_cache": false,
   "verifiziert": false,
   "an_quelle_geprueft": false,
@@ -448,7 +448,7 @@
  },
  "suche_entscheide": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T11:31:26.986Z",
+  "abgerufen_am": "2026-12-02T11:35:42.995Z",
   "aus_cache": false,
   "verifiziert": true,
   "gesamt": 4,
@@ -491,7 +491,7 @@
  },
  "entscheid_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T11:31:24.973Z",
+  "abgerufen_am": "2026-12-02T11:35:41.038Z",
   "aus_cache": true,
   "verifiziert": true,
   "zitat": "BGE 145 III 225",
@@ -507,7 +507,7 @@
  },
  "eu_psd2_73_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T11:31:28.375Z",
+  "abgerufen_am": "2026-12-02T11:35:44.415Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -528,7 +528,7 @@
  },
  "eu_dsgvo_28": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T11:31:30.244Z",
+  "abgerufen_am": "2026-12-02T11:35:46.312Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -585,7 +585,7 @@
  },
  "eu_dsgvo_999": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T11:31:30.258Z",
+  "abgerufen_am": "2026-12-02T11:35:46.324Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Artikel 999 existiert in CELEX 02016R0679-20160504 nicht.",
@@ -593,7 +593,7 @@
  },
  "eu_psd2_64_fr": {
   "quelle": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T11:31:31.278Z",
+  "abgerufen_am": "2026-12-02T11:35:47.348Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -626,7 +626,7 @@
  },
  "eu_auslegung_psd2": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T11:31:32.052Z",
+  "abgerufen_am": "2026-12-02T11:35:48.094Z",
   "aus_cache": false,
   "verifiziert": true,
   "urteile": [
@@ -669,7 +669,7 @@
  },
  "eu_urteil_c287_19": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T11:31:33.269Z",
+  "abgerufen_am": "2026-12-02T11:35:49.298Z",
   "aus_cache": false,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -684,7 +684,7 @@
  },
  "de_bgb_280": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
-  "abgerufen_am": "2026-12-02T11:31:34.933Z",
+  "abgerufen_am": "2026-12-02T11:35:52.615Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -704,7 +704,7 @@
  },
  "de_bgb_675u": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__675u.html",
-  "abgerufen_am": "2026-12-02T11:31:34.933Z",
+  "abgerufen_am": "2026-12-02T11:35:52.615Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -724,7 +724,7 @@
  },
  "de_zag_10": {
   "quelle": "https://www.gesetze-im-internet.de/zag_2018/__10.html",
-  "abgerufen_am": "2026-12-02T11:31:35.454Z",
+  "abgerufen_am": "2026-12-02T11:35:53.852Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -776,7 +776,7 @@
  },
  "de_bgb_9999": {
   "quelle": "https://www.gesetze-im-internet.de",
-  "abgerufen_am": "2026-12-02T11:31:35.477Z",
+  "abgerufen_am": "2026-12-02T11:35:53.874Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "§ 9999 BGB existiert in der geltenden Fassung nicht.",
@@ -784,7 +784,7 @@
  },
  "at_abgb_1295": {
   "quelle": "https://www.ris.bka.gv.at/eli/jgs/1811/946/P1295/NOR12019037",
-  "abgerufen_am": "2026-12-02T11:31:35.763Z",
+  "abgerufen_am": "2026-12-02T11:35:54.196Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -807,7 +807,7 @@
  },
  "at_zadig_56": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P56/NOR40201199",
-  "abgerufen_am": "2026-12-02T11:31:36.757Z",
+  "abgerufen_am": "2026-12-02T11:35:55.069Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -838,7 +838,7 @@
  },
  "lu_psd_58": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
-  "abgerufen_am": "2026-12-02T11:31:38.049Z",
+  "abgerufen_am": "2026-12-02T11:35:56.445Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -857,7 +857,7 @@
  },
  "lu_mehrdeutig": {
   "quelle": "https://data.legilux.public.lu/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T11:31:40.070Z",
+  "abgerufen_am": "2026-12-02T11:35:58.370Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "«services de paiement» ist mehrdeutig: loi/2009/11/10/n1 (Loi du 10 novembre 2009 relative aux services de paiement, à l'activité d'établi); loi/2016/03/15/n3 (Loi du 15 mars 2016 relative aux produits dérivés de gré à gré, aux contrepartie). Bitte ELI-Pfad angeben.",
@@ -865,7 +865,7 @@
  },
  "eu_ifr_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32015R0751",
-  "abgerufen_am": "2026-12-02T11:31:42.501Z",
+  "abgerufen_am": "2026-12-02T11:36:00.797Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -902,7 +902,7 @@
  },
  "eu_ipr_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R0886",
-  "abgerufen_am": "2026-12-02T11:31:44.374Z",
+  "abgerufen_am": "2026-12-02T11:36:02.640Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1088,5 +1088,339 @@
   ],
   "datei": "http://publications.europa.eu/resource/celex/32024R0886",
   "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß)."
+ },
+ "de_kwg_1": {
+  "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
+  "abgerufen_am": "2026-12-02T11:36:04.130Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "DE",
+  "erlass": "Gesetz über das Kreditwesen",
+  "abkuerzung": "KWG",
+  "stand_der_fassung": "2026-11-19",
+  "artikel": "§ 1",
+  "marginalie": "Begriffsbestimmungen; Verordnungsermächtigung",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Kreditinstitute sind Unternehmen, die Bankgeschäfte gewerbsmäßig oder in einem Umfang betreiben, der einen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert. Bankgeschäfte sind 1.\ndie Annahme fremder Gelder als Einlagen oder anderer unbedingt rückzahlbarer Gelder des Publikums, sofern der Rückzahlungsanspruch nicht in Inhaber- oder Orderschuldverschreibungen verbrieft wird, ohne Rücksicht darauf, ob Zinsen vergütet werden (Einlagengeschäft),1a.\ndie in § 1 Absatz 1 Satz 2 des Pfandbriefgesetzes bezeichneten Geschäfte (Pfandbriefgeschäft),2.\ndie Gewährung von Gelddarlehen und Akzeptkrediten (Kreditgeschäft);3.\nder Ankauf von Wechseln und Schecks (Diskontgeschäft),4.\ndie Anschaffung und die Veräußerung von Finanzinstrumenten im eigenen Namen für fremde Rechnung (Finanzkommissionsgeschäft),5.\ndie Verwahrung und die Verwaltung von Wertpapieren für andere (Depotgeschäft),6.\ndie Tätigkeit als Zentralverwahrer im Sinne des Absatzes 6,7.\ndie Eingehung der Verpflichtung, zuvor veräußerte Darlehensforderungen vor Fälligkeit zurückzuerwerben,8.\ndie Übernahme von Bürgschaften, Garantien und sonstigen Gewährleistungen für andere (Garantiegeschäft),9.\ndie Durchführung des bargeldlosen Scheckeinzugs (Scheckeinzugsgeschäft), des Wechseleinzugs (Wechseleinzugsgeschäft) und die Ausgabe von Reiseschecks (Reisescheckgeschäft),10.\ndie Übernahme von Finanzinstrumenten für eigenes Risiko zur Plazierung oder die Übernahme gleichwertiger Garantien (Emissionsgeschäft),11.\n(weggefallen)12.\ndie Tätigkeit als zentrale Gegenpartei im Sinne von Absatz 31."
+   },
+   {
+    "nr": "1a",
+    "text": "Finanzdienstleistungsinstitute sind Unternehmen, die Finanzdienstleistungen für andere gewerbsmäßig oder in einem Umfang erbringen, der einen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert, und die keine Kreditinstitute sind. Finanzdienstleistungen sind 1.\ndie Vermittlung von Geschäften über die Anschaffung und die Veräußerung von Finanzinstrumenten (Anlagevermittlung),1a.\ndie Abgabe von persönlichen Empfehlungen an Kunden oder deren Vertreter, die sich auf Geschäfte mit bestimmten Finanzinstrumenten beziehen, sofern die Empfehlung auf eine Prüfung der persönlichen Umstände des Anlegers gestützt oder als für ihn geeignet dargestellt wird und nicht ausschließlich über Informationsverbreitungskanäle oder für die Öffentlichkeit bekannt gegeben wird (Anlageberatung),1b.\nder Betrieb eines multilateralen Systems, das die Interessen einer Vielzahl von Personen am Kauf und Verkauf von Finanzinstrumenten innerhalb des Systems und nach festgelegten Bestimmungen in einer Weise zusammenbringt, die zu einem Vertrag über den Kauf dieser Finanzinstrumente führt (Betrieb eines multilateralen Handelssystems),1c.\ndas Platzieren von Finanzinstrumenten ohne feste Übernahmeverpflichtung (Platzierungsgeschäft),1d.\nder Betrieb eines multilateralen Systems, bei dem es sich nicht um einen organisierten Markt oder ein multilaterales Handelssystem handelt und das die Interessen einer Vielzahl Dritter am Kauf und Verkauf von Schuldverschreibungen, strukturierten Finanzprodukten, Emissionszertifikaten oder Derivaten innerhalb des Systems auf eine Weise zusammenführt, die zu einem Vertrag über den Kauf dieser Finanzinstrumente führt (Betrieb eines organisierten Handelssystems),2.\ndie Anschaffung und die Veräußerung von Finanzinstrumenten im fremden Namen für fremde Rechnung (Abschlußvermittlung),3.\ndie Verwaltung einzelner in Finanzinstrumenten angelegter Vermögen für andere mit Entscheidungsspielraum (Finanzportfolioverwaltung),4.\nder Eigenhandel durch das a)\nkontinuierliche Anbieten des An- und Verkaufs von Finanzinstrumenten zu selbst gestellten Preisen für eigene Rechnung unter Einsatz des eigenen Kapitals,b)\nhäufige organisierte und systematische Betreiben von Handel mit Aktien, Aktienzertifikaten, börsengehandelten Fonds, Zertifikaten und anderen vergleichbaren Finanzinstrumenten für eigene Rechnung außerhalb eines organisierten Marktes oder eines multilateralen oder organisierten Handelssystems, wenn Kundenaufträge außerhalb eines geregelten Marktes oder eines multilateralen oder organisierten Handelssystems ausgeführt werden, ohne dass ein multilaterales Handelssystem betrieben wird (systematische Internalisierung),c)\nAnschaffen oder Veräußern von Finanzinstrumenten für eigene Rechnung als Dienstleistung für andere oderd)\nKaufen oder Verkaufen von Finanzinstrumenten für eigene Rechnung als unmittelbarer oder mittelbarer Teilnehmer eines inländischen organisierten Marktes oder eines multilateralen oder organisierten Handelssystems mittels einer hochfrequenten algorithmischen Handelstechnik, die gekennzeichnet ist durch aa)\neine Infrastruktur zur Minimierung von Netzwerklatenzen und anderen Verzögerungen bei der Orderübertragung (Latenzen), die mindestens eine der folgenden Vorrichtungen für die Eingabe algorithmischer Aufträge aufweist: Kollokation, Proximity Hosting oder direkter elektronischer Hochgeschwindigkeitszugang,bb)\ndie Fähigkeit des Systems, einen Auftrag ohne menschliche Intervention im Sinne des Artikels 18 der Delegierten Verordnung (EU) 2017/565 der Kommission vom 25. April 2016 zur Ergänzung der Richtlinie 2014/65/EU des Europäischen Parlaments und des Rates in Bezug auf die organisatorischen Anforderungen an Wertpapierfirmen und die Bedingungen für die Ausübung ihrer Tätigkeit sowie in Bezug auf die Definition bestimmter Begriffe für die Zwecke der genannten Richtlinie (ABl. L 87 vom 31.3.2017, S. 1) in der jeweils geltenden Fassung, einzuleiten, zu erzeugen, weiterzuleiten oder auszuführen undcc)\nein hohes untertägiges Mitteilungsaufkommen im Sinne des Artikels 19 der Delegierten Verordnung (EU) 2017/565 in Form von Aufträgen, Kursangaben oder Stornierungenauch ohne dass eine Dienstleistung für andere vorliegt (Hochfrequenzhandel),5.\ndie Vermittlung von Einlagengeschäften mit Unternehmen mit Sitz außerhalb des Europäischen Wirtschaftsraums (Drittstaateneinlagenvermittlung),6.\ndas qualifizierte Kryptoverwahrgeschäft durch a)\ndie Verwahrung und Verwaltung kryptografischer Instrumente für andere oderb)\ndie Sicherung privater kryptografischer Schlüssel für andere, die dazu dienen, kryptografische Instrumente oder Kryptowertpapiere, Kryptofondsanteile oder in- und ausländische Wertpapiere, die unter Verwendung der Distributed-Ledger-Technologie oder einer ähnlichen Technologie übertragen und gespeichert werden können, zu speichern oder darüber zu verfügen,7.\nder Handel mit Sorten (Sortengeschäft),8.\ndie Führung eines Kryptowertpapierregisters nach § 16 des Gesetzes über elektronische Wertpapiere (Kryptowertpapierregisterführung),9.\nder laufende Ankauf von Forderungen auf der Grundlage von Rahmenverträgen mit oder ohne Rückgriff (Factoring),10.\nder Abschluss von Finanzierungsleasingverträgen als Leasinggeber einschließlich Verträgen, die die Finanzierung wesentlicher Teile der Wertschöpfungskette gewährleisten, sowie die Verwaltung von Objektgesellschaften im Sinne des § 2 Absatz 6 Satz 1 Nummer 17 außerhalb der Verwaltung eines Investmentvermögens im Sinne des § 1 Absatz 1 des Kapitalanlagegesetzbuchs (Finanzierungsleasing),11.\ndie Anschaffung und die Veräußerung von Finanzinstrumenten außerhalb der Verwaltung eines Investmentvermögens im Sinne des § 1 Absatz 1 des Kapitalanlagegesetzbuchs für eine Gemeinschaft von Anlegern, die natürliche Personen sind, mit Entscheidungsspielraum bei der Auswahl der Finanzinstrumente, sofern dies ein Schwerpunkt des angebotenen Produktes ist und zu dem Zweck erfolgt, dass diese Anleger an der Wertentwicklung der erworbenen Finanzinstrumente teilnehmen (Anlageverwaltung),12.\ndie Verwahrung und die Verwaltung von Wertpapieren ausschließlich für alternative Investmentfonds (AIF) im Sinne des § 1 Absatz 3 des Kapitalanlagegesetzbuchs (eingeschränktes Verwahrgeschäft).Die Anschaffung und die Veräußerung von Finanzinstrumenten für eigene Rechnung, die nicht Eigenhandel im Sinne des § 1 Absatz 1a Satz 2 Nummer 4 ist (Eigengeschäft), gilt als Finanzdienstleistung, wenn das Eigengeschäft von einem Unternehmen betrieben wird, das 1.\ndieses Geschäft, ohne bereits aus anderem Grunde Institut oder Wertpapierinstitut zu sein, gewerbsmäßig oder in einem Umfang betreibt, der einen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert, und2.\neiner Instituts-, einer Finanzholding- oder gemischten Finanzholding-Gruppe oder einem Finanzkonglomerat angehört, der oder dem ein CRR-Kreditinstitut angehört.Ein Unternehmen, das als Finanzdienstleistung geltendes Eigengeschäft nach Satz 3 betreibt, gilt als Finanzdienstleistungsinstitut. Die Sätze 3 und 4 gelten nicht für Abwicklungsanstalten nach § 8a Absatz 1 Satz 1 des Stabilisierungsfondsgesetzes. Die Voraussetzungen der systematischen Internalisierung nach Nummer 4 Buchstabe b sind auch dann erfüllt, wenn ein Unternehmen sich freiwillig den für die systematische Internalisierung geltenden Regelungen unterworfen und eine Erlaubnis zum Betreiben der systematischen Internalisierung bei der Bundesanstalt beantragt hat. Dies gilt auch für die systematische Internalisierung von Schuldverschreibungen, strukturierten Finanzprodukten und Emissionszertifikaten sowie von den in Artikel 8a Absatz 2 Satz 1 der Verordnung (EU) Nr. 600/2014 genannten Derivaten. Kryptografische Instrumente im Sinne dieses Gesetzes sind digitale Darstellungen eines Wertes, der von keiner Zentralbank oder öffentlichen Stelle emittiert wurde oder garantiert wird und nicht den gesetzlichen Status einer Währung oder von Geld besitzt, aber von natürlichen oder juristischen Personen aufgrund einer Vereinbarung oder tatsächlichen Übung als Tausch- oder Zahlungsmittel akzeptiert wird oder Anlagezwecken dient und der auf elektronischem Wege übertragen, gespeichert und gehandelt werden kann. Keine kryptografischen Instrumente im Sinne dieses Gesetzes sind 1.\nE-Geld im Sinne des § 1 Absatz 2 Satz 3 des Zahlungsdiensteaufsichtsgesetzes,2.\nmonetäre Werte, die die Vorgaben nach § 2 Absatz 1 Nummer 10 des Zahlungsdiensteaufsichtsgesetzes erfüllen oder nur für Zahlungsvorgänge im Sinne des § 2 Absatz 1 Nummer 11 des Zahlungsdiensteaufsichtsgesetzes eingesetzt werden,3.\nKryptowerte im Sinne des Artikels 3 Absatz 1 Nummer 5 der Verordnung (EU) 2023/1114 des Europäischen Parlaments und des Rates vom 31. Mai 2023 über Märkte für Kryptowerte und zur Änderung der Verordnungen (EU) Nr. 1093/2010 und (EU) Nr. 1095/2010 sowie der Richtlinien 2013/36/EU und (EU) 2019/1937 (ABl. L 150 vom 9.6.2023, S. 40), die durch die Verordnung (EU) 2023/2869 (ABl. L, 2023/2869, 20.12.2023) geändert worden ist, im Anwendungsbereich der Verordnung (EU) 2023/1114 und4.\nWertpapiere im Sinne des Depotgesetzes."
+   },
+   {
+    "nr": "1b",
+    "text": "Institute im Sinne dieses Gesetzes sind Kreditinstitute und Finanzdienstleistungsinstitute."
+   },
+   {
+    "nr": "1c",
+    "text": "Große Unternehmen im Sinne dieses Gesetzes sind große Institute und große Tochterunternehmen sowie nach § 2f Absatz 1 zugelassene Mutterfinanzholding-Gesellschaften und gemischte Mutterfinanzholding-Gesellschaften, die ein großes Institut in ihrer Gruppe haben."
+   },
+   {
+    "nr": "2",
+    "text": "Geschäftsleiter im Sinne dieses Gesetzes sind diejenigen natürlichen Personen, die nach Gesetz, Satzung oder Gesellschaftsvertrag zur Führung der Geschäfte und zur Vertretung eines Instituts oder eines Unternehmens in der Rechtsform einer juristischen Person oder einer Personenhandelsgesellschaft berufen sind, sowie diejenigen natürlichen Personen, die die Geschäfte tatsächlich führen."
+   },
+   {
+    "nr": "2a",
+    "text": "Interne Kontrollfunktionen im Sinne dieses Gesetzes sind die Risikocontrolling-Funktion, die Compliance-Funktion und die Interne Revision."
+   },
+   {
+    "nr": "2b",
+    "text": "Inhaber von Schlüsselfunktionen im Sinne dieses Gesetzes sind Personen, die einen wesentlichen Einfluss auf die Leitung von Instituten oder von Finanzholding-Gesellschaften oder gemischten Finanzholding-Gesellschaften haben, die nicht von der Zulassung nach § 2f Absatz 4 befreit sind, jedoch weder Geschäftsleiter noch Mitglieder des Verwaltungs- oder Aufsichtsorgans sind."
+   },
+   {
+    "nr": "2c",
+    "text": "Leiter der internen Kontrollfunktionen im Sinne dieses Gesetzes sind Personen, die auf der höchsten Hierarchieebene mit Ausnahme der Geschäftsleiter für die tatsächliche Leitung des Tagesgeschäfts der internen Kontrollfunktionen des Instituts verantwortlich sind."
+   },
+   {
+    "nr": "2d",
+    "text": "Inhaber besonderer Schlüsselfunktionen im Sinne dieses Gesetzes sind Inhaber von Schlüsselfunktionen, die besondere Funktionen wahrnehmen. Hierzu zählen die Leiter der internen Kontrollfunktionen sowie der Leiter Finanzen, soweit sie nicht Geschäftsleiter sind."
+   },
+   {
+    "nr": "3",
+    "text": "Finanzunternehmen sind Unternehmen, die keine Institute und keine Kapitalverwaltungsgesellschaften oder extern verwaltete Investmentgesellschaften sind und deren Haupttätigkeit darin besteht, 1.\nBeteiligungen zu erwerben und zu halten,2.\nGeldforderungen entgeltlich zu erwerben,3.\nLeasing-Objektgesellschaft im Sinne des § 2 Absatz 6 Satz 1 Nummer 17 zu sein,4.\n(weggefallen)5.\nmit Finanzinstrumenten für eigene Rechnung zu handeln,6.\nandere bei der Anlage in Finanzinstrumenten zu beraten,7.\nUnternehmen über die Kapitalstruktur, die industrielle Strategie und die damit verbundenen Fragen zu beraten sowie bei Zusammenschlüssen und Übernahmen von Unternehmen diese zu beraten und ihnen Dienstleistungen anzubieten oder8.\nDarlehen zwischen Kreditinstituten zu vermitteln (Geldmaklergeschäfte).Das Bundesministerium der Finanzen kann nach Anhörung der Deutschen Bundesbank durch Rechtsverordnung, die nicht der Zustimmung des Bundesrates bedarf, weitere Unternehmen als Finanzunternehmen bezeichnen, deren Haupttätigkeit in einer Tätigkeit besteht, um welche die Liste in Anhang I zu der Richtlinie 2013/36/EU in der Fassung vom 27. November 2024 erweitert wird."
+   },
+   {
+    "nr": "3a",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "3b",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "3c",
+    "text": "Ein Institut ist bedeutend, wenn seine Bilanzsumme im Durchschnitt zu den jeweiligen Stichtagen der letzten vier abgeschlossenen Geschäftsjahre 15 Milliarden Euro überschritten hat. Als bedeutende Institute gelten stets 1.\nInstitute, die eine der Bedingungen gemäß Artikel 6 Absatz 4 Unterabsatz 2 der Verordnung (EU) Nr. 1024/2013 des Rates vom 15. Oktober 2013 zur Übertragung besonderer Aufgaben im Zusammenhang mit der Aufsicht über Kreditinstitute auf die Europäische Zentralbank (ABl. L 287 vom 29.10.2013, S. 63; L 218 vom 19.8.2015, S. 82) erfüllen,2.\nInstitute, die als potentiell systemrelevant im Sinne des § 12 eingestuft wurden, und3.\nFinanzhandelsinstitute gemäß § 25f Absatz 1."
+   },
+   {
+    "nr": "3d",
+    "text": "CRR-Kreditinstitute im Sinne dieses Gesetzes sind Kreditinstitute im Sinne des Artikels 4 Absatz 1 Nummer 1 der Verordnung (EU) Nr. 575/2013 in der Fassung vom 17. Juni 2025; ein Unternehmen, das CRR-Kreditinstitut ist, ist auch Kreditinstitut im Sinne dieses Gesetzes. Wertpapierinstitute sind Unternehmen im Sinne des § 2 Absatz 1 des Wertpapierinstitutsgesetzes. E-Geld-Institute sind Unternehmen im Sinne des § 1 Absatz 2 Satz 1 Nummer 1 des Zahlungsdiensteaufsichtsgesetzes."
+   },
+   {
+    "nr": "3e",
+    "text": "Wertpapier- oder Terminbörsen im Sinne dieses Gesetzes sind Wertpapier- oder Terminmärkte, die von den zuständigen staatlichen Stellen geregelt und überwacht werden, regelmäßig stattfinden und für das Publikum unmittelbar oder mittelbar zugänglich sind, einschließlich 1.\nihrer Betreiber, wenn deren Haupttätigkeit im Betreiben von Wertpapier- oder Terminmärkten besteht, und2.\nihrer Systeme zur Sicherung der Erfüllung der Geschäfte an diesen Märkten (Clearingstellen), die von den zuständigen staatlichen Stellen geregelt und überwacht werden."
+   },
+   {
+    "nr": "4",
+    "text": "Herkunftsstaat ist der Staat, in dem die Hauptniederlassung eines Instituts zugelassen ist."
+   },
+   {
+    "nr": "5",
+    "text": "Als Aufsichtsbehörde im Sinne dieses Gesetzes gilt 1.\ndie Europäische Zentralbank, soweit sie in Ausübung ihrer gemäß Artikel 4 Absatz 1 Buchstabe a bis i und Artikel 4 Absatz 2 der Verordnung (EU) Nr. 1024/2013 des Rates vom 15. Oktober 2013 zur Übertragung besonderer Aufgaben im Zusammenhang mit der Aufsicht über Kreditinstitute auf die Europäische Zentralbank (ABl. L 287 vom 29.10.2013, S. 63) übertragenen Aufgaben handelt und diese Aufgaben nicht gemäß Artikel 6 Absatz 6 dieser Verordnung durch die Bundesanstalt für Finanzdienstleistungsaufsicht (Bundesanstalt) wahrgenommen werden,2.\ndie Bundesanstalt, soweit nicht die Europäische Zentralbank nach Nummer 1 als Aufsichtsbehörde im Sinne dieses Gesetzes gilt."
+   },
+   {
+    "nr": "5a",
+    "text": "Der Europäische Wirtschaftsraum im Sinne dieses Gesetzes umfaßt die Mitgliedstaaten der Europäischen Union sowie die anderen Vertragsstaaten des Abkommens über den Europäischen Wirtschaftsraum. Drittstaaten im Sinne dieses Gesetzes sind alle anderen Staaten."
+   },
+   {
+    "nr": "5b",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "6",
+    "text": "Ein Zentralverwahrer im Sinne dieses Gesetzes ist ein Unternehmen im Sinne des Artikels 2 Absatz 1 Nummer 1 der Verordnung (EU) Nr. 909/2014."
+   },
+   {
+    "nr": "7",
+    "text": "Schwesterunternehmen sind Unternehmen, die ein gemeinsames Mutterunternehmen haben."
+   },
+   {
+    "nr": "7a",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "7b",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "7c",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "7d",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "7e",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "7f",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "8",
+    "text": "Ein EU-Einzelinstitut ist ein Institut, das in der Europäischen Union nicht der aufsichtlichen Konsolidierung nach Teil 1 Titel II Kapitel 2 der Verordnung (EU) Nr. 575/2013 unterliegt und kein EU-Mutterunternehmen hat, das einer solchen aufsichtlichen Konsolidierung unterliegt."
+   },
+   {
+    "nr": "9",
+    "text": "Eine bedeutende Beteiligung im Sinne dieses Gesetzes ist eine qualifizierte Beteiligung gemäß Artikel 4 Absatz 1 Nummer 36 der Verordnung (EU) Nr. 575/2013 in der jeweils geltenden Fassung. Für die Berechnung des Anteils der Stimmrechte gelten § 33 Absatz 1 in Verbindung mit einer Rechtsverordnung nach Absatz 5, § 34 Absatz 1 und 2, § 35 Absatz 1 bis 3 in Verbindung mit einer Rechtsverordnung nach Absatz 6 und § 36 des Wertpapierhandelsgesetzes entsprechend. Unberücksichtigt bleiben die Stimmrechte oder Kapitalanteile, die Institute oder Wertpapierinstitute im Rahmen des Emissionsgeschäfts nach Absatz 1 Satz 2 Nummer 10 oder nach § 2 Absatz 2 Nummer 2 des Wertpapierinstitutsgesetzes halten, vorausgesetzt, diese Rechte werden nicht ausgeübt oder anderweitig benutzt, um in die Geschäftsführung des Emittenten einzugreifen, und sie werden innerhalb eines Jahres nach dem Zeitpunkt des Erwerbs veräußert."
+   },
+   {
+    "nr": "9a",
+    "text": "Eine wesentliche Übertragung im Sinne dieses Gesetzes ist eine Übertragung von Vermögenswerten oder Verbindlichkeiten durch Veräußerung oder eine andere Art von Geschäft, wenn sie mindestens 10 Prozent der gesamten Vermögenswerte oder Verbindlichkeiten des Unternehmens ausmacht, es sei denn, die geplante Übertragung findet zwischen Unternehmen derselben Gruppe statt. In diesem Fall gilt die Übertragung für ein Unternehmen als wesentlich, wenn sie mindestens 15 Prozent der gesamten Vermögenswerte oder Verbindlichkeiten des Unternehmens ausmacht. Bei der Berechnung der Prozentsätze werden nicht berücksichtigt: 1.\nÜbertragungen notleidender Vermögenswerte,2.\nÜbertragungen von Vermögenswerten, die zur Aufnahme in einen Deckungspool im Sinne von Artikel 3 Nummer 3 der Richtlinie (EU) 2019/2162 in der Fassung vom 13. Dezember 2023 bestimmt sind,3.\nÜbertragungen von Vermögenswerten, die zur Verbriefung bestimmt sind, oder4.\nÜbertragungen von Vermögenswerten oder Verbindlichkeiten im Zusammenhang mit der Anwendung der in Titel IV der Richtlinie 2014/59/EU in der Fassung vom 11. April 2024 vorgesehenen Abwicklungsinstrumente, -befugnisse und -mechanismen.Für Mutterfinanzholding-Gesellschaften und gemischte Mutterfinanzholding-Gesellschaften gelten die Prozentsätze auf konsolidierter Basis."
+   },
+   {
+    "nr": "9b",
+    "text": "Eine wesentliche Beteiligung im Sinne dieses Gesetzes ist eine Beteiligung an einem anderen Unternehmen, wenn sie 15 Prozent oder mehr der eigenen anrechenbaren Eigenmittel entspricht."
+   },
+   {
+    "nr": "9c",
+    "text": "Eine Verschmelzung im Sinne dieses Gesetzes ist ein Vorgang, bei dem 1.\neine oder mehrere Gesellschaften zum Zeitpunkt ihrer Auflösung ohne Abwicklung ihr Aktiv- und Passivvermögen vollständig oder teilweise auf eine bereits bestehende Gesellschaft, die übernehmende Gesellschaft, übertragen, und zwar gegen Gewährung von Aktien oder sonstigen Anteilen am Gesellschaftskapital der übernehmenden Gesellschaft an ihre eigenen Gesellschafter und gegebenenfalls Gewährung einer baren Zuzahlung, die 10 Prozent des Nennwerts oder, bei Fehlen eines solchen, des rechnerischen Werts dieser Aktien oder sonstigen Anteile nicht überschreiten darf,2.\neine oder mehrere Gesellschaften zum Zeitpunkt ihrer Auflösung ohne Abwicklung ihr Aktiv- und Passivvermögen vollständig oder teilweise auf eine bereits bestehende Gesellschaft, die übernehmende Gesellschaft, übertragen, ohne dass die übernehmende Gesellschaft neue Anteile ausgibt, sofern eine Person unmittelbar oder mittelbar alle Aktien oder sonstigen Anteile an den sich verschmelzenden Gesellschaften besitzt oder die Aktien und sonstigen Anteile der Gesellschafter der sich verschmelzenden Gesellschaften bei allen sich verschmelzenden Gesellschaften dasselbe Verhältnis haben,3.\nmehrere Gesellschaften zum Zeitpunkt ihrer Auflösung ohne Abwicklung ihr Aktiv- und Passivvermögen vollständig oder teilweise auf eine Gesellschaft übertragen, die sie gegen Gewährung von Aktien oder sonstigen Anteilen am Gesellschaftskapital der neuen Gesellschaft an ihre eigenen Gesellschafter und gegebenenfalls Gewährung einer baren Zuzahlung gründen, die 10 Prozent des Nennwerts oder, bei Fehlen eines solchen, des rechnerischen Werts dieser Aktien oder sonstigen Anteile nicht überschreiten darf, oder4.\neine Gesellschaft zum Zeitpunkt ihrer Auflösung ohne Abwicklung ihr Aktiv- und Passivvermögen vollständig oder teilweise auf die Gesellschaft überträgt, die sämtliche Aktien oder sonstigen Anteile an ihrem Gesellschaftskapital besitzt."
+   },
+   {
+    "nr": "9d",
+    "text": "Eine Spaltung im Sinne dieses Gesetzes ist ein Vorgang, bei dem 1.\neine Gesellschaft nach Auflösung ohne Abwicklung ihr gesamtes Aktiv- und Passivvermögen auf mehrere Gesellschaften überträgt, und zwar gegen Gewährung von Aktien oder sonstigen Anteilen der begünstigten Gesellschaften an die Gesellschafter der aufgespaltenen Gesellschaft und gegebenenfalls Gewährung einer baren Zuzahlung, die 10 Prozent des Nennbetrags oder, bei Fehlen eines solchen, des rechnerischen Werts der gewährten Aktien oder sonstigen Anteile nicht überschreiten darf,2.\neine Gesellschaft nach Auflösung ohne Abwicklung ihr gesamtes Aktiv- und Passivvermögen auf mehrere neu gegründete Gesellschaften überträgt, und zwar gegen Gewährung von Aktien oder sonstigen Anteilen der begünstigten Gesellschaften an die Gesellschafter der aufgespaltenen Gesellschaft und gegebenenfalls Gewährung einer baren Zuzahlung, die 10 Prozent des Nennbetrags oder, bei Fehlen eines solchen, des rechnerischen Werts der gewährten Aktien oder sonstigen Anteile nicht überschreiten darf,3.\neine Kombination der unter den Nummern 1 und 2 beschriebenen Vorgänge vorliegt,4.\neine abspaltende Gesellschaft einen Teil ihres Aktiv- und Passivvermögens auf eine oder mehrere begünstigte Gesellschaften überträgt, und zwar gegen Gewährung von Aktien oder sonstigen Anteilen der begünstigten Gesellschaften, der gespaltenen Gesellschaft oder sowohl der begünstigten Gesellschaften als auch der gespaltenen Gesellschaft an die Gesellschafter der abspaltenden Gesellschaft und gegebenenfalls Gewährung einer baren Zuzahlung, die 10 Prozent des Nennbetrags oder, bei Fehlen eines solchen, des rechnerischen Werts der gewährten Aktien oder sonstigen Anteile nicht überschreiten darf, oder5.\neine abspaltende Gesellschaft einen Teil ihres Aktiv- und Passivvermögens auf eine oder mehrere begünstigte Gesellschaften überträgt, und zwar gegen Gewährung von Aktien oder sonstigen Anteilen der begünstigten Gesellschaften an die abspaltende Gesellschaft."
+   },
+   {
+    "nr": "10",
+    "text": "Auslagerungsunternehmen sind Unternehmen, auf die ein Institut oder ein übergeordnetes Unternehmen Aktivitäten und Prozesse zur Durchführung von Bankgeschäften, Finanzdienstleistungen oder sonstigen institutstypischen Dienstleistungen ausgelagert hat, sowie deren Subunternehmen bei Weiterverlagerungen von Aktivitäten und Prozessen, die für die Durchführung von Bankgeschäften, Finanzdienstleistungen oder sonstigen institutstypischen Dienstleistungen wesentlich sind."
+   },
+   {
+    "nr": "11",
+    "text": "Finanzinstrumente im Sinne der Absätze 1 bis 3 und 17 sowie im Sinne des § 2 Absatz 1 und 6 sind 1.\nAktien und andere Anteile an in- oder ausländischen juristischen Personen, rechtsfähigen Personengesellschaften und sonstigen Unternehmen, soweit sie Aktien vergleichbar sind, sowie Hinterlegungsscheine, die Aktien oder Aktien vergleichbare Anteile vertreten,2.\nVermögensanlagen im Sinne des § 1 Absatz 2 des Vermögensanlagengesetzes mit Ausnahme von Anteilen an einer Genossenschaft im Sinne des § 1 des Genossenschaftsgesetzes,3.\nSchuldtitel, insbesondere Genussscheine, Inhaberschuldverschreibungen, Orderschuldverschreibungen und diesen Schuldtiteln vergleichbare Rechte, die ihrer Art nach auf den Kapitalmärkten handelbar sind, mit Ausnahme von Zahlungsinstrumenten, sowie Hinterlegungsscheine, die diese Schuldtitel vertreten,4.\nsonstige Rechte, die zum Erwerb oder zur Veräußerung von Rechten nach den Nummern 1 und 3 berechtigen oder zu einer Barzahlung führen, die in Abhängigkeit von solchen Rechten, von Währungen, Zinssätzen oder anderen Erträgen, von Waren, Indices oder Messgrößen bestimmt wird,5.\nAnteile an Investmentvermögen im Sinne des § 1 Absatz 1 des Kapitalanlagegesetzbuchs,6.\nGeldmarktinstrumente,7.\nDevisen oder Rechnungseinheiten,8.\nDerivate,9.\nBerechtigungen nach § 3 Nummer 3 des Treibhausgas-Emissionshandelsgesetzes, Emissionsreduktionseinheiten nach § 2 Nummer 20 des Projekt- Mechanismen-Gesetzes und zertifizierte Emissionsreduktionen nach § 2 Nummer 21 des Projekt-Mechanismen-Gesetzes, soweit diese jeweils im Emissionshandelsregister gehalten werden dürfen (Emissionszertifikate),10.\n(weggefallen)11.\nfür Schwarmfinanzierungszwecke nach Artikel 2 Absatz 1 Buchstabe n der Verordnung (EU) 2020/1503 des Europäischen Parlaments und des Rates vom 7. Oktober 2020 über Europäische Schwarmfinanzierungsdienstleister für Unternehmen und zur Änderung der Verordnung (EU) 2017/1129 und der Richtlinie (EU) 2019/1937 (ABl. L 347 vom 20.10.2020, S. 1), in der jeweils geltenden Fassung, zugelassene Instrumente (Schwarmfinanzierungsinstrumente).Hinterlegungsscheine im Sinne dieses Gesetzes sind Wertpapiere, die auf dem Kapitalmarkt handelbar sind, ein Eigentumsrecht an Wertpapieren von Emittenten mit Sitz im Ausland verbriefen, zum Handel auf einem organisierten Markt zugelassen sind und unabhängig von den Wertpapieren des jeweiligen gebietsfremden Emittenten gehandelt werden können. Geldmarktinstrumente sind Instrumente im Sinne des Artikels 11 der Delegierten Verordnung (EU) 2017/565 mit Ausnahme von Zahlungsinstrumenten. Kryptowerte sind solche im Sinne des Artikels 3 Absatz 1 Nummer 5 der Verordnung (EU) 2023/1114. Keine Kryptowerte im Sinne dieses Gesetzes sind solche nach Artikel 4 Absatz 3 Buchstabe c der Verordnung (EU) 2023/1114. Derivate sind 1.\nals Kauf, Tausch oder anderweitig ausgestaltete Festgeschäfte oder Optionsgeschäfte, die zeitlich verzögert zu erfüllen sind und deren Wert sich unmittelbar oder mittelbar vom Preis oder Maß eines Basiswertes ableitet (Termingeschäfte) mit Bezug auf die folgenden Basiswerte:a)\nWertpapiere oder Geldmarktinstrumente,b)\nDevisen, soweit das Geschäft nicht die Voraussetzungen des Artikels 10 der Delegierten Verordnung (EU) 2017/565 erfüllt, Rechnungseinheiten oder Kryptowerte,c)\nZinssätze oder andere Erträge,d)\nIndices der Basiswerte des Buchstaben a, b, c oder f andere Finanzindices oder Finanzmessgrößen,e)\nDerivate oderf)\nEmissionszertifikate;2.\nTermingeschäfte mit Bezug auf Waren, Frachtsätze, Klima- oder andere physikalische Variablen, Inflationsraten oder andere volkswirtschaftliche Variablen oder sonstige Vermögenswerte, Indices oder Messwerte als Basiswerte, sofern siea)\ndurch Barausgleich zu erfüllen sind oder einer Vertragspartei das Recht geben, einen Barausgleich zu verlangen, ohne dass dieses Recht durch Ausfall oder ein anderes Beendigungsereignis begründet ist,b)\nauf einem organisierten Markt oder in einem multilateralen oder organisierten Handelssystem geschlossen werden, soweit es sich nicht um über ein organisiertes Handelssystem gehandelte Energiegroßhandelsprodukte handelt, die effektiv geliefert werden müssen, oderc)\ndie Merkmale anderer Derivatekontrakte im Sinne des Artikels 7 der Delegierten Verordnung (EU) 2017/565 aufweisen und nichtkommerziellen Zwecken dienen,und sofern sie keine Kassageschäfte im Sinne des Artikels 7 der Delegierten Verordnung (EU) 2017/565 sind;3.\nfinanzielle Differenzgeschäfte;4.\nals Kauf, Tausch oder anderweitig ausgestaltete Festgeschäfte oder Optionsgeschäfte, die zeitlich verzögert zu erfüllen sind und dem Transfer von Kreditrisiken dienen (Kreditderivate);5.\nTermingeschäfte mit Bezug auf die in Artikel 8 der Delegierten Verordnung (EU) 2017/565 genannten Basiswerte, sofern sie die Bedingungen der Nummer 2 erfüllen."
+   },
+   {
+    "nr": "12",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "13",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "14",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "15",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "16",
+    "text": "Ein System im Sinne von § 24b ist eine schriftliche Vereinbarung nach Artikel 2 Buchstabe a der Richtlinie 98/26/EG in der Fassung vom 13. März 2024 einschließlich der Vereinbarung zwischen einem Teilnehmer und einem indirekt teilnehmenden Kreditinstitut, die von der Deutschen Bundesbank oder der zuständigen Stelle eines anderen Mitgliedstaats oder Vertragsstaats des Europäischen Wirtschaftsraums der Europäischen Wertpapier- und Marktaufsichtsbehörde gemeldet wurde. Systeme aus Drittstaaten stehen den in Satz 1 genannten Systemen gleich, sofern sie im Wesentlichen den in Artikel 2 Buchstabe a der Richtlinie 98/26/EG angeführten Voraussetzungen entsprechen. System im Sinne des Satzes 1 ist auch ein System, dessen Betreiber eine Vereinbarung mit dem Betreiber eines anderen Systems oder den Betreibern anderer Systeme geschlossen hat, die eine Ausführung von Zahlungs- oder Übertragungsaufträgen zwischen den betroffenen Systemen zum Gegenstand hat (interoperables System); auch die anderen an der Vereinbarung beteiligten Systeme sind interoperable Systeme."
+   },
+   {
+    "nr": "16a",
+    "text": "Systembetreiber im Sinne dieses Gesetzes ist derjenige, der für den Betrieb des Systems rechtlich verantwortlich ist."
+   },
+   {
+    "nr": "16b",
+    "text": "Der Geschäftstag eines Systems umfasst Tag- und Nachtabrechnungen und beinhaltet alle Ereignisse innerhalb des üblichen Geschäftszyklus eines Systems."
+   },
+   {
+    "nr": "16c",
+    "text": "Teilnehmer eines Systems im Sinne dieses Gesetzes sind die zur Teilnahme an diesem System berechtigten zentralen Gegenparteien, Systembetreiber, Clearingmitglieder einer zentralen Gegenpartei mit Zulassung gemäß Artikel 17 der Verordnung (EU) Nr. 648/2012 und Verrechnungsstellen, Clearingstellen und Institute im Sinne von Artikel 2 Buchstabe b, d oder e der Richtlinie 98/26/EG."
+   },
+   {
+    "nr": "17",
+    "text": "Finanzsicherheiten im Sinne dieses Gesetzes sind Barguthaben, Geldbeträge, Wertpapiere, Geldmarktinstrumente sowie Kreditforderungen im Sinne des Artikels 2 Absatz 1 Buchstabe o der Richtlinie 2002/47/EG des Europäischen Parlaments und des Rates vom 6. Juni 2002 über Finanzsicherheiten (ABl. L 168 vom 27.6.2002, S. 43), die durch die Richtlinie 2009/44/EG (ABl. L 146 vom 10.6.2009, S. 37) geändert worden ist, und Geldforderungen aus einer Vereinbarung, auf Grund derer ein Versicherungsunternehmen im Sinne des § 1 Absatz 1 des Versicherungsaufsichtsgesetzes einen Kredit in Form eines Darlehens gewährt hat, jeweils einschließlich jeglicher damit in Zusammenhang stehender Rechte oder Ansprüche, die als Sicherheit in Form eines beschränkten dinglichen Sicherungsrechts oder im Wege der Überweisung oder Vollrechtsübertragung auf Grund einer Vereinbarung zwischen einem Sicherungsnehmer und einem Sicherungsgeber, die einer der in Artikel 1 Abs. 2 Buchstabe a bis e der Richtlinie 2002/47/EG, die durch die Richtlinie 2009/44/EG geändert worden ist, aufgeführten Kategorien angehören, bereitgestellt werden; bei von Versicherungsunternehmen gewährten Kreditforderungen gilt dies nur, wenn der Sicherungsgeber seinen Sitz im Inland hat. Gehört der Sicherungsgeber zu den in Artikel 1 Abs. 2 Buchstabe e der Richtlinie 2002/47/EG genannten Personen oder Gesellschaften, so liegt eine Finanzsicherheit nur vor, wenn die Sicherheit der Besicherung von Verbindlichkeiten aus Verträgen oder aus der Vermittlung von Verträgen über a)\ndie Anschaffung und die Veräußerung von Finanzinstrumenten,b)\nPensions-, Darlehens- sowie vergleichbare Geschäfte auf Finanzinstrumente oderc)\nDarlehen zur Finanzierung des Erwerbs von Finanzinstrumentendient. Gehört der Sicherungsgeber zu den in Artikel 1 Abs. 2 Buchstabe e der Richtlinie 2002/47/EG genannten Personen oder Gesellschaften, so sind eigene Anteile des Sicherungsgebers oder Anteile an verbundenen Unternehmen im Sinne von § 290 Abs. 2 des Handelsgesetzbuches keine Finanzsicherheiten; maßgebend ist der Zeitpunkt der Bestellung der Sicherheit. Sicherungsgeber aus Drittstaaten stehen den in Satz 1 genannten Sicherungsgebern gleich, sofern sie im Wesentlichen den in Artikel 1 Abs. 2 Buchstabe a bis e aufgeführten Körperschaften, Finanzinstituten und Einrichtungen entsprechen."
+   },
+   {
+    "nr": "18",
+    "text": "Branchenvorschriften im Sinne dieses Gesetzes sind die Rechtsvorschriften der Europäischen Union im Bereich der Finanzaufsicht, insbesondere die Richtlinien 73/239/EWG, 98/78/EG, 2004/39/EG, 2006/48/EG, 2006/49/EG und 2009/65/EG sowie Anhang V Teil A der Richtlinie 2002/83/EG, die darauf beruhenden inländischen Gesetze, insbesondere dieses Gesetz, das Versicherungsaufsichtsgesetz, das Wertpapierhandelsgesetz, das Kapitalanlagegesetzbuch, das Pfandbriefgesetz, das Gesetz über Bausparkassen, das Geldwäschegesetz einschließlich der dazu ergangenen Rechtsverordnungen sowie der sonstigen im Bereich der Finanzaufsicht erlassenen Rechts- und Verwaltungsvorschriften."
+   },
+   {
+    "nr": "19",
+    "text": "Finanzbranche im Sinne dieses Gesetzes sind folgende Branchen: 1.\ndie Banken- und Wertpapierdienstleistungsbranche; dieser gehören Kreditinstitute im Sinne des Absatzes 1, Finanzdienstleistungsinstitute im Sinne des Absatzes 1a, Wertpapierinstitute im Sinne des Absatzes 3d Satz 2, Kapitalverwaltungsgesellschaften im Sinne des § 17 des Kapitalanlagegesetzbuchs, extern verwaltete Investmentgesellschaften im Sinne des § 1 Absatz 13 des Kapitalanlagegesetzbuchs, Finanzunternehmen im Sinne des Absatzes 3, Anbieter von Nebendienstleistungen oder entsprechende Unternehmen mit Sitz im Ausland sowie E-Geld-Institute im Sinne des § 1 Absatz 2 Satz 1 Nummer 1 des Zahlungsdiensteaufsichtsgesetzes sowie Zahlungsinstitute im Sinne des § 1 Absatz 1 Satz 1 Nummer 1 des Zahlungsdiensteaufsichtsgesetzes an und Institute im Sinne des § 2 Absatz 4 des Kryptomärkteaufsichtsgesetzes;2.\ndie Versicherungsbranche; dieser gehören Erst- und Rückversicherungsunternehmen im Sinne des § 7 Nummer 33 des Versicherungsaufsichtsgesetzes, Versicherungs-Holdinggesellschaften im Sinne des § 7 Nummer 31 des Versicherungsaufsichtsgesetzes oder entsprechende Unternehmen mit Sitz im Ausland an; zu den Versicherungsunternehmen im Sinne des ersten Halbsatzes gehören weder die Sterbekassen noch die in § 1 Absatz 4 und § 3 des Versicherungsaufsichtsgesetzes genannten Unternehmen und Einrichtungen."
+   },
+   {
+    "nr": "20",
+    "text": "Finanzkonglomerat ist eine Gruppe oder Untergruppe von Unternehmen im Sinne des § 1 Absatz 2 des Finanzkonglomerate-Aufsichtsgesetzes."
+   },
+   {
+    "nr": "21",
+    "text": "Risikoträger sind Mitarbeiter, deren berufliche Tätigkeit sich wesentlich auf das Risikoprofil eines Instituts auswirkt. Als Risikoträger gelten zudem die Geschäftsleiter nach Absatz 2 sowie die Mitglieder des Verwaltungs- oder Aufsichtsorgans im Sinne des § 25d."
+   },
+   {
+    "nr": "22",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "23",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "24",
+    "text": "Refinanzierungsunternehmen sind inländische Unternehmen, die Gegenstände oder Ansprüche auf deren Übertragung aus ihrem Geschäftsbetrieb an folgende Unternehmen zum Zwecke der eigenen Refinanzierung oder der Refinanzierung des Übertragungsberechtigten veräußern oder für diese treuhänderisch verwalten: 1.\nZweckgesellschaften,2.\nRefinanzierungsmittler,3.\nKreditinstitute mit Sitz in einem Staat des Europäischen Wirtschaftsraums,4.\nVersicherungsunternehmen mit Sitz in einem Staat des Europäischen Wirtschaftsraums,5.\nPensionsfonds oder Pensionskassen im Sinne des Gesetzes zur Verbesserung der betrieblichen Altersversorgung (Betriebsrentengesetz) oder6.\neine in § 2 Absatz 1 Nummer 1, 2 oder 3a genannte Einrichtung.Unschädlich ist, wenn die Refinanzierungsunternehmen daneben wirtschaftliche Risiken weitergeben, ohne dass damit ein Rechtsübergang einhergeht."
+   },
+   {
+    "nr": "25",
+    "text": "Refinanzierungsmittler sind inländische Kreditinstitute, die von Refinanzierungsunternehmen oder anderen Refinanzierungsmittlern Gegenstände aus dem Geschäftsbetrieb eines Refinanzierungsunternehmens oder Ansprüche auf deren Übertragung erwerben, um diese an Zweckgesellschaften oder Refinanzierungsmittler zu veräußern; unschädlich ist, wenn sie daneben wirtschaftliche Risiken weitergeben, ohne dass damit ein Rechtsübergang einhergeht."
+   },
+   {
+    "nr": "26",
+    "text": "Zweckgesellschaften sind Unternehmen, deren wesentlicher Zweck darin besteht, durch Emission von Finanzinstrumenten oder auf sonstige Weise Gelder aufzunehmen oder andere vermögenswerte Vorteile zu erlangen, um von Refinanzierungsunternehmen oder Refinanzierungsmittlern Gegenstände aus dem Geschäftsbetrieb eines Refinanzierungsunternehmens oder Ansprüche auf deren Übertragung zu erwerben; unschädlich ist, wenn sie daneben wirtschaftliche Risiken übernehmen, ohne dass damit ein Rechtsübergang einhergeht."
+   },
+   {
+    "nr": "27",
+    "text": "Interne Ansätze im Sinne dieses Gesetzes sind die auf internen Beurteilungen basierenden Ansätze nach Artikel 143 Absatz 1 der Verordnung (EU) Nr. 575/2013, die auf internen Modellen beruhenden Ansätze nach Artikel 221 der Verordnung (EU) Nr. 575/2013, die auf internen Modellen beruhenden Methoden nach Artikel 283 der Verordnung (EU) Nr. 575/2013, die alternativen auf einem internen Modell beruhenden Ansätze nach Artikel 325az der Verordnung (EU) Nr. 575/2013 und die internen Bemessungsansätze nach Artikel 265 Absatz 2 der Verordnung (EU) Nr. 575/2013."
+   },
+   {
+    "nr": "28",
+    "text": "Hartes Kernkapital im Sinne dieses Gesetzes ist das harte Kernkapital gemäß Artikel 26 der Verordnung (EU) Nr. 575/2013 in der jeweils geltenden Fassung."
+   },
+   {
+    "nr": "29",
+    "text": "Wohnungsunternehmen mit Spareinrichtung im Sinne dieses Gesetzes sind Unternehmen in der Rechtsform der eingetragenen Genossenschaft, 1.\ndie keine CRR-Institute oder Finanzdienstleistungsinstitute sind und keine Beteiligung an einem Institut oder Finanzunternehmen besitzen,2.\nderen Unternehmensgegenstand überwiegend darin besteht, den eigenen Wohnungsbestand zu bewirtschaften,3.\ndie daneben als Bankgeschäft ausschließlich das Einlagengeschäft im Sinne des Absatzes 1 Satz 2 Nummer 1 betreiben, jedoch beschränkt auf a)\ndie Entgegennahme von Spareinlagen,b)\ndie Ausgabe von Namensschuldverschreibungen undc)\ndie Begründung von Bankguthaben mit Zinsansammlung zu Zwecken des § 1 Absatz 1 des Altersvorsorgeverträge-Zertifizierungsgesetzes vom 26. Juni 2001 (BGBl. I S. 1310, 1322) in der jeweils geltenden Fassung, und4.\ndie kein Handelsbuch führen, es sei denn, a)\nder Anteil des Handelsbuchs überschreitet in der Regel nicht 5 Prozent der Gesamtsumme der bilanz- und außerbilanzmäßigen Geschäfte,b)\ndie Gesamtsumme der einzelnen Positionen des Handelsbuchs überschreitet in der Regel nicht den Gegenwert von 15 Millionen Euro undc)\nder Anteil des Handelsbuchs überschreitet zu keiner Zeit 6 Prozent der Gesamtsumme der bilanz- und außerbilanzmäßigen Geschäfte und die Gesamtsumme aller Positionen des Handelsbuchs überschreitet zu keiner Zeit den Gegenwert von 20 Millionen Euro.Spareinlagen im Sinne des Satzes 1 Nummer 3 Buchstabe a sind 1.\nunbefristete Gelder, die a)\ndurch Ausfertigung einer Urkunde, insbesondere eines Sparbuchs, als Spareinlagen gekennzeichnet sind,b)\nnicht für den Zahlungsverkehr bestimmt sind,c)\nnicht von Kapitalgesellschaften, Genossenschaften, wirtschaftlichen Vereinen, Personenhandelsgesellschaften oder von Unternehmen mit Sitz im Ausland mit vergleichbarer Rechtsform angenommen werden, es sei denn, diese Unternehmen dienen gemeinnützigen, mildtätigen oder kirchlichen Zwecken oder bei den von diesen Unternehmen angenommenen Geldern handelt es sich um Sicherheiten gemäß § 551 des Bürgerlichen Gesetzbuchs, undd)\neine Kündigungsfrist von mindestens drei Monaten aufweisen;2.\nEinlagen, deren Sparbedingungen dem Kunden das Recht einräumen, über seine Einlagen mit einer Kündigungsfrist von drei Monaten bis zu einem bestimmten Betrag, der je Sparkonto und Kalendermonat 2 000 Euro nicht überschreiten darf, ohne Kündigung zu verfügen;3.\nGeldbeträge, die auf Grund von Vermögensbildungsgesetzen geleistet werden."
+   },
+   {
+    "nr": "30",
+    "text": "(weggefallen)"
+   },
+   {
+    "nr": "31",
+    "text": "Eine zentrale Gegenpartei ist ein Unternehmen im Sinne des Artikels 2 Nummer 1 der Verordnung (EU) Nr. 648/2012 des Europäischen Parlaments und des Rates vom 4. Juli 2012 über OTC-Derivate, zentrale Gegenparteien und Transaktionsregister (ABl. L 201 vom 27.7.2012, S. 1) in der jeweils geltenden Fassung."
+   },
+   {
+    "nr": "32",
+    "text": "Terrorismusfinanzierung im Sinne dieses Gesetzes ist Terrorismusfinanzierung nach § 1 Absatz 2 des Geldwäschegesetzes."
+   },
+   {
+    "nr": "33",
+    "text": "Systemisches Risiko ist das Risiko einer Störung im Finanzsystem, die schwerwiegende negative Auswirkungen für das Finanzsystem und die Realwirtschaft haben kann."
+   },
+   {
+    "nr": "34",
+    "text": "Modellrisiko ist der mögliche Verlust, den ein Institut als Folge von im Wesentlichen auf der Grundlage von Ergebnissen interner Modelle getroffenen Entscheidungen erleiden kann, die in der Entwicklung, Umsetzung oder Anwendung fehlerhaft sind."
+   },
+   {
+    "nr": "35",
+    "text": "Im Übrigen gelten für die Zwecke dieses Gesetzes die Definitionen aus Artikel 4 Absatz 1 Unterabsatz 1 Nummer 5, 6, 8, 13 bis 18, 20 bis 22, 26, 29 bis 33, 35, 37, 38, 43, 44, 48, 49, 51, 52d bis 52i, 54, 57, 61 bis 63, 66, 67, 73, 74, 82, 86, 94, 146 und 147 der Verordnung (EU) Nr. 575/2013."
+   },
+   {
+    "nr": "36",
+    "text": "Für die Zwecke dieses Gesetzes gilt ein Institut als der Output-Floor-Eigenmitteluntergrenze unterliegend, wenn der nach Artikel 92 Absatz 3 Buchstabe a der Verordnung (EU) Nr. 575/2013 berechnete Gesamtrisikobetrag des Instituts seinen nach Artikel 92 Absatz 4 jener Verordnung berechneten Gesamtrisikobetrag ohne Output-Floor-Eigenmitteluntergrenze überschreitet."
+   }
+  ],
+  "datei": "https://www.gesetze-im-internet.de/kredwg/xml.zip",
+  "hinweis": "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt."
+ },
+ "at_ugb_1": {
+  "quelle": "https://www.ris.bka.gv.at/eli/drgbl/1897/219/P1/NOR40069773",
+  "abgerufen_am": "2026-12-02T11:36:04.399Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "AT",
+  "erlass": "Unternehmensgesetzbuch",
+  "abkuerzung": "UGB",
+  "stand_der_fassung": "2007-01-01",
+  "artikel": "§ 1",
+  "marginalie": "Erstes Buch › Allgemeine Bestimmungen › Erster Abschnitt › Begriffe und Anwendungsbereich › Unternehmer und Unternehmen",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Unternehmer ist, wer ein Unternehmen betreibt."
+   },
+   {
+    "nr": "2",
+    "text": "Ein Unternehmen ist jede auf Dauer angelegte Organisation selbständiger wirtschaftlicher Tätigkeit, mag sie auch nicht auf Gewinn gerichtet sein."
+   },
+   {
+    "nr": "3",
+    "text": "Soweit in der Folge der Begriff des Unternehmers verwendet wird, erfasst er Unternehmerinnen und Unternehmer gleichermaßen."
+   }
+  ],
+  "datei": "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069773/NOR40069773.xml"
+ },
+ "at_dsg_4": {
+  "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/1999/165/A2P4/NOR40212006",
+  "abgerufen_am": "2026-12-02T11:36:05.406Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "AT",
+  "erlass": "Datenschutzgesetz",
+  "abkuerzung": "DSG",
+  "stand_der_fassung": "2020-01-01",
+  "artikel": "Art. 2 § 4",
+  "marginalie": "Artikel 2 › 1. Hauptstück › Durchführung der Datenschutz-Grundverordnung und ergänzende Regelungen › 1. Abschnitt › Allgemeine Bestimmungen › Anwendungsbereich und Durchführungsbestimmung",
+  "absaetze": [
+   {
+    "nr": "1",
+    "text": "Die Bestimmungen der Verordnung (EU) 2016/679 zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten, zum freien Datenverkehr und zur Aufhebung der Richtlinie 95/46/EG (Datenschutz-Grundverordnung), ABl. Nr. L 119 vom 4.5.2016 S. 1, (im Folgenden: DSGVO) und dieses Bundesgesetzes gelten für die ganz oder teilweise automatisierte Verarbeitung personenbezogener Daten natürlicher Personen sowie für die nichtautomatisierte Verarbeitung personenbezogener Daten natürlicher Personen, die in einem Dateisystem gespeichert sind oder gespeichert werden sollen, soweit nicht die spezifischeren Bestimmungen des 3. Hauptstücks dieses Bundesgesetzes vorgehen."
+   },
+   {
+    "nr": "2",
+    "text": "Kann die Berichtigung oder Löschung von automationsunterstützt verarbeiteten personenbezogenen Daten nicht unverzüglich erfolgen, weil diese aus wirtschaftlichen oder technischen Gründen nur zu bestimmten Zeitpunkten vorgenommen werden kann, so ist die Verarbeitung der betreffenden personenbezogenen Daten mit der Wirkung nach Art. 18 Abs. 2 DSGVO bis zu diesem Zeitpunkt einzuschränken."
+   },
+   {
+    "nr": "3",
+    "text": "Die Verarbeitung von personenbezogenen Daten über gerichtlich oder verwaltungsbehördlich strafbare Handlungen oder Unterlassungen, insbesondere auch über den Verdacht der Begehung von Straftaten, sowie über strafrechtliche Verurteilungen oder vorbeugende Maßnahmen ist unter Einhaltung der Vorgaben der DSGVO zulässig, wenn"
+   },
+   {
+    "nr": "4",
+    "text": "Bei einem Angebot von Diensten der Informationsgesellschaft, das einem Kind direkt gemacht wird, ist die Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO zur Verarbeitung der personenbezogenen Daten des Kindes rechtmäßig, wenn das Kind das vierzehnte Lebensjahr vollendet hat."
+   },
+   {
+    "nr": "5",
+    "text": "Das Recht auf Auskunft der betroffenen Person gemäß Art. 15 DSGVO besteht gegenüber einem hoheitlich tätigen Verantwortlichen unbeschadet anderer gesetzlicher Beschränkungen dann nicht, wenn durch die Erteilung dieser Auskunft die Erfüllung einer dem Verantwortlichen gesetzlich übertragenen Aufgabe gefährdet wird."
+   },
+   {
+    "nr": "6",
+    "text": "Das Recht auf Auskunft der betroffenen Person gemäß Art. 15 DSGVO besteht gegenüber einem Verantwortlichen unbeschadet anderer gesetzlicher Beschränkungen in der Regel dann nicht, wenn durch die Erteilung dieser Auskunft ein Geschäfts- oder Betriebsgeheimnis des Verantwortlichen bzw. Dritter gefährdet würde.\n(Anm.: Abs. 7 aufgehoben durch Art. 5 Z 3, BGBl. I Nr. 14/2019)"
+   }
+  ],
+  "datei": "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212006/NOR40212006.xml"
  }
 }

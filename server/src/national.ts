@@ -77,11 +77,31 @@ async function deVerzeichnis(abruf: Abrufer): Promise<string[]> {
   return r.wert;
 }
 
+/** Pfade, deren amtliche Abkürzung in der Teilliste genau «abk» lautet. */
+async function deTeilliste(abruf: Abrufer, abk: string): Promise<string[]> {
+  const buchstabe = abk.trim()[0].toUpperCase().replace(/[ÄÖÜ]/, (c) => ({ Ä: "A", Ö: "O", Ü: "U" })[c as "Ä"]);
+  if (!/^[A-Z]$/.test(buchstabe)) return [];
+  const r = await gecacht(`de:teilliste:${buchstabe}`, TTL_GESETZ, async () => {
+    const res = await abruf(`${DE_GII}/Teilliste_${buchstabe}.html`, { binaer: true });
+    if (res.status !== 200) return [] as [string, string][];
+    const html = Buffer.from(res.text, "latin1").toString("latin1"); // Seite ist ISO-8859-1
+    return [...html.matchAll(/<a href="\.\/([^/"]+)\/index\.html"><abbr[^>]*>\s*([^<]+?)\s*<\/abbr>/g)].map((m) => [m[1], m[2]] as [string, string]);
+  });
+  return r.wert.filter(([, a]) => a.toLowerCase() === abk.trim().toLowerCase()).map(([p]) => p);
+}
+
 export async function deArtikelHolen(abruf: Abrufer, gesetz: string, paragraph: string) {
   const abk = nurStichwort(gesetz);
   const nr = paragraphNr(paragraph);
   const k = abk.toLowerCase().replace(/[\s-]+/g, "_");
-  const kandidaten = (await deVerzeichnis(abruf)).filter((s) => s === k || s.startsWith(k + "_")).slice(0, 4);
+  // Zuordnung Abkürzung → Pfad aus der amtlichen Teilliste (z. B. Teilliste_K.html: kredwg → «KWG»),
+  // sonst Pfad = Abkürzung. Jeder Kandidat zählt erst, wenn <jurabk>/<amtabk> im XML genau passt.
+  const ausListe = await deTeilliste(abruf, abk);
+  const verzeichnis = await deVerzeichnis(abruf);
+  const kandidaten = [...new Set([
+    ...ausListe,
+    ...verzeichnis.filter((s) => s === k || s.startsWith(k + "_")).slice(0, 3),
+  ])].slice(0, 4);
   let gesetzXml: { wert: string; abgerufen_am: string; aus_cache: boolean } | null = null;
   let slug = "";
   for (const s of kandidaten) {
@@ -140,10 +160,20 @@ export async function atArtikelHolen(abruf: Abrufer, gesetz: string, paragraph: 
     return r ? (Array.isArray(r) ? r : [r]) : [];
   });
   const norm = (s?: string) => (s ?? "").replace(/\s+/g, "").toLowerCase();
-  const treffer = such.wert.filter((d) => {
-    const b = d.Data.Metadaten.Bundesrecht;
-    return norm(b.BrKons.Abkuerzung).startsWith(norm(abk)) && norm(b.BrKons.ArtikelParagraphAnlage) === `§${nr}`;
-  });
+  // Genau diese Abkürzung oder dieser Kurztitel, höchstens mit Jahreszahl («ZaDiG» → «ZaDiG 2018»,
+  // «E-Geldgesetz» → «E-Geldgesetz 2010»), nie ein anderes Gesetz mit gleichem Anfang («UGB» ≠ «UGB-SchweVO»).
+  const passt = (name?: string) => {
+    const n = norm(name);
+    return !!n && (n === norm(abk) || new RegExp(`^${norm(abk).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\d{4}$`).test(n));
+  };
+  // Paragraf direkt («§ 4») oder innerhalb eines Artikels («Art. 2 § 4», österreichisches DSG)
+  const desGesetzes = such.wert.filter((d) => passt(d.Data.Metadaten.Bundesrecht.BrKons.Abkuerzung) || passt(d.Data.Metadaten.Bundesrecht.Kurztitel));
+  const p = (d: RisDoc) => norm(d.Data.Metadaten.Bundesrecht.BrKons.ArtikelParagraphAnlage);
+  const direkt = desGesetzes.filter((d) => p(d) === `§${nr}`);
+  const treffer = direkt.length ? direkt : desGesetzes.filter((d) => /^art\.\d+[a-z]*§/.test(p(d)) && p(d).endsWith(`§${nr}`));
+  if (new Set(treffer.map((d) => d.Data.Metadaten.Bundesrecht.BrKons.ArtikelParagraphAnlage)).size > 1) {
+    throw new Error(`§ ${nr} ${abk} ist mehrdeutig: ${treffer.map((d) => d.Data.Metadaten.Bundesrecht.BrKons.ArtikelParagraphAnlage).join("; ")}.`);
+  }
   if (treffer.length === 0) throw new Error(`§ ${nr} ${abk} wurde im RIS per ${stichtag} nicht gefunden.`);
   const d = treffer[0];
   const b = d.Data.Metadaten.Bundesrecht;
@@ -162,9 +192,9 @@ export async function atArtikelHolen(abruf: Abrufer, gesetz: string, paragraph: 
   return {
     abgerufen_am: xml.abgerufen_am, aus_cache: xml.aus_cache,
     wert: {
-      rechtsordnung: "AT", erlass: b.Kurztitel, abkuerzung: (b.BrKons.Abkuerzung ?? abk).replace(/\s+/g, " ").trim(),
+      rechtsordnung: "AT", erlass: b.Kurztitel, abkuerzung: (b.BrKons.Abkuerzung ?? b.Kurztitel ?? abk).replace(/\s+/g, " ").trim(),
       stand: b.BrKons.Inkrafttretensdatum ?? null,
-      artikel: { nummer: `§ ${nr}`, marginalie, absaetze: absaetzeAus(teile) },
+      artikel: { nummer: (b.BrKons.ArtikelParagraphAnlage ?? `§ ${nr}`).replace(/\s+/g, " "), marginalie, absaetze: absaetzeAus(teile) },
       link: b.Eli ?? d.Data.Metadaten.Allgemein.DokumentUrl,
       datei: xmlUrl,
     } satisfies NationalerArtikel,

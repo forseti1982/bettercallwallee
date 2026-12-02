@@ -47,4 +47,8 @@ export const FALLE = [
   { name: "lu_mehrdeutig", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "LU", gesetz: "services de paiement", artikel: "1", stichtag: STICHTAG } },
   { name: "eu_ifr_3", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "IFR", artikel: "3", stichtag: STICHTAG } },
   { name: "eu_ipr_1", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "IPR", artikel: "1", stichtag: STICHTAG } },
+  // Grenzfälle der Auflösung
+  { name: "de_kwg_1", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "KWG", artikel: "1" } },
+  { name: "at_ugb_1", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "AT", gesetz: "UGB", artikel: "1", stichtag: STICHTAG } },
+  { name: "at_dsg_4", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "AT", gesetz: "DSG", artikel: "4", stichtag: STICHTAG } },
 ] as const;
