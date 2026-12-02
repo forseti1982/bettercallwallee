@@ -37124,7 +37124,7 @@ function euArtikelHerausschneiden(html, artikel, sprache2 = "de") {
   const id = `art_${artikel.trim().toLowerCase()}`;
   const start = html.indexOf(`id="${id}"`);
   if (start < 0) return euArtikelFlach(html, artikel, sprache2);
-  const naechster = html.slice(start + id.length + 4).search(/class="eli-subdivision" id="art_|id="anx_|class="eli-container"/);
+  const naechster = html.slice(start + id.length + 4).search(/class="eli-subdivision" id="art_|id="anx_|class="eli-container"|class="oj-final"|class="final"|class="oj-signatory"|class="signatory"|class="oj-note"|class="note"|id="ntr\d/);
   const block = html.slice(start, naechster < 0 ? void 0 : start + id.length + 4 + naechster).replace(/<[^>]*$/, "");
   const titel = /class="(?:oj-sti-art|stitle-article-norm)"[^>]*>([\s\S]*?)<\/p>/.exec(block)?.[1];
   const ohneTitel = block.replace(/<p[^>]*class="(?:oj-ti-art|title-article-norm)"[\s\S]*?<\/p>/, "").replace(/<div class="eli-title"[\s\S]*?<\/div>/, "");
@@ -38149,7 +38149,7 @@ function werkzeuge(abruf) {
         return { ...letzte, fehler: fehlerJe.join(" | "), an_quelle_geprueft: true, existiert: false, ...basis, normalisiert: z2.normalisiert };
       }
       if (z2.art === "eugh" || z2.art === "bgh" || z2.art === "ogh") {
-        const r = z2.art === "eugh" ? await this.eu_urteil_holen({ rechtssache: z2.geschaeftsnummer, max_zeichen: z2.erwaegung ? 5e4 : 0, ...z2.erwaegung && { ab_zeichen: 0 } }) : await this.entscheid_holen({ rechtsordnung: z2.art === "bgh" ? "DE" : "AT", zitat_oder_nummer: z2.geschaeftsnummer, max_zeichen: 0 });
+        const r = z2.art === "eugh" ? await this.euUrteilVoll(z2.geschaeftsnummer, Boolean(z2.erwaegung)) : await this.entscheid_holen({ rechtsordnung: z2.art === "bgh" ? "DE" : "AT", zitat_oder_nummer: z2.geschaeftsnummer, max_zeichen: 0 });
         if (!r.fehler && z2.art === "eugh" && z2.erwaegung) return this.pinpointAntwort(r, z2, basis, `Rn. ${z2.erwaegung}`);
         return { ...r, volltext: void 0, an_quelle_geprueft: true, existiert: !r.fehler, ...basis, normalisiert: z2.normalisiert };
       }
@@ -38168,7 +38168,7 @@ function werkzeuge(abruf) {
       const referenz = z2.art === "bge" ? `BGE ${z2.band} ${z2.teil} ${z2.seite}` : z2.geschaeftsnummer;
       try {
         if (z2.erwaegung) {
-          const voll = await entscheidHolen(abruf, referenz, 0, 4e5);
+          const voll = await entscheidHolen(abruf, referenz, 0, 2e6);
           return this.pinpointAntwort({
             quelle: voll.wert.link,
             abgerufen_am: voll.abgerufen_am,
@@ -38198,6 +38198,15 @@ function werkzeuge(abruf) {
         return { ...fehler(e, SUCHE), an_quelle_geprueft: true, existiert: false, ...basis, normalisiert: z2.normalisiert };
       }
     },
+    /** EuGH-Urteil für die Pinpoint-Prüfung: ganzer Volltext, unabhängig von der 50'000-Zeichen-Grenze der Ausgabe. */
+    async euUrteilVoll(rechtssache, mitText) {
+      try {
+        const r = await euUrteilHolen(abruf, rechtssache, "de", 0, mitText ? 2e6 : 0);
+        return { quelle: r.wert.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, ...r.wert };
+      } catch (e) {
+        return fehler(e, CELLAR_SPARQL);
+      }
+    },
     /** Entscheid existiert; jetzt muss auch die zitierte Stelle (E. oder Rn.) im Volltext stehen. */
     pinpointAntwort(r, z2, basis, stelle) {
       const p = pinpointSuchen(String(r.volltext ?? ""), z2.erwaegung);
@@ -38212,6 +38221,43 @@ function werkzeuge(abruf) {
         ...basis,
         normalisiert: z2.normalisiert,
         fehler: `Den Entscheid gibt es, aber ${stelle} wurde im Volltext nicht gefunden. Pinpoint pr\xFCfen; so nicht zitieren.`
+      };
+    },
+    /**
+     * Selbstkontrolle einer fertigen Antwort: alle Zitate lokal erkennen, jedes an der Quelle prüfen
+     * (mit Pinpoint), Zeilen mit Zitat ohne Marke melden. Der Antworttext bleibt lokal; hinaus gehen
+     * nur die einzelnen Zitate, wie bei zitat_pruefen.
+     */
+    async antwort_pruefen(a) {
+      const alle = zitateExtrahieren(a.text);
+      const eindeutig = [...new Map(alle.map((z2) => [z2.normalisiert.de, z2])).values()];
+      const grenze = Math.min(a.hoechstens ?? 40, 60);
+      const geprueft = [];
+      for (const z2 of eindeutig.slice(0, grenze)) {
+        const r = await this.zitat_pruefen({ zitat: z2.roh });
+        geprueft.push({
+          zitat: z2.normalisiert.de,
+          existiert: r.existiert ?? null,
+          verifiziert: r.verifiziert,
+          ...r.pinpoint ? { pinpoint: r.pinpoint, pinpoint_gefunden: r.pinpoint_gefunden } : {},
+          ...r.fehler ? { befund: String(r.fehler).slice(0, 300) } : {},
+          ...r.quelle ? { link: r.quelle } : {}
+        });
+      }
+      const MARKE = /\[(Fedlex|EU|DE|AT|LU|BGer|EuGH|BGH|OGH|Entscheid|nicht verifiziert|nicht existent)[^\]]*\]/;
+      const ohneMarke = a.text.split("\n").map((zeile, n) => ({ zeile: n + 1, text: zeile })).filter((z2) => zitateExtrahieren(z2.text).length > 0 && !MARKE.test(z2.text)).slice(0, 30).map((z2) => ({ zeile: z2.zeile, auszug: z2.text.trim().slice(0, 160) }));
+      const maengel = geprueft.filter((g) => g.verifiziert !== true).length;
+      return {
+        quelle: null,
+        abgerufen_am: jetzt(),
+        aus_cache: false,
+        verifiziert: maengel === 0 && ohneMarke.length === 0,
+        zitate_gefunden: alle.length,
+        zitate_geprueft: geprueft.length,
+        ...eindeutig.length > grenze && { hinweis: `${eindeutig.length - grenze} weitere Zitate nicht gepr\xFCft (Grenze ${grenze}).` },
+        maengel,
+        zitate: geprueft,
+        zeilen_ohne_marke: ohneMarke
       };
     },
     async entscheide_suchen(a) {
@@ -38357,6 +38403,15 @@ server.registerTool("zitate_extrahieren", {
 }, async (a) => {
   werkzeugProtokoll("zitate_extrahieren", a);
   return antwort(w.zitate_extrahieren(a));
+});
+server.registerTool("antwort_pruefen", {
+  title: "Fertige Antwort pr\xFCfen (Selbstkontrolle)",
+  description: "Pflicht vor jeder Ausgabe: die GANZE fertige Antwort \xFCbergeben. Erkennt alle Zitate lokal, pr\xFCft jedes an der Quelle (mit Erw\xE4gung bzw. Randnummer) und meldet Zeilen mit Zitat ohne Marke. Der Text bleibt lokal; hinaus gehen nur einzelne Zitate.",
+  inputSchema: { text: external_exports.string().min(1).max(2e5), hoechstens: external_exports.number().int().min(1).max(60).optional() },
+  annotations: lesend
+}, async (a) => {
+  werkzeugProtokoll("antwort_pruefen", a);
+  return antwort(await w.antwort_pruefen(a));
 });
 server.registerTool("zitat_pruefen", {
   title: "Zitat pr\xFCfen",

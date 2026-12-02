@@ -97,4 +97,8 @@ export const FALLE = [
   // Testrunde 17: Luxemburg Geldwäsche und Finanzsektor
   { name: "lu_aml_2", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "LU", gesetz: "Loi AML", artikel: "2", stichtag: STICHTAG } },
   { name: "lu_lsf_ohne_datei", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "LU", gesetz: "LSF", artikel: "1", stichtag: STICHTAG } },
+  // Testrunden 19 bis 21: Pinpoints im ganzen Text, Fussnoten, Selbstkontrolle
+  { name: "pin_c549_rn84", werkzeug: "zitat_pruefen", eingabe: { zitat: "C-549/23 Rn. 84" } },
+  { name: "eu_amlr_90", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "AMLR", artikel: "90", stichtag: STICHTAG } },
+  { name: "antwort_pruefen_test", werkzeug: "antwort_pruefen", eingabe: { text: "Kurzantwort: Nichtig nach Art. 100 Abs. 1 OR [Fedlex](https://www.fedlex.admin.ch).\nGestützt auf BGE 135 III 1 E. 9.9 [BGer].\nDazu Art. 9999 OR ohne Marke." } },
 ] as const;

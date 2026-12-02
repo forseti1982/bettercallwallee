@@ -79,6 +79,13 @@ server.registerTool("zitate_extrahieren", {
   annotations: { readOnlyHint: true, openWorldHint: false },
 }, async (a) => { werkzeugProtokoll("zitate_extrahieren", a); return antwort(w.zitate_extrahieren(a)); });
 
+server.registerTool("antwort_pruefen", {
+  title: "Fertige Antwort prüfen (Selbstkontrolle)",
+  description: "Pflicht vor jeder Ausgabe: die GANZE fertige Antwort übergeben. Erkennt alle Zitate lokal, prüft jedes an der Quelle (mit Erwägung bzw. Randnummer) und meldet Zeilen mit Zitat ohne Marke. Der Text bleibt lokal; hinaus gehen nur einzelne Zitate.",
+  inputSchema: { text: z.string().min(1).max(200_000), hoechstens: z.number().int().min(1).max(60).optional() },
+  annotations: lesend,
+}, async (a) => { werkzeugProtokoll("antwort_pruefen", a); return antwort(await w.antwort_pruefen(a)); });
+
 server.registerTool("zitat_pruefen", {
   title: "Zitat prüfen",
   description: "Prüft ein einzelnes Zitat («Art. 100 Abs. 1 OR», «BGE 145 III 225 E. 4», «4A_123/2020»): Format (lokal), Bestandteile, normalisierte Schreibweise de/fr/it und, falls an_quelle_pruefen nicht false ist, die Existenz an Fedlex oder entscheidsuche.ch.",

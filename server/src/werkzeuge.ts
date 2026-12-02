@@ -201,7 +201,7 @@ export function werkzeuge(abruf: Abrufer) {
       }
       if (z.art === "eugh" || z.art === "bgh" || z.art === "ogh") {
         const r = z.art === "eugh"
-          ? await this.eu_urteil_holen({ rechtssache: z.geschaeftsnummer!, max_zeichen: z.erwaegung ? 50000 : 0, ...(z.erwaegung && { ab_zeichen: 0 }) })
+          ? await this.euUrteilVoll(z.geschaeftsnummer!, Boolean(z.erwaegung))
           : await this.entscheid_holen({ rechtsordnung: z.art === "bgh" ? "DE" : "AT", zitat_oder_nummer: z.geschaeftsnummer!, max_zeichen: 0 });
         if (!r.fehler && z.art === "eugh" && z.erwaegung) return this.pinpointAntwort(r, z, basis, `Rn. ${z.erwaegung}`);
         return { ...r, volltext: undefined, an_quelle_geprueft: true, existiert: !r.fehler, ...basis, normalisiert: z.normalisiert };
@@ -223,7 +223,7 @@ export function werkzeuge(abruf: Abrufer) {
       const referenz = z.art === "bge" ? `BGE ${z.band} ${z.teil} ${z.seite}` : z.geschaeftsnummer!;
       try {
         if (z.erwaegung) {
-          const voll = await entscheidHolen(abruf, referenz, 0, 400000);
+          const voll = await entscheidHolen(abruf, referenz, 0, 2_000_000);
           return this.pinpointAntwort({ quelle: voll.wert.link, abgerufen_am: voll.abgerufen_am, aus_cache: voll.aus_cache, verifiziert: true,
             datum: voll.wert.datum, regeste: voll.wert.regeste, volltext: voll.wert.volltext, quellenangabe: QUELLENANGABE }, z, basis, `E. ${z.erwaegung}`);
         }
@@ -238,6 +238,14 @@ export function werkzeuge(abruf: Abrufer) {
       }
     },
 
+    /** EuGH-Urteil für die Pinpoint-Prüfung: ganzer Volltext, unabhängig von der 50'000-Zeichen-Grenze der Ausgabe. */
+    async euUrteilVoll(rechtssache: string, mitText: boolean): Promise<Antwort> {
+      try {
+        const r = await euUrteilHolen(abruf, rechtssache, "de", 0, mitText ? 2_000_000 : 0);
+        return { quelle: r.wert.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, ...r.wert };
+      } catch (e) { return fehler(e, CELLAR_SPARQL); }
+    },
+
     /** Entscheid existiert; jetzt muss auch die zitierte Stelle (E. oder Rn.) im Volltext stehen. */
     pinpointAntwort(r: Antwort, z: EntscheidZitat, basis: object, stelle: string): Antwort {
       const p = pinpointSuchen(String(r.volltext ?? ""), z.erwaegung!);
@@ -246,6 +254,39 @@ export function werkzeuge(abruf: Abrufer) {
         ? { ...rest, verifiziert: true, an_quelle_geprueft: true, existiert: true, pinpoint_gefunden: true, pinpoint: stelle, pinpoint_auszug: p.auszug, ...basis, normalisiert: z.normalisiert }
         : { ...rest, verifiziert: false, an_quelle_geprueft: true, existiert: true, pinpoint_gefunden: false, pinpoint: stelle, ...basis, normalisiert: z.normalisiert,
             fehler: `Den Entscheid gibt es, aber ${stelle} wurde im Volltext nicht gefunden. Pinpoint prüfen; so nicht zitieren.` };
+    },
+
+    /**
+     * Selbstkontrolle einer fertigen Antwort: alle Zitate lokal erkennen, jedes an der Quelle prüfen
+     * (mit Pinpoint), Zeilen mit Zitat ohne Marke melden. Der Antworttext bleibt lokal; hinaus gehen
+     * nur die einzelnen Zitate, wie bei zitat_pruefen.
+     */
+    async antwort_pruefen(a: { text: string; hoechstens?: number }): Promise<Antwort> {
+      const alle = zitateExtrahieren(a.text);
+      const eindeutig = [...new Map(alle.map((z) => [z.normalisiert.de, z])).values()];
+      const grenze = Math.min(a.hoechstens ?? 40, 60);
+      const geprueft: Record<string, unknown>[] = [];
+      for (const z of eindeutig.slice(0, grenze)) {
+        const r = await this.zitat_pruefen({ zitat: z.roh });
+        geprueft.push({
+          zitat: z.normalisiert.de, existiert: r.existiert ?? null, verifiziert: r.verifiziert,
+          ...(r.pinpoint ? { pinpoint: r.pinpoint, pinpoint_gefunden: r.pinpoint_gefunden } : {}),
+          ...(r.fehler ? { befund: String(r.fehler).slice(0, 300) } : {}),
+          ...(r.quelle ? { link: r.quelle } : {}),
+        });
+      }
+      // Zeilen, in denen ein Zitat steht, aber keine Marke
+      const MARKE = /\[(Fedlex|EU|DE|AT|LU|BGer|EuGH|BGH|OGH|Entscheid|nicht verifiziert|nicht existent)[^\]]*\]/;
+      const ohneMarke = a.text.split("\n").map((zeile, n) => ({ zeile: n + 1, text: zeile }))
+        .filter((z) => zitateExtrahieren(z.text).length > 0 && !MARKE.test(z.text))
+        .slice(0, 30).map((z) => ({ zeile: z.zeile, auszug: z.text.trim().slice(0, 160) }));
+      const maengel = geprueft.filter((g) => g.verifiziert !== true).length;
+      return {
+        quelle: null, abgerufen_am: jetzt(), aus_cache: false, verifiziert: maengel === 0 && ohneMarke.length === 0,
+        zitate_gefunden: alle.length, zitate_geprueft: geprueft.length,
+        ...(eindeutig.length > grenze && { hinweis: `${eindeutig.length - grenze} weitere Zitate nicht geprüft (Grenze ${grenze}).` }),
+        maengel, zitate: geprueft, zeilen_ohne_marke: ohneMarke,
+      };
     },
 
     async entscheide_suchen(a: SuchParameter): Promise<Antwort> {

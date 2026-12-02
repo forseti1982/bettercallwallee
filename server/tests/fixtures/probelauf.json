@@ -1,7 +1,7 @@
 {
  "or_100": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:22:24.878Z",
+  "abgerufen_am": "2026-12-02T13:49:48.074Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -31,7 +31,7 @@
  },
  "or_100_abs1": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:22:24.878Z",
+  "abgerufen_am": "2026-12-02T13:49:48.074Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -53,7 +53,7 @@
  },
  "zgb_2": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_2",
-  "abgerufen_am": "2026-12-02T13:22:29.866Z",
+  "abgerufen_am": "2026-12-02T13:49:53.012Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -79,7 +79,7 @@
  },
  "or_19": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_19",
-  "abgerufen_am": "2026-12-02T13:22:24.878Z",
+  "abgerufen_am": "2026-12-02T13:49:48.074Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -105,7 +105,7 @@
  },
  "or_119": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_119",
-  "abgerufen_am": "2026-12-02T13:22:24.878Z",
+  "abgerufen_am": "2026-12-02T13:49:48.074Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -135,7 +135,7 @@
  },
  "dsg_9": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9",
-  "abgerufen_am": "2026-12-02T13:22:35.740Z",
+  "abgerufen_am": "2026-12-02T13:49:58.817Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -167,7 +167,7 @@
  },
  "or_9999": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:22:37.756Z",
+  "abgerufen_am": "2026-12-02T13:50:00.820Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Art. 9999 OR existiert in der Fassung vom 2026-10-01 nicht.",
@@ -175,7 +175,7 @@
  },
  "co_100_fr": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_100",
-  "abgerufen_am": "2026-12-02T13:22:41.049Z",
+  "abgerufen_am": "2026-12-02T13:50:04.930Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -205,7 +205,7 @@
  },
  "suche_dsg": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:22:33.908Z",
+  "abgerufen_am": "2026-12-02T13:49:56.985Z",
   "aus_cache": true,
   "verifiziert": true,
   "treffer": [
@@ -220,7 +220,7 @@
  },
  "suche_220": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:22:41.908Z",
+  "abgerufen_am": "2026-12-02T13:50:05.073Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -235,7 +235,7 @@
  },
  "suche_datenschutz": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:22:43.928Z",
+  "abgerufen_am": "2026-12-02T13:50:07.221Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -299,7 +299,7 @@
  },
  "zitat_or": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:22:24.878Z",
+  "abgerufen_am": "2026-12-02T13:49:48.074Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -346,7 +346,7 @@
  },
  "zitat_uwg": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de#art_8_a",
-  "abgerufen_am": "2026-12-02T13:22:49.728Z",
+  "abgerufen_am": "2026-12-02T13:50:13.113Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -391,7 +391,7 @@
  },
  "zitat_bge_229": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T13:22:55.407Z",
+  "abgerufen_am": "2026-12-02T13:50:17.824Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "BGE 145 III 229 wurde auf entscheidsuche.ch nicht als Entscheid gefunden. Seite 229 liegt vermutlich in BGE 145 III 225 (nächster Entscheid ab Seite 241). Als Pinpoint zitieren: «BGE 145 III 225 S. 229» und diesen Entscheid selbst prüfen.",
@@ -421,7 +421,7 @@
  },
  "zitat_bge_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T13:22:55.930Z",
+  "abgerufen_am": "2026-12-02T13:50:18.609Z",
   "aus_cache": false,
   "verifiziert": true,
   "an_quelle_geprueft": true,
@@ -453,7 +453,7 @@
  },
  "zitat_falsch": {
   "quelle": null,
-  "abgerufen_am": "2026-12-02T13:22:56.491Z",
+  "abgerufen_am": "2026-12-02T13:50:19.119Z",
   "aus_cache": false,
   "verifiziert": false,
   "an_quelle_geprueft": false,
@@ -464,7 +464,7 @@
  },
  "suche_entscheide": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T13:22:57.689Z",
+  "abgerufen_am": "2026-12-02T13:50:20.235Z",
   "aus_cache": false,
   "verifiziert": true,
   "gesamt": 4,
@@ -507,7 +507,7 @@
  },
  "entscheid_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T13:22:55.930Z",
+  "abgerufen_am": "2026-12-02T13:50:18.609Z",
   "aus_cache": true,
   "verifiziert": true,
   "zitat": "BGE 145 III 225",
@@ -523,7 +523,7 @@
  },
  "eu_psd2_73_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T13:22:59.122Z",
+  "abgerufen_am": "2026-12-02T13:50:21.802Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -544,7 +544,7 @@
  },
  "eu_dsgvo_28": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T13:23:00.916Z",
+  "abgerufen_am": "2026-12-02T13:50:23.491Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -601,7 +601,7 @@
  },
  "eu_dsgvo_999": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:23:01.969Z",
+  "abgerufen_am": "2026-12-02T13:50:24.493Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Artikel 999 existiert in CELEX 02016R0679-20160504, 32016R0679 nicht.",
@@ -609,7 +609,7 @@
  },
  "eu_psd2_64_fr": {
   "quelle": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T13:23:02.981Z",
+  "abgerufen_am": "2026-12-02T13:50:25.521Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -642,7 +642,7 @@
  },
  "eu_auslegung_psd2": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:23:03.794Z",
+  "abgerufen_am": "2026-12-02T13:50:26.406Z",
   "aus_cache": false,
   "verifiziert": true,
   "urteile": [
@@ -685,7 +685,7 @@
  },
  "eu_urteil_c287_19": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:23:04.971Z",
+  "abgerufen_am": "2026-12-02T13:50:27.471Z",
   "aus_cache": false,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -710,7 +710,7 @@
  },
  "de_bgb_280": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
-  "abgerufen_am": "2026-12-02T13:23:08.566Z",
+  "abgerufen_am": "2026-12-02T13:50:30.980Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -730,7 +730,7 @@
  },
  "de_bgb_675u": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__675u.html",
-  "abgerufen_am": "2026-12-02T13:23:08.566Z",
+  "abgerufen_am": "2026-12-02T13:50:30.980Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -750,7 +750,7 @@
  },
  "de_zag_10": {
   "quelle": "https://www.gesetze-im-internet.de/zag_2018/__10.html",
-  "abgerufen_am": "2026-12-02T13:23:09.985Z",
+  "abgerufen_am": "2026-12-02T13:50:32.547Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -802,7 +802,7 @@
  },
  "de_bgb_9999": {
   "quelle": "https://www.gesetze-im-internet.de",
-  "abgerufen_am": "2026-12-02T13:23:10.017Z",
+  "abgerufen_am": "2026-12-02T13:50:32.568Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "§ 9999 BGB existiert in der geltenden Fassung nicht.",
@@ -810,7 +810,7 @@
  },
  "at_abgb_1295": {
   "quelle": "https://www.ris.bka.gv.at/eli/jgs/1811/946/P1295/NOR12019037",
-  "abgerufen_am": "2026-12-02T13:23:10.313Z",
+  "abgerufen_am": "2026-12-02T13:50:32.808Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -834,7 +834,7 @@
  },
  "at_zadig_56": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P56/NOR40201199",
-  "abgerufen_am": "2026-12-02T13:23:11.272Z",
+  "abgerufen_am": "2026-12-02T13:50:33.759Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -866,7 +866,7 @@
  },
  "lu_psd_58": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
-  "abgerufen_am": "2026-12-02T13:23:13.516Z",
+  "abgerufen_am": "2026-12-02T13:50:36.015Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -885,7 +885,7 @@
  },
  "lu_mehrdeutig": {
   "quelle": "https://data.legilux.public.lu/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:23:15.624Z",
+  "abgerufen_am": "2026-12-02T13:50:38.058Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "«services de paiement» ist mehrdeutig: loi/2009/11/10/n1 (Loi du 10 novembre 2009 relative aux services de paiement, à l'activité d'établi); loi/2016/03/15/n3 (Loi du 15 mars 2016 relative aux produits dérivés de gré à gré, aux contrepartie). Bitte ELI-Pfad angeben.",
@@ -893,7 +893,7 @@
  },
  "eu_ifr_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32015R0751",
-  "abgerufen_am": "2026-12-02T13:23:18.119Z",
+  "abgerufen_am": "2026-12-02T13:50:44.803Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -930,7 +930,7 @@
  },
  "eu_ipr_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R0886",
-  "abgerufen_am": "2026-12-02T13:23:19.845Z",
+  "abgerufen_am": "2026-12-02T13:50:46.766Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -967,160 +967,15 @@
    },
    {
     "nr": "1f",
-    "text": "‚Rechtsträgerkennung‘ oder ‚LEI‘ einen einer juristischen Person zugewiesenen eindeutigen alphanumerischen Referenzcode gemäß der Norm ISO 17442;\n(*1) Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates vom 25. November 2015 über Zahlungsdienste im Binnenmarkt, zur Änderung der Richtlinien 2002/65/EG, 2009/110/EG und 2013/36/EU und der Verordnung (EU) Nr. 1093/2010 sowie zur Aufhebung der Richtlinie 2007/64/EG (ABl. L 337 vom 23.12.2015, S. 35).“\n\"\nb)\nNummer 5 erhält folgende Fassung:\n„5.\n‚Zahlungskonto‘ ein Zahlungskonto im Sinne des Artikels 4 Nummer 12 der Richtlinie (EU) 2015/2366;“\nc)\nNummer 22 erhält folgende Fassung:\n„22.\n‚Massenzahlungssystem‘ ein Zahlungssystem, dessen Hauptzweck die Verarbeitung, das Clearing oder die Abwicklung von Überweisungen oder Lastschriften ist, die vorwiegend geringe Beträge betreffen, und bei dem es sich nicht um ein Großbetragszahlungssystem handelt;“"
-   },
-   {
-    "nr": "2",
-    "text": "Die folgenden Artikel werden eingefügt:\n„Artikel 5a\nEchtzeitüberweisungen"
-   },
-   {
-    "nr": "1",
-    "text": "Zahlungsdienstleister, die ihren Zahlungsdienstnutzern die Versendung und den Empfang von Überweisungen anbieten, bieten allen ihren Zahlungsdienstnutzern auch die Versendung und den Empfang von Echtzeitüberweisungen an.\nDie in Unterabsatz 1 genannten Zahlungsdienstleister stellen sicher, dass alle für Überweisungen erreichbaren Zahlungskonten auch an jedem Kalendertag rund um die Uhr für Echtzeitüberweisungen erreichbar sind,"
-   },
-   {
-    "nr": "2",
-    "text": "Ein Zahlungsdienstleister, der in einem Mitgliedstaat ansässig ist, dessen Währung nicht der Euro ist, ist abweichend von Absatz 1 und vorbehaltlich der vorherigen Erlaubnis seiner zuständigen Behörden auf der Grundlage der von diesen Behörden vorgenommenen Bewertung seines Zugangs zu Liquidität in Euro nicht verpflichtet, seinen Zahlungsdienstnutzern die Versendung von Echtzeitüberweisungen in Euro über eine Obergrenze pro Transaktion hinaus von auf die Landeswährung dieses Mitgliedstaats lautenden Zahlungskonten zu den Zeiten anzubieten, zu denen dieser Zahlungsdienstleister in Bezug auf solche Zahlungskonten herkömmliche Überweisungen in Euro weder versendet noch entgegennimmt. Diese Obergrenze wird von den zuständigen Behörden festgesetzt und darf 25 000 EUR nicht unterschreiten. Auf Antrag des Zahlungsdienstleisters können die zuständigen Behörden eine vorherige Erlaubnis für einen Zeitraum von einem Jahr erteilen. Die zuständigen Behörden können nach einer Neubewertung des Zugangs des Zahlungsdienstleisters zu Liquidität in Euro die vorherige Erlaubnis auf Antrag des Zahlungsdienstleisters um weitere Zeiträume von einem Jahr verlängern. Die zuständigen Behörden unterrichten die Kommission jährlich über die gemäß diesem Absatz erteilten vorherigen Erlaubnisse und gewährten Verlängerungen.\nDie EZB und jede nationale Zentralbank können, wenn sie nicht in ihrer Eigenschaft als Währungsbehörde oder andere öffentliche Behörde handeln, ihr Angebot eines Zahlungsdienstes für die Versendung von Echtzeitüberweisungen auf die Zeiten beschränken, zu denen sie einen Zahlungsdienst für die Versendung und Entgegennahme herkömmlicher Überweisungen anbieten."
-   },
-   {
-    "nr": "3",
-    "text": "Ungeachtet des Artikels 78 Absatz 1 Unterabsatz 2 der Richtlinie (EU) 2015/2366 gilt als Zeitpunkt des Eingangs eines Zahlungsauftrags für eine Echtzeitüberweisung der Zeitpunkt, zu dem er beim Zahlungsdienstleister des Zahlers eingegangen ist, und zwar unabhängig von der Uhrzeit oder dem welchem Kalendertag.\nVereinbaren der Zahler und sein Zahlungsdienstleister, dass der Zahlungsauftrag für eine Echtzeitüberweisung zu einem bestimmten Zeitpunkt an einem bestimmten Tag oder zu dem Zeitpunkt, zu dem der Zahler dem Zahlungsdienstleister den Geldbetrag zur Verfügung gestellt hat, ausgeführt werden soll, so gilt ungeachtet des Artikels 78 Absatz 2 der Richtlinie (EU) 2015/2366 der vereinbarte Termin als Zeitpunkt des Eingangs des Zahlungsauftrags für eine Echtzeitüberweisung, und zwar unabhängig von der Uhrzeit oder dem Kalendertag.\nAbweichend von den Unterabsätzen 1 und 2 dieses Absatzes gilt als Zeitpunkt des Eingangs des Zahlungsauftrags für eine Echtzeitüberweisung\na)\nbei einem nicht elektronischen Zahlungsauftrag für eine Echtzeitüberweisung der Zeitpunkt, zu dem der Zahlungsdienstleister des Zahlers die Angaben zum Zahlungsauftrag in sein internes System eingegeben hat, was so bald wie möglich erfolgen muss, nachdem der Zahler seinem Zahlungsdienstleister den nicht elektronischen Zahlungsauftrag für eine Echtzeitüberweisung erteilt hat;\nb)\nbei einem einzelnen zu einem Bündel gemäß Absatz 7 dieses Artikels gehörenden Zahlungsauftrag für eine Echtzeitüberweisung der Zeitpunkt, zu dem der daraus hervorgehende Zahlungsvorgang vom Zahlungsdienstleister herausgelöst wurde, sofern die Umwandlung dieses Bündels in einzelne Zahlungsaufträge vom Zahlungsdienstleister des Zahlers vorgenommen wird; der Zahlungsdienstleister des Zahlers beginnt mit der Umwandlung des Bündels unverzüglich nach der Auftragserteilung des Zahlers an den Zahlungsdienstleister des Zahlers und schließt die Umwandlung so bald wie möglich ab;\nc)\nbei einem Zahlungsauftrag für eine Echtzeitüberweisung von nicht auf Euro lautenden Zahlungskonten der Zeitpunkt, zu dem der Betrag des Zahlungsvorgangs in Euro umgewandelt wurde; diese Währungsumrechnung muss unmittelbar nach der Erteilung des Zahlungsauftrags für eine Echtzeitüberweisung durch den Zahler an seinen Zahlungsdienstleister erfolgen."
-   },
-   {
-    "nr": "4",
-    "text": "Bei der Ausführung von Echtzeitüberweisungen halten die Zahlungsdienstleister zusätzlich zu den in Artikel 5 festgelegten Anforderungen auch die folgenden Anforderungen ein:\na)\nDie Zahlungsdienstleister stellen sicher, dass Zahler einen Zahlungsauftrag für eine Echtzeitüberweisung über sämtliche Zahlungsauslösekanäle erteilen können, über die diese Zahler einen Zahlungsauftrag für andere Überweisungen erteilen können;\nb)\nungeachtet des Artikels 83 der Richtlinie (EU) 2015/2366 prüft der Zahlungsdienstleister des Zahlers unmittelbar nach dem Zeitpunkt des Eingangs eines Zahlungsauftrags für eine Echtzeitüberweisung, ob alle für die Verarbeitung der Zahlung notwendigen Bedingungen erfüllt und die notwendigen Gelder vorhanden sind, blockiert den Betrag des Zahlungsvorgangs auf dem Konto des Zahlers oder belastet dessen Konto und versendet den Zahlungsvorgang sofort an den Zahlungsdienstleister des Zahlungsempfängers;\nc)\nungeachtet des Artikels 83 und des Artikels 87 Absatz 2 der Richtlinie (EU) 2015/2366 macht der Zahlungsdienstleister des Zahlungsempfängers innerhalb von zehn Sekunden nach Eingang des Zahlungsauftrags für eine Echtzeitüberweisung von dem Zahlungsdienstleister des Zahlers den Betrag des Zahlungsvorgangs auf dem Zahlungskonto des Zahlungsempfängers in der Währung verfügbar, auf die das Konto des Zahlungsempfängers lautet, und bestätigt dem Zahlungsdienstleister des Zahlers die Ausführung des Zahlungsvorgangs;\nd)\nungeachtet des Artikels 87 Absatz 1 der Richtlinie (EU) 2015/2366 stellt der Zahlungsdienstleister des Zahlungsempfängers sicher, dass die Wertstellung des Betrags des Zahlungsvorgangs auf dem Zahlungskonto des Zahlungsempfängers zum selben Datum erfolgt wie die zugehörige Gutschrift auf dem Zahlungskonto des Zahlungsempfängers durch seinen Zahlungsdienstleister; und\ne)\nunmittelbar nach Erhalt der unter Buchstabe c genannten Ausführungsbestätigung oder, falls beim Zahlungsdienstleister des Zahlers innerhalb von zehn Sekunden nach Eingang des Zahlungsauftrags für eine Echtzeitüberweisung keine solche Ausführungsbestätigung vorliegt, teilt der Zahlungsdienstleister des Zahlers dem Zahler sowie gegebenenfalls dem Zahlungsauslösedienstleister unentgeltlich mit, ob der Betrag des Zahlungsvorgangs auf dem Zahlungskonto des Zahlungsempfängers verfügbar gemacht wurde."
-   },
-   {
-    "nr": "5",
-    "text": "Hat der Zahlungsdienstleister des Zahlers keine Bestätigung des Zahlungsdienstleisters des Zahlungsempfängers erhalten, dass die Gelder auf dem Zahlungskonto des Zahlungsempfängers innerhalb von zehn Sekunden nach Eingang des Zahlungsauftrags verfügbar gemacht wurden, so bringt der Zahlungsdienstleister des Zahlers ungeachtet des Artikels 89 der Richtlinie (EU) 2015/2366 das Zahlungskonto des Zahlers unverzüglich wieder auf den Stand, auf dem es sich ohne den Zahlungsvorgang befunden hätte."
-   },
-   {
-    "nr": "6",
-    "text": "Auf Verlangen des Zahlungsdienstnutzers bietet ein Zahlungsdienstleister dem Zahlungsdienstnutzer die Möglichkeit an, einen per Echtzeitüberweisung versendbaren Höchstbetrag festzulegen. Dieser Höchstbetrag kann nach dem alleinigen Ermessen des Zahlungsdienstnutzers entweder pro Tag oder pro Zahlungsvorgang festgelegt werden. Die Zahlungsdienstleister stellen sicher, dass die Zahlungsdienstnutzer diesen Höchstbetrag jederzeit vor der Erteilung eines Zahlungsauftrags für eine Echtzeitüberweisung ändern können. Übersteigt der von einem Zahlungsdienstnutzer erteilte Zahlungsauftrag für eine Echtzeitüberweisung den Höchstbetrag oder führt zu einer Überschreitung des Höchstbetrags, so führt der Zahlungsdienstleister des Zahlers den Zahlungsauftrag für die Echtzeitüberweisung nicht aus, teilt dies dem Zahlungsdienstnutzer mit und unterrichtet den Zahlungsdienstnutzer darüber, wie der Höchstbetrag geändert werden kann."
-   },
-   {
-    "nr": "7",
-    "text": "Bieten Zahlungsdienstleister Zahlungsdienste für die Versendung und Entgegennahme von Echtzeitüberweisungen an, so müssen sie ihren Zahlungsdienstnutzern die Möglichkeit anbieten, mehrere Zahlungsaufträge zu bündeln, wenn sie diese Möglichkeit auch für andere Überweisungen anbieten.\nFür die Anzahl der Zahlungsaufträge, die in einem Bündel von Echtzeitüberweisungen eingereicht werden können, dürfen Zahlungsdienstleister keine Obergrenzen vorschreiben, die unter den Obergrenzen liegen, die sie für Bündel von anderen Überweisungen vorschreiben."
-   },
-   {
-    "nr": "8",
-    "text": "Sind die in Absatz 1 genannten Zahlungsdienstleister in einem Mitgliedstaat ansässig, dessen Währung der Euro ist, bieten sie ihren Zahlungsdienstnutzern bis zum 9. Januar 2025 entsprechend diesem Artikel die Entgegennahme von Echtzeitüberweisungen in Euro und bis zum 9. Oktober 2025 entsprechend diesem Artikel die Versendung von Echtzeitüberweisungen in Euro an.\nSind die in Absatz 1 genannten Zahlungsdienstleister in einem Mitgliedstaat ansässig, dessen Währung nicht der Euro ist, bieten sie ihren Zahlungsdienstnutzern bis zum 9. Januar 2027 entsprechend diesem Artikel die Entgegennahme von Echtzeitüberweisungen in Euro und bis zum 9. Juli 2027 entsprechend diesem Artikel die Versendung von Echtzeitüberweisungen in Euro an.\nAbweichend von Unterabsatz 2 dieses Absatzes sind Zahlungsdienstleister nach Absatz 1 dieses Artikels, die in einem Mitgliedstaat ansässig sind, dessen Währung nicht der Euro ist, bis 9. Juni 2028 nicht verpflichtet, ihren Zahlungsdienstnutzern die Versendung von Echtzeitüberweisungen in Euro von auf die Landeswährung dieses Mitgliedstaats lautenden Zahlungskonten zu den Zeiten anzubieten, zu denen diese Zahlungsdienstleister in Bezug auf solche Zahlungskonten herkömmliche Überweisungen in Euro weder versenden noch entgegennehmen.\nUngeachtet des Unterabsatzes 1 dieses Absatzes bieten Zahlungsdienstleister, bei denen es sich um E-Geld-Institute im Sinne von Artikel 2 Nummer 1 der Richtlinie 2009/110/EG oder Zahlungsinstitute im Sinne von Artikel 4 Nummer 4 der Richtlinie (EU) 2015/2366 handelt und die in einem Mitgliedstaat ansässig sind, dessen Währung der Euro ist, ihren Zahlungsdienstnutzern ab dem 9. April 2027 entsprechend diesem Artikel die Versendung und Entgegennahme von Echtzeitüberweisungen in Euro an.\nUngeachtet des Unterabsatzes 2 dieses Absatzes bieten Zahlungsdienstleister, bei denen es sich um E-Geld-Institute im Sinne von Artikel 2 Nummer 1 der Richtlinie 2009/110/EG oder Zahlungsinstitute im Sinne von Artikel 4 Nummer 4 der Richtlinie (EU) 2015/2366 handelt und die in einem Mitgliedstaat ansässig sind, dessen Währung nicht der Euro ist, ihren Zahlungsdienstnutzern ab dem 9. April 2027 entsprechend diesem Artikel die Entgegennahme von Echtzeitüberweisungen in Euro und ab dem 9. Juli 2027 entsprechend diesem Artikel die Versendung von Echtzeitüberweisungen in Euro an.\nArtikel 5b\nEntgelte für Überweisungen und die Überprüfung des Zahlungsempfängers"
-   },
-   {
-    "nr": "1",
-    "text": "Die Entgelte, die ein Zahlungsdienstleister von Zahlern und Zahlungsempfängern für die Versendung und Entgegennahme von Euro-Echtzeitüberweisungen erhebt, dürfen nicht höher sein als die Entgelte, die dieser Zahlungsdienstleister für die Versendung und Entgegennahme anderer Überweisungen der entsprechenden Art erhebt."
-   },
-   {
-    "nr": "2",
-    "text": "Die in Artikel 5c genannten Dienstleistungen werden für alle Zahlungsdienstnutzer unentgeltlich erbracht."
-   },
-   {
-    "nr": "3",
-    "text": "Sind Zahlungsdienstleister in einem Mitgliedstaat ansässig, dessen Währung der Euro ist, kommen sie diesem Artikel bis zum 9. Januar 2025 nach.\nSind Zahlungsdienstleister in einem Mitgliedstaat ansässig, dessen Währung nicht der Euro ist, kommen sie diesem Artikel bis zum 9. Januar 2027 nach.\nArtikel 5c\nÜberprüfung des Zahlungsempfängers im Falle von Überweisungen"
-   },
-   {
-    "nr": "1",
-    "text": "Der Zahlungsdienstleister des Zahlers bietet dem Zahler eine Dienstleistung zur Überprüfung des Zahlungsempfängers, an den der Zahler eine Überweisung in Auftrag geben will, an (Empfängerüberprüfung). Die Empfängerüberprüfung wird vom Zahlungsdienstleister des Zahlers unmittelbar, nachdem der Zahler die relevanten Informationen über den Zahlungsempfänger übermittelt hat und bevor dem Zahler die Möglichkeit zur Autorisierung dieser Überweisung gegeben wird, durchgeführt. Der Zahlungsdienstleister des Zahlers bietet die Empfängerüberprüfung unabhängig davon an, welchen Zahlungsauslösekanal der Zahler nutzt, um den Zahlungsauftrag für die Überweisung zu erteilen. Die Empfängerüberprüfung wird nach Maßgabe des Folgenden durchgeführt:\na)\nHat der Zahler den unter Nummer 1 Buchstabe a des Anhangs genannten Identifikator des Zahlungskontos und den Namen des Zahlungsempfängers in den Zahlungsauftrag eingetragen, so erbringt der Zahlungsdienstleister des Zahlers eine Dienstleistung zum Abgleich des unter Nummer 1 Buchstabe a des Anhangs genannten Identifikators des Zahlungskontos mit dem Namen des Zahlungsempfängers. Auf Anfrage des Zahlungsdienstleisters des Zahlers überprüft der Zahlungsdienstleister des Zahlungsempfängers, ob der unter Nummer 1 Buchstabe a des Anhangs genannte Identifikator des Zahlungskontos und der vom Zahler angegebene Name des Zahlungsempfängers übereinstimmen. Bei fehlender Übereinstimmung unterrichtet der Zahlungsdienstleister des Zahlers auf der Grundlage der vom Zahlungsdienstleister des Zahlungsempfängers übermittelten Informationen den Zahler hierüber und teilt dem Zahler mit, dass die Autorisierung der Überweisung dazu führen könnte, dass die Gelder auf ein Zahlungskonto überwiesen werden, dessen Inhaber nicht der vom Zahler angegebene Zahlungsempfänger ist. Stimmen der vom Zahler angegebene Name des Zahlungsempfängers und der unter Nummer 1 Buchstabe a des Anhangs genannte Identifikator des Zahlungskontos nahezu überein, so gibt der Zahlungsdienstleister des Zahlers dem Zahler den Namen des Zahlungsempfängers an, der mit dem vom Zahler angegebenen Identifikator des Zahlungskontos gemäß Nummer 1 Buchstabe a des Anhangs verbunden ist;\nb)\nhandelt es sich bei dem Zahlungsempfänger um eine juristische Person und bietet der Zahlungsdienstleister des Zahlers einen Zahlungsauslösekanal an, der es dem Zahler ermöglicht, unter Angabe des unter Nummer 1 Buchstabe a des Anhangs genannten Identifikators des Zahlungskontos zusammen mit anderen Datenelementen als dem Namen des Zahlungsempfängers, die eine eindeutige Identifizierung des Zahlungsempfängers ermöglichen — wie etwa eine Steuernummer, eine europäische einheitliche Kennung (EUID) gemäß Artikel 16 Absatz 1 Unterabsatz 2 der Richtlinie (EU) 2017/1132 des Europäischen Parlaments und des Rates (*2) oder eine Rechtsträgerkennung (LEI) –, einen Zahlungsauftrag zu erteilen, und stehen diese Datenelemente im internen System des Zahlungsdienstleisters des Zahlungsempfängers zur Verfügung, so überprüft dieser Zahlungsdienstleister auf Anfrage des Zahlungsdienstleisters des Zahlers, ob der unter Nummer 1 Buchstabe a des Anhangs dieser Verordnung genannte Identifikator des Zahlungskontos und das vom Zahler bereitgestellte Datenelement übereinstimmen. Stimmen der unter Nummer 1 Buchstabe a des Anhangs dieser Verordnung genannte Identifikator des Zahlungskontos und das vom Zahler angegebene Datenelement nicht überein, so unterrichtet der Zahlungsdienstleister des Zahlers auf der Grundlage der vom Zahlungsdienstleister des Zahlungsempfängers übermittelten Informationen den Zahler hierüber;\nc)\nwird ein Zahlungskonto, das über einen vom Zahler angegebenen Identifikator eines Zahlungskontos gemäß Nummer 1 Buchstabe a des Anhangs identifiziert wird, von einem Zahlungsdienstleister im Namen mehrerer Zahlungsempfänger geführt, so kann der Zahler seinem Zahlungsdienstleister weitergehende Angaben übermitteln, die eine eindeutige Identifizierung des Zahlungsempfängers ermöglichen. Der Zahlungsdienstleister, der dieses Zahlungskonto im Namen mehrerer Zahlungsempfänger führt, oder gegebenenfalls der Zahlungsdienstleister, der dieses Zahlungskontos führt, bestätigt auf Anfrage des Zahlungsdienstleisters des Zahlers, ob der vom Zahler angegebene Zahlungsempfänger zu diesen mehreren Zahlungsempfängern gehört, in deren Namen das Zahlungskonto geführt oder gehalten wird. Der Zahlungsdienstleister des Zahlers benachrichtigt den Zahler, wenn der vom Zahler angegebene Zahlungsempfänger nicht zu den verschiedenen Zahlungsempfängern gehört, in deren Namen das Zahlungskonto geführt oder gehalten wird;\nd)\nin anderen als den unter den Buchstaben a, b und c dieses Absatzes beschriebenen Fällen und insbesondere in Fällen, in denen ein Zahlungsdienstleister einen Zahlungsauslösekanal bereitstellt, bei dem der Zahler nicht verpflichtet ist, sowohl den unter Nummer 1 Buchstabe a des Anhangs genannten Identifikator des Zahlungskontos als auch den Namen des Zahlungsempfängers anzugeben, stellt der Zahlungsdienstleister sicher, dass der Zahlungsempfänger, an den der Zahler eine Überweisung in Auftrag geben will, korrekt identifiziert wird. Zu diesem Zweck informiert der Zahlungsdienstleister den Zahler in einer Weise, die es dem Zahler erlaubt, den Zahlungsempfänger vor Autorisierung der Überweisung zu überprüfen."
-   },
-   {
-    "nr": "2",
-    "text": "Wird der unter Nummer 1 Buchstabe a des Anhangs genannte Identifikator des Zahlungskontos oder der Name des Zahlungsempfängers von einem Zahlungsauslösedienstleister und nicht vom Zahler angegeben, so stellt dieser Zahlungsauslösedienstleister sicher, dass die Angaben zum Zahlungsempfänger korrekt sind."
-   },
-   {
-    "nr": "3",
-    "text": "Zahlungsdienstleister für die Zwecke des Absatzes 1 Buchstabe d und Zahlungsauslösedienstleister für die Zwecke des Absatzes 2 verfügen über solide interne Verfahren, mit denen sichergestellt wird, dass die Angaben zu den Zahlungsempfängern korrekt sind."
-   },
-   {
-    "nr": "4",
-    "text": "Im Falle papiergestützter Zahlungsaufträge führt der Zahlungsdienstleister des Zahlers zum Zeitpunkt des Eingangs des Zahlungsauftrags die Empfängerüberprüfung durch, es sei denn, der Zahler ist zum Zeitpunkt des Eingangs nicht anwesend."
-   },
-   {
-    "nr": "5",
-    "text": "Die Zahlungsdienstleister stellen sicher, dass die Erbringung der Empfängerüberprüfung und der unter Absatz 2 beschriebenen Dienstleistung den Zahler nicht daran hindern, die betreffende Überweisung zu autorisieren."
-   },
-   {
-    "nr": "6",
-    "text": "Die Zahlungsdienstleister ermöglichen Zahlungsdienstnutzern, bei denen es sich nicht um Verbraucher handelt, auf die Empfängerüberprüfung zu verzichten, wenn sie mehrere Zahlungsaufträge als Bündel einreichen.\nDie Zahlungsdienstleister stellen sicher, dass Zahlungsdienstnutzer, die auf die Empfängerüberprüfung bis auf weiteres verzichtet haben, jederzeit das Recht haben, diese Dienstleistung wieder in Anspruch zu nehmen."
-   },
-   {
-    "nr": "7",
-    "text": "Jedes Mal, wenn der Zahlungsdienstleister des Zahlers den Zahler gemäß Absatz 1 Buchstaben a, b oder c benachrichtigt, unterrichtet dieser Zahlungsdienstleister den Zahler gleichzeitig darüber, dass die Autorisierung der Überweisung dazu führen könnte, dass die Gelder auf ein Zahlungskonto überwiesen werden, dessen Inhaber nicht der vom Zahler angegebene Zahlungsempfänger ist. Ein Zahlungsdienstleister übermittelt diese Information an einen Zahlungsdienstnutzer, der kein Verbraucher ist, wenn dieser Zahlungsdienstnutzer auf die Empfängerüberprüfung für die Einreichung von Zahlungsaufträgen als Bündel verzichtet. Zahlungsdienstleister informieren ihre Zahlungsdienstnutzer darüber, welche Folgen es hinsichtlich der Haftung der Zahlungsdienstleister und der Rückerstattungsrechte der Zahlungsdienstnutzer hat, wenn Zahlungsdienstnutzer beschließen, eine Benachrichtigung gemäß Absatz 1 Buchstaben a, b und c außer Acht zu lassen."
-   },
-   {
-    "nr": "8",
-    "text": "Zahlungsdienstleister haften nicht für die Ausführung von Überweisungen an unbeabsichtigte Zahlungsempfänger auf der Grundlage eines fehlerhaften Kundenidentifikators im Sinne des Artikels 88 der Richtlinie (EU) 2015/2366, sofern sie die Anforderungen des vorliegenden Artikels erfüllt haben.\nKommt der Zahlungsdienstleister des Zahlers Absatz 1 dieses Artikels nicht nach oder kommt der Zahlungsauslösedienstleister Absatz 2 dieses Artikels nicht nach und führt dieser Verstoß dazu, dass ein Zahlungsvorgang fehlerhaft ausgeführt wird, so erstattet der Zahlungsdienstleister des Zahlers dem Zahler unverzüglich den überwiesenen Betrag zurück und bringt das belastete Zahlungskonto gegebenenfalls wieder auf den Stand, auf dem es sich ohne den ausgeführten Zahlungsvorgang befunden hätte.\nKommt es zu dem Verstoß, weil der Zahlungsdienstleister des Zahlungsempfängers oder der Zahlungsauslösedienstleister seinen Verpflichtungen gemäß diesem Artikel nicht nachgekommen ist, so entschädigt der Zahlungsdienstleister des Zahlungsempfängers oder gegebenenfalls der Zahlungsauslösedienstleister den Zahlungsdienstleister des Zahlers für den finanziellen Schaden, der dem Zahlungsdienstleister des Zahlers durch diese Nichteinhaltung entstanden ist.\nWeitere beim Zahler verursachte finanzielle Verluste, können nach dem für den Vertrag zwischen dem Zahler und dem einschlägigen Zahlungsdienstleister maßgebenden Recht erstattet werden."
-   },
-   {
-    "nr": "9",
-    "text": "Sind Zahlungsdienstleister in einem Mitgliedstaat ansässig, dessen Währung der Euro ist, so kommen sie diesem Artikel bis zum 9. Oktober 2025 nach.\nSind Zahlungsdienstleister in einem Mitgliedstaat ansässig, dessen Währung nicht der Euro ist, so kommen sie diesem Artikel bis zum 9. Juli 2027 nach.\nArtikel 5d\nÜberprüfung von Zahlungsdienstnutzern durch Zahlungsdienstleister, die Echtzeitüberweisungen anbieten, um festzustellen, ob es sich bei einem Zahlungsdienstnutzer um eine Person oder Einrichtung handelt, die gezielten finanziellen restriktiven Maßnahmen unterliegt"
-   },
-   {
-    "nr": "1",
-    "text": "Zahlungsdienstleister, die Echtzeitüberweisungen anbieten, überprüfen, ob einer ihrer Zahlungsdienstnutzer eine Person oder Einrichtung ist, die gezielten finanziellen restriktiven Maßnahmen unterliegt.\nDiese Überprüfungen führen die Zahlungsdienstleister unverzüglich nach Inkrafttreten einer neuen oder geänderten gezielten finanziellen restriktiven Maßnahme durch, sowie mindestens einmal pro Kalendertag."
-   },
-   {
-    "nr": "2",
-    "text": "Während der Ausführung einer Echtzeitüberweisung müssen der beteiligte Zahlungsdienstleister des Zahlers und der beteiligte Zahlungsdienstleister des Zahlungsempfängers nicht zusätzlich zu den in Absatz 1 dieses Artikels genannten Überprüfungen überprüfen, ob es sich bei dem Zahler oder dem Zahlungsempfänger, deren Zahlungskonten für die Ausführung dieser Echtzeitüberweisung verwendet werden, um Personen oder Einrichtungen handelt, die gezielten finanziellen restriktiven Maßnahmen unterliegen.\nUnterabsatz 1 gilt unbeschadet der Maßnahmen, die Zahlungsdienstleister ergreifen, um nach Artikel 215 AEUV erlassenen restriktiven Maßnahmen, bei denen es sich nicht um gezielte finanzielle restriktive Maßnahmen handelt, restriktiven Maßnahmen, die nicht im Einklang mit Artikel 215 AEUV erlassen wurden, oder dem Unionsrecht im Bereich der Verhinderung von Geldwäsche und Terrorismusfinanzierung nachzukommen."
-   },
-   {
-    "nr": "3",
-    "text": "Die Zahlungsdienstleister kommen diesem Artikel bis zum 9. Januar 2025 nach.\n(*2) Richtlinie (EU) 2017/1132 des Europäischen Parlaments und des Rates vom 14. Juni 2017 über bestimmte Aspekte des Gesellschaftsrechts (ABl. L 169 vom 30.6.2017, S. 46).“\n\""
-   },
-   {
-    "nr": "3",
-    "text": "In Artikel 11 werden die folgenden Absätze eingefügt:\n„(1a) Abweichend von Absatz 1 dieses Artikels legen die Mitgliedstaaten bis zum 9. April 2025 Regeln für die im Falle eines Verstoßes gegen die Artikel 5a bis 5d geltenden Sanktionen fest und treffen alle erforderlichen Maßnahmen, um sicherzustellen, dass diese angewandt werden. Diese Sanktionen müssen wirksam, verhältnismäßig und abschreckend sein. Die Mitgliedstaaten teilen der Kommission diese Vorschriften und Maßnahmen bis zum 9. April 2025 mit und melden ihr unverzüglich alle späteren diesbezüglichen Änderungen."
-   },
-   {
-    "nr": "1b",
-    "text": "Die Mitgliedstaaten stellen sicher, dass die bei Verstößen gegen Artikel 5d zu verhängenden Sanktionen Folgendes umfassen:\na)\nim Fall einer juristischen Person maximale Geldbußen von mindestens 10 % des jährlichen Gesamtnettoumsatzes der juristischen Person im vorangegangenen Geschäftsjahr;\nb)\nim Fall einer natürlichen Person Geldbußen mit einem Höchstbetrag von mindestens 5 000 000 EUR bzw. in Mitgliedstaaten, deren Währung nicht der Euro ist, dem Gegenwert in der Landeswährung am 8. April 2024.\nFür die Zwecke des Buchstabens a dieses Absatzes ist der maßgebliche Umsatz für den Fall, dass es sich bei der juristischen Person um ein Tochterunternehmen eines Mutterunternehmens im Sinne von Artikel 2 Nummer 9 der Richtlinie 2013/34/EU des Europäischen Parlaments und des Rates (*3) oder eines sonstigen Unternehmens, das tatsächlich einen beherrschenden Einfluss auf diese juristische Person ausübt, handelt, der Umsatz, der sich aus dem konsolidierten Abschluss des obersten Mutterunternehmens im vorangegangenen Geschäftsjahr ergibt."
-   },
-   {
-    "nr": "1c",
-    "text": "Die in Absatz 1a dieses Artikels genannten Sanktionen werden nicht bei Verstößen gegen das Erfordernis der Erreichbarkeit nach Artikel 5a Absatz 1 Unterabsatz 2 verhängt, wenn die von Zahlungsdienstleistern geführten Zahlungskonten aufgrund geplanter Wartungsmaßnahmen, die mit einer vorhersehbaren kurzzeitigen Nichtverfügbarkeit einhergehen, oder aufgrund einer geplanten Nichtverfügbarkeit sämtlicher Echtzeitüberweisungen im Rahmen des einschlägigen Zahlungssystems nicht für Echtzeitüberweisungen erreichbar sind, vorausgesetzt die Zahlungsdienstnutzer wurden im Voraus über die geplanten Wartungsmaßnahmen oder die geplante Nichtverfügbarkeit informiert."
-   },
-   {
-    "nr": "1d",
-    "text": "Abweichend von Absatz 1b kann dieser Artikel — wenn die Rechtsordnung des Mitgliedstaats keine Verwaltungssanktionen vorsieht — so angewandt werden, dass die Sanktion von der zuständigen Behörde in die Wege geleitet und von den Justizbehörden verhängt wird, wobei sicherzustellen ist, dass diese Sanktion wirksam, verhältnismäßig und abschreckend ist und die gleiche Wirkung hat wie die von den zuständigen Behörden der Mitgliedstaaten, deren Rechtsordnung Verwaltungssanktionen vorsieht, verhängten Sanktionen. In jedem Fall müssen die verhängten Sanktionen wirksam, verhältnismäßig und abschreckend sein. Die Mitgliedstaaten, deren Rechtsordnung keine Verwaltungssanktionen vorsieht, teilen der Kommission ihre Sanktionen bis zum 9. April 2025 mit und melden ihr unverzüglich jede nachfolgende Änderung dieser Sanktionen.\n(*3) Richtlinie 2013/34/EU des Europäischen Parlaments und des Rates vom 26. Juni 2013 über den Jahresabschluss, den konsolidierten Abschluss und damit verbundene Berichte von Unternehmen bestimmter Rechtsformen und zur Änderung der Richtlinie 2006/43/EG des Europäischen Parlaments und des Rates und zur Aufhebung der Richtlinien 78/660/EWG und 83/349/EWG des Rates (ABl. L 182 vom 29.6.2013, S. 19).“\n\""
-   },
-   {
-    "nr": "4",
-    "text": "Artikel 15 erhält folgende Fassung:\n„Artikel 15\nÜberprüfung"
-   },
-   {
-    "nr": "1",
-    "text": "Die Kommission legt dem Europäischen Parlament, dem Rat, dem Europäischen Wirtschafts- und Sozialausschuss, der EZB und der EBA bis zum 1. Februar 2017 einen Bericht über die Anwendung dieser Verordnung vor und fügt diesem Bericht gegebenenfalls einen Vorschlag bei."
-   },
-   {
-    "nr": "2",
-    "text": "Die Kommission legt dem Europäischen Parlament und dem Rat spätestens bis zum 9. Oktober 2028 einen Bericht vor, dem gegebenenfalls ein Gesetzgebungsvorschlag beigefügt ist. Der Bericht enthält eine Bewertung des Folgenden:\na)\nder Entwicklung der Entgelte für Zahlungskonten sowie für nationale und grenzüberschreitende Überweisungen und Echtzeitüberweisungen in Euro — bzw. in Mitgliedstaaten, deren Währung nicht der Euro ist, dem Gegenwert in der Landeswährung — seit dem 26. Oktober 2022, einschließlich der Auswirkungen von Artikel 5b Absatz 1 auf diese Entgelte; und\nb)\ndes Anwendungsbereichs von Artikel 5d und seiner Wirksamkeit hinsichtlich der Vermeidung einer unnötigen Behinderung von Echtzeitüberweisungen."
-   },
-   {
-    "nr": "3",
-    "text": "Die Zahlungsdienstleister legen ihren zuständigen Behörden Meldungen in Bezug auf Folgendes vor:\na)\ndie Höhe der Entgelte für Überweisungen, Echtzeitüberweisungen und Zahlungskonten;\nb)\nden Anteil der verweigerten Zahlungsausführungen, getrennt für nationale und grenzüberschreitende Zahlungsvorgänge, aufgrund der Anwendung von gezielten finanziellen restriktiven Maßnahmen.\nDie Zahlungsdienstleister legen diese Berichte alle zwölf Monate vor. Der erste Bericht wird am 9. April 2025 vorgelegt und enthält Informationen über die Höhe der Entgelte und über verweigerten Zahlungsausführungen im Zeitraum vom 26. Oktober 2022 bis zum Ende des vorangegangenen Kalenderjahrs."
-   },
-   {
-    "nr": "4",
-    "text": "Bis zum 9. Oktober 2025 und danach jährlich übermitteln die zuständigen Behörden der Kommission und der EBA die Informationen, die ihnen von den Zahlungsdienstleistern gemäß Absatz 3 übermittelt wurden, sowie die Informationen über Umfang und Wert der Echtzeitüberweisungen in Euro, die von in ihrem Mitgliedstaat niedergelassenen Zahlungsdienstleistern im Laufe des vorangegangenen Kalenderjahres sowohl auf nationaler Ebene als auch grenzüberschreitend versandt wurden."
-   },
-   {
-    "nr": "5",
-    "text": "Die EBA arbeitet Entwürfe technischer Durchführungsstandards aus, in denen einheitliche Meldebögen sowie Anweisungen und Methoden für die Verwendung dieser Meldebögen in Bezug auf die in Absatz 3 genannten Meldungen festgelegt werden.\nDie EBA übermittelt der Kommission die in Unterabsatz 1 des vorliegenden Absatzes genannten Entwürfe technischer Durchführungsstandards bis zum 9. Juni 2024.\nDer Kommission wird die Befugnis übertragen, die in Unterabsatz 1 dieses Absatzes genannten technischen Durchführungsstandards gemäß Artikel 15 der Verordnung (EU) Nr. 1093/2010 zu erlassen."
-   },
-   {
-    "nr": "6",
-    "text": "Die Kommission legt dem Europäischen Parlament und dem Rat bis zum 9. April 2027 einen Bericht über die verbleibenden Hindernisse für die Verfügbarkeit und Nutzung von Echtzeitüberweisungen vor. In diesem Bericht wird der Grad der Standardisierung der für die Nutzung von Echtzeitüberweisungen relevanten Technologien bewertet. Gegebenenfalls kann dem Bericht ein Gesetzgebungsvorschlag beigefügt werden.“"
-   },
-   {
-    "nr": "5",
-    "text": "In Artikel 16 wird folgender Absatz angefügt:\n„(9) Wird in einem Mitgliedstaat der Euro vor dem 9. April 2027 als Währung eingeführt, so kommen die Zahlungsdienstleister in diesem Mitgliedstaat den Artikeln 5a, 5b und 5c innerhalb eines Jahres nach dem Tag der Einführung des Euro als Währung dieses Mitgliedstaats nach, sowie spätestens zu den entsprechenden Terminen, die gemäß diesen Artikeln für Zahlungsdienstleister in den Mitgliedstaaten, deren Währung nicht der Euro ist, gelten. Diese Zahlungsdienstleister sind jedoch nicht verpflichtet, den Artikeln 5a, 5b und 5c früher als zu den entsprechenden, für Zahlungsdienstleister in Mitgliedstaaten, deren Währung der Euro ist, festgelegten Terminen nachzukommen.“"
+    "text": "‚Rechtsträgerkennung‘ oder ‚LEI‘ einen einer juristischen Person zugewiesenen eindeutigen alphanumerischen Referenzcode gemäß der Norm ISO 17442;"
    }
   ],
   "datei": "http://publications.europa.eu/resource/celex/32024R0886",
-  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß).",
-  "warnung": "Text möglicherweise unvollständig (Absatz 2, 1, 8, 3, 9, 4 endet mitten im Satz). Bitte an der Quelle «https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R0886» gegenlesen und so kennzeichnen."
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß)."
  },
  "de_kwg_1": {
   "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
-  "abgerufen_am": "2026-12-02T13:23:21.244Z",
+  "abgerufen_am": "2026-12-02T13:50:48.102Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1388,7 +1243,7 @@
  },
  "at_ugb_1": {
   "quelle": "https://www.ris.bka.gv.at/eli/drgbl/1897/219/P1/NOR40069773",
-  "abgerufen_am": "2026-12-02T13:23:21.506Z",
+  "abgerufen_am": "2026-12-02T13:50:48.464Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1416,7 +1271,7 @@
  },
  "at_dsg_4": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/1999/165/A2P4/NOR40212006",
-  "abgerufen_am": "2026-12-02T13:23:22.467Z",
+  "abgerufen_am": "2026-12-02T13:50:49.426Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1456,7 +1311,7 @@
  },
  "at_zadig_50": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P50/NOR40201193",
-  "abgerufen_am": "2026-12-02T13:23:23.473Z",
+  "abgerufen_am": "2026-12-02T13:50:50.422Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1476,7 +1331,7 @@
  },
  "eu_rom1_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02008R0593-20080724",
-  "abgerufen_am": "2026-12-02T13:23:24.783Z",
+  "abgerufen_am": "2026-12-02T13:50:58.345Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1513,7 +1368,7 @@
  },
  "eu_klausel_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:01993L0013-20220528",
-  "abgerufen_am": "2026-12-02T13:23:26.688Z",
+  "abgerufen_am": "2026-12-02T13:51:00.283Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1542,7 +1397,7 @@
  },
  "eu_bruessel_25": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02012R1215-20150226",
-  "abgerufen_am": "2026-12-02T13:23:28.681Z",
+  "abgerufen_am": "2026-12-02T13:51:02.240Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1579,7 +1434,7 @@
  },
  "de_bgh_xizr26_20": {
   "quelle": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
-  "abgerufen_am": "2026-12-02T13:23:30.057Z",
+  "abgerufen_am": "2026-12-02T13:51:03.274Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1599,7 +1454,7 @@
  },
  "de_bgh_erfunden": {
   "quelle": "https://www.rechtsprechung-im-internet.de",
-  "abgerufen_am": "2026-12-02T13:23:30.137Z",
+  "abgerufen_am": "2026-12-02T13:51:03.352Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Aktenzeichen «XI ZR 999/19» ist auf rechtsprechung-im-internet.de nicht verzeichnet. Dort stehen nur Entscheide der obersten Bundesgerichte, nicht der Land- und Oberlandesgerichte.",
@@ -1607,7 +1462,7 @@
  },
  "at_ogh_8ob24_18i": {
   "quelle": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
-  "abgerufen_am": "2026-12-02T13:23:30.652Z",
+  "abgerufen_am": "2026-12-02T13:51:03.974Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1646,7 +1501,7 @@
  },
  "at_ogh_erfunden": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Judikatur",
-  "abgerufen_am": "2026-12-02T13:23:31.213Z",
+  "abgerufen_am": "2026-12-02T13:51:04.647Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Geschäftszahl «8 Ob 999/18z» ist im RIS (Justiz) nicht auffindbar.",
@@ -1654,7 +1509,7 @@
  },
  "zitat_psd2": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T13:22:59.122Z",
+  "abgerufen_am": "2026-12-02T13:50:21.802Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1708,7 +1563,7 @@
  },
  "zitat_dsgvo_buchst": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T13:23:00.916Z",
+  "abgerufen_am": "2026-12-02T13:50:23.491Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1754,7 +1609,7 @@
  },
  "zitat_bgb_307": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__307.html",
-  "abgerufen_am": "2026-12-02T13:23:08.566Z",
+  "abgerufen_am": "2026-12-02T13:50:30.980Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1807,7 +1662,7 @@
  },
  "zitat_zadig_50": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P50/NOR40201193",
-  "abgerufen_am": "2026-12-02T13:23:23.473Z",
+  "abgerufen_am": "2026-12-02T13:50:50.422Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1860,7 +1715,7 @@
  },
  "zitat_bgb_9999": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
-  "abgerufen_am": "2026-12-02T13:23:32.228Z",
+  "abgerufen_am": "2026-12-02T13:51:05.428Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "DE: § 9999 BGB existiert in der geltenden Fassung nicht. | AT: § 9999 BGB wurde im RIS per 2026-12-02 nicht gefunden.",
@@ -1893,7 +1748,7 @@
  },
  "zitat_eugh": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:23:04.971Z",
+  "abgerufen_am": "2026-12-02T13:50:27.471Z",
   "aus_cache": true,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -1938,7 +1793,7 @@
  },
  "zitat_eugh_erfunden": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:23:32.283Z",
+  "abgerufen_am": "2026-12-02T13:51:05.554Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Rechtssache C-999/19 (CELEX 62019CJ0999) ist in CELLAR nicht als Urteil in «de» vorhanden. Möglich: Es gibt sie nicht, sie endete ohne Urteil (z. B. Beschluss), oder sie liegt nur in anderen Sprachen vor.",
@@ -1966,7 +1821,7 @@
  },
  "zitat_bgh": {
   "quelle": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
-  "abgerufen_am": "2026-12-02T13:23:30.057Z",
+  "abgerufen_am": "2026-12-02T13:51:03.274Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2006,7 +1861,7 @@
  },
  "zitat_ogh": {
   "quelle": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
-  "abgerufen_am": "2026-12-02T13:23:30.652Z",
+  "abgerufen_am": "2026-12-02T13:51:03.974Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -2065,7 +1920,7 @@
  },
  "suche_eu_zahlungskonten": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T13:23:50.549Z",
+  "abgerufen_am": "2026-12-02T13:51:07.108Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2083,7 +1938,7 @@
  },
  "suche_de_zahlungsdienste": {
   "quelle": "https://www.gesetze-im-internet.de/gii-toc.xml",
-  "abgerufen_am": "2026-12-02T13:23:07.203Z",
+  "abgerufen_am": "2026-12-02T13:50:29.657Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2113,7 +1968,7 @@
  },
  "de_pfad_kredwg": {
   "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
-  "abgerufen_am": "2026-12-02T13:23:21.244Z",
+  "abgerufen_am": "2026-12-02T13:50:48.102Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2381,7 +2236,7 @@
  },
  "zitat_bge_150_999": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T13:23:52.913Z",
+  "abgerufen_am": "2026-12-02T13:51:09.477Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "BGE 150 III 999 wurde auf entscheidsuche.ch nicht als Entscheid gefunden. Seite 999 liegt weit hinter dem letzten bekannten Entscheid dieses Bandes (ab Seite 423). Vermutlich ist das Zitat falsch.",
@@ -2411,7 +2266,7 @@
  },
  "or_100_naechste": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T13:22:24.878Z",
+  "abgerufen_am": "2026-12-02T13:49:48.074Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -2441,7 +2296,7 @@
  },
  "de_bgb_stichtag": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
-  "abgerufen_am": "2026-12-02T13:23:08.566Z",
+  "abgerufen_am": "2026-12-02T13:50:30.980Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2470,7 +2325,7 @@
  },
  "eu_9546_17": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:01995L0046-20031120",
-  "abgerufen_am": "2026-12-02T13:23:55.367Z",
+  "abgerufen_am": "2026-12-02T13:51:11.819Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2504,7 +2359,7 @@
  },
  "suche_at_zahlungsdienste": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
-  "abgerufen_am": "2026-12-02T13:23:55.535Z",
+  "abgerufen_am": "2026-12-02T13:51:11.994Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -2519,7 +2374,7 @@
  },
  "pin_bge_e25": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-135-III-1_2009.html",
-  "abgerufen_am": "2026-12-02T13:23:55.696Z",
+  "abgerufen_am": "2026-12-02T13:51:12.116Z",
   "aus_cache": false,
   "verifiziert": true,
   "datum": "2009-01-01",
@@ -2554,7 +2409,7 @@
  },
  "pin_bge_e99": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-135-III-1_2009.html",
-  "abgerufen_am": "2026-12-02T13:23:55.696Z",
+  "abgerufen_am": "2026-12-02T13:51:12.116Z",
   "aus_cache": true,
   "verifiziert": false,
   "datum": "2009-01-01",
@@ -2589,7 +2444,7 @@
  },
  "pin_eugh_rn47": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:23:04.971Z",
+  "abgerufen_am": "2026-12-02T13:50:27.471Z",
   "aus_cache": true,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -2597,7 +2452,7 @@
   "kopf": "URTEIL DES GERICHTSHOFS (Erste Kammer)\n11. November 2020 (\n*1\n)\n„Vorlage zur Vorabentscheidung – Verbraucherschutz – Richtlinie (EU) 2015/2366 – Zahlungsdienste im Binnenmarkt – Art. 4 Nr. 14 – Begriff ‚Zahlungsinstrument‘ – Personalisierte multifunktionale Bankkarten – Nahfeldkommunikationsfunktion (NFC) – Art. 52 Nr. 6 Buchst. a und Art. 54 Abs. 1 – Dem Nutzer zu übermittelnde Informationen – Änderungen der Bedingungen eines Rahmenvertrags – Stillschweigende Zustimmung – Art. 63 Abs. 1 Buchst. a und b – Mit Zahlungsdiensten verbundene Rechte und Pflichten – Ausnahme für Kleinbetragszahlungsinstrumente – Tatbestandsmerkmale – Zahlungsinstrument, das nicht gesperrt werden kann – Zahlungsinstrument, das anonym genutzt wird – Zeitliche Begrenzung der Wirkungen des Urteils“\nIn der Rechtssache C-287/19\nbetreffend ein Vorabentscheidungsersuchen nach Art. 267 AEUV, eingereicht vom Obersten Gerichtshof (Österreich) mit Entscheidung vom 25. Januar 2019, beim Gerichtshof eingegangen am 5. April 2019, in dem Verfahren\nDenizBank AG\ngegen\nVerein für Konsumenteninformation\nerlässt\nDER GERICHTSHOF (Erste Kammer)\nunter Mitwirkung des Kammerpräsidenten J.-C. Bonichot, des Richters L. Bay Larsen, der Richterin C. Toader sowie der Richter M. Safjan und N. Jääskinen (Berichterstatter),\nGeneralanwalt: M. Campos Sánchez-Bordona,\nKanzler: M. Krausenböck, Verwaltungsrätin,\naufgrund des schriftlichen Verfahrens und auf die mündliche Verhandlung vom 13. Februar 2020,\nunter Berücksichtigung der Erklär",
   "tenor": "für Recht erkannt:\n1.\nArt. 52 Nr. 6 Buchst. a in Verbindung mit Art. 54 Abs. 1 der Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates vom 25. November 2015 über Zahlungsdienste im Binnenmarkt, zur Änderung der Richtlinien 2002/65/EG, 2009/110/EG und 2013/36/EU und der Verordnung (EU) Nr. 1093/2010 sowie zur Aufhebung der Richtlinie 2007/64/EG ist dahin auszulegen, dass er die Informationen und Vertragsbedingungen bestimmt, die von einem Zahlungsdienstleister mitzuteilen sind, der mit dem Nutzer seiner Dienste gemäß den in diesen Bestimmungen vorgesehenen Modalitäten eine Vermutung der Zustimmung zur Änderung des zwischen ihnen geschlossenen Rahmenvertrags vereinbaren möchte, dass er aber keine Beschränkungen hinsichtlich der Eigenschaft des Nutzers oder der Art der Vertragsbedingungen, die Gegenstand einer solchen Vereinbarung sein können, festlegt; hiervon unberührt bleibt jedoch, wenn es sich bei dem Nutzer um einen Verbraucher handelt, die Möglichkeit der Prüfung, ob diese Klauseln im Licht der Bestimmungen der Richtlinie 93/13/EWG des Rates vom 5. April 1993 über missbräuchliche Klauseln in Verbraucherverträgen missbräuchlich sind.\n2.\nArt. 4 Nr. 14 der Richtlinie 2015/2366 ist dahin auszulegen, dass es sich bei der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte, mit der Kleinbetragszahlungen zulasten des verknüpften Kundenkontos getätigt werden können, um ein „Zahlungsinstrument“ im Sinne dieser Bestimmung handelt.\n3.\nArt. 63 Abs. 1 Buchst. b der Richtlinie 2015/2366 ist dahin auszulegen, dass eine kontaktlose Kleinbetragszahlung unter Verwendung der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte als „anonyme“ Nutzung des fraglichen Zahlungsinstruments im Sinne dieser Ausnahmeregelung anzusehen ist.\n4.\nArt. 63 Abs. 1 Buchst. a der Richtlinie 2015/2366 ist dahin auszulegen, dass sich ein Zahlungsdienstleister, der sich auf die in dieser Bestimmung enthaltene Ausnahmeregelung berufen möchte, nicht darauf beschränken kann, zu behaupten, das betreffende Zahlungsinstrument könne nicht gesperrt oder seine weitere Nutzung nicht verhindert werden, obwohl dies nach dem objektiven Stand der Technik nicht nachweislich unmöglich ist.\nBonichot\nBay Larsen\nToader\nSafjan\nJääskinen\nVerkündet in öffentlicher Sitzung in Luxemburg am 11. November 2020.\nDer Kanzler\nA. Calot Escobar\nDer Präsident der Ersten Kammer\nJ.-C. Bonichot\n(\n*1\n) Verfahrenssprache: Deutsch.",
   "volltext_laenge": 81106,
-  "weiter_ab": 50000,
+  "weiter_ab": null,
   "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
   "ausgelegte_rechtsakte": [
    {
@@ -2637,7 +2492,7 @@
  },
  "pin_eugh_rn999": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T13:23:04.971Z",
+  "abgerufen_am": "2026-12-02T13:50:27.471Z",
   "aus_cache": true,
   "verifiziert": false,
   "celex": "62019CJ0287",
@@ -2645,7 +2500,7 @@
   "kopf": "URTEIL DES GERICHTSHOFS (Erste Kammer)\n11. November 2020 (\n*1\n)\n„Vorlage zur Vorabentscheidung – Verbraucherschutz – Richtlinie (EU) 2015/2366 – Zahlungsdienste im Binnenmarkt – Art. 4 Nr. 14 – Begriff ‚Zahlungsinstrument‘ – Personalisierte multifunktionale Bankkarten – Nahfeldkommunikationsfunktion (NFC) – Art. 52 Nr. 6 Buchst. a und Art. 54 Abs. 1 – Dem Nutzer zu übermittelnde Informationen – Änderungen der Bedingungen eines Rahmenvertrags – Stillschweigende Zustimmung – Art. 63 Abs. 1 Buchst. a und b – Mit Zahlungsdiensten verbundene Rechte und Pflichten – Ausnahme für Kleinbetragszahlungsinstrumente – Tatbestandsmerkmale – Zahlungsinstrument, das nicht gesperrt werden kann – Zahlungsinstrument, das anonym genutzt wird – Zeitliche Begrenzung der Wirkungen des Urteils“\nIn der Rechtssache C-287/19\nbetreffend ein Vorabentscheidungsersuchen nach Art. 267 AEUV, eingereicht vom Obersten Gerichtshof (Österreich) mit Entscheidung vom 25. Januar 2019, beim Gerichtshof eingegangen am 5. April 2019, in dem Verfahren\nDenizBank AG\ngegen\nVerein für Konsumenteninformation\nerlässt\nDER GERICHTSHOF (Erste Kammer)\nunter Mitwirkung des Kammerpräsidenten J.-C. Bonichot, des Richters L. Bay Larsen, der Richterin C. Toader sowie der Richter M. Safjan und N. Jääskinen (Berichterstatter),\nGeneralanwalt: M. Campos Sánchez-Bordona,\nKanzler: M. Krausenböck, Verwaltungsrätin,\naufgrund des schriftlichen Verfahrens und auf die mündliche Verhandlung vom 13. Februar 2020,\nunter Berücksichtigung der Erklär",
   "tenor": "für Recht erkannt:\n1.\nArt. 52 Nr. 6 Buchst. a in Verbindung mit Art. 54 Abs. 1 der Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates vom 25. November 2015 über Zahlungsdienste im Binnenmarkt, zur Änderung der Richtlinien 2002/65/EG, 2009/110/EG und 2013/36/EU und der Verordnung (EU) Nr. 1093/2010 sowie zur Aufhebung der Richtlinie 2007/64/EG ist dahin auszulegen, dass er die Informationen und Vertragsbedingungen bestimmt, die von einem Zahlungsdienstleister mitzuteilen sind, der mit dem Nutzer seiner Dienste gemäß den in diesen Bestimmungen vorgesehenen Modalitäten eine Vermutung der Zustimmung zur Änderung des zwischen ihnen geschlossenen Rahmenvertrags vereinbaren möchte, dass er aber keine Beschränkungen hinsichtlich der Eigenschaft des Nutzers oder der Art der Vertragsbedingungen, die Gegenstand einer solchen Vereinbarung sein können, festlegt; hiervon unberührt bleibt jedoch, wenn es sich bei dem Nutzer um einen Verbraucher handelt, die Möglichkeit der Prüfung, ob diese Klauseln im Licht der Bestimmungen der Richtlinie 93/13/EWG des Rates vom 5. April 1993 über missbräuchliche Klauseln in Verbraucherverträgen missbräuchlich sind.\n2.\nArt. 4 Nr. 14 der Richtlinie 2015/2366 ist dahin auszulegen, dass es sich bei der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte, mit der Kleinbetragszahlungen zulasten des verknüpften Kundenkontos getätigt werden können, um ein „Zahlungsinstrument“ im Sinne dieser Bestimmung handelt.\n3.\nArt. 63 Abs. 1 Buchst. b der Richtlinie 2015/2366 ist dahin auszulegen, dass eine kontaktlose Kleinbetragszahlung unter Verwendung der Nahfeldkommunikationsfunktion (Near Field Communication) einer personalisierten multifunktionalen Bankkarte als „anonyme“ Nutzung des fraglichen Zahlungsinstruments im Sinne dieser Ausnahmeregelung anzusehen ist.\n4.\nArt. 63 Abs. 1 Buchst. a der Richtlinie 2015/2366 ist dahin auszulegen, dass sich ein Zahlungsdienstleister, der sich auf die in dieser Bestimmung enthaltene Ausnahmeregelung berufen möchte, nicht darauf beschränken kann, zu behaupten, das betreffende Zahlungsinstrument könne nicht gesperrt oder seine weitere Nutzung nicht verhindert werden, obwohl dies nach dem objektiven Stand der Technik nicht nachweislich unmöglich ist.\nBonichot\nBay Larsen\nToader\nSafjan\nJääskinen\nVerkündet in öffentlicher Sitzung in Luxemburg am 11. November 2020.\nDer Kanzler\nA. Calot Escobar\nDer Präsident der Ersten Kammer\nJ.-C. Bonichot\n(\n*1\n) Verfahrenssprache: Deutsch.",
   "volltext_laenge": 81106,
-  "weiter_ab": 50000,
+  "weiter_ab": null,
   "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
   "ausgelegte_rechtsakte": [
    {
@@ -2685,7 +2540,7 @@
  },
  "zitat_dsgvo_nr": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T13:23:00.916Z",
+  "abgerufen_am": "2026-12-02T13:50:23.491Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2836,7 +2691,7 @@
  },
  "zitat_lu_6bis": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
-  "abgerufen_am": "2026-12-02T13:23:13.516Z",
+  "abgerufen_am": "2026-12-02T13:50:36.015Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -2880,7 +2735,7 @@
  },
  "zitat_lu_lsp": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
-  "abgerufen_am": "2026-12-02T13:23:13.516Z",
+  "abgerufen_am": "2026-12-02T13:50:36.015Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -2936,7 +2791,7 @@
  },
  "zitat_rl_emd2": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02009L0110-20180113",
-  "abgerufen_am": "2026-12-02T13:23:57.798Z",
+  "abgerufen_am": "2026-12-02T13:51:14.297Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2982,7 +2837,7 @@
  },
  "zitat_vo_sepa": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02012R0260-20240408",
-  "abgerufen_am": "2026-12-02T13:23:59.899Z",
+  "abgerufen_am": "2026-12-02T13:51:16.400Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -3028,7 +2883,7 @@
  },
  "de_pfad_zag2018": {
   "quelle": "https://www.gesetze-im-internet.de/zag_2018/__1.html",
-  "abgerufen_am": "2026-12-02T13:23:09.985Z",
+  "abgerufen_am": "2026-12-02T13:50:32.547Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -3192,7 +3047,7 @@
  },
  "lu_aml_2": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2004/11/12/n1/consolide/20260808/fr/html",
-  "abgerufen_am": "2026-12-02T13:24:02.171Z",
+  "abgerufen_am": "2026-12-02T13:51:18.703Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -3215,10 +3070,114 @@
  },
  "lu_lsf_ohne_datei": {
   "quelle": "https://data.legilux.public.lu/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T13:24:04.957Z",
+  "abgerufen_am": "2026-12-02T13:51:21.458Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Legilux verzeichnet für loi/1993/04/05/n1 eine konsolidierte Fassung (20260711), stellt aber keine Textdatei bereit. Wortlaut nicht abrufbar; auf legilux.public.lu im Browser prüfen.",
   "rechtsordnung": "LU"
+ },
+ "pin_c549_rn84": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62023CJ0549",
+  "abgerufen_am": "2026-12-02T13:51:21.875Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "celex": "62023CJ0549",
+  "rechtssache": "C-549/23",
+  "kopf": "URTEIL DES GERICHTSHOFS (Zweite Kammer)\n16. April 2026 (\n*1\n)\n„Vorlage zur Vorabentscheidung – Zahlungsdienste im Binnenmarkt – Verordnung (EU) 2015/751 – Art. 2 Nr. 10 – Interbankenentgelte für kartengebundene Zahlungsvorgänge – Art. 2 Nr. 11 – Nettovergütung – Art. 4 – Obergrenze für die Höhe dieser Entgelte – Art. 5 – Umgehungsverbot – Vergütungen, die ein Co-Branding-Partner von einem Drei-Parteien-Kartenzahlverfahren erhält – Anwendung dieser Obergrenze auf diese Vergütungen – Abzug des Wertes der vom Co-Branding-Partner erbrachten Leistungen“\nIn der Rechtssache C‑549/23\nbetreffend ein Vorabentscheidungsersuchen nach Art. 267 AEUV, eingereicht vom College van Beroep voor het bedrijfsleven (Oberster Verwaltungsgerichtshof für Handel und Industrie, Niederlande) mit Entscheidung vom 29. August 2023, beim Gerichtshof eingegangen am gleichen Tag, in dem Verfahren\nAmerican Express Europe SA,\nAmerican Express Carte France SA,\nVisa Europe Ltd,\nMastercard Europe SA,\nKoninklijke Luchtvaart Maatschappij NV\ngegen\nAutoriteit Consument en Markt,\nBeteiligte:\nInternational Card Services BV,\nund\nAutoriteit Consument en Markt\ngegen\nAmerican Express Europe SA,\nAmerican Express Carte France SA,\nVisa Europe Ltd,\nMastercard Europe SA,\nKoninklijke Luchtvaart Maatschappij NV,\nBeteiligte:\nInternational Card Services BV,\nerlässt\nDER GERICHTSHOF (Zweite Kammer)\nunter Mitwirkung der Kammerpräsidentin K. Jürimäe, des Präsidenten des Gerichtshofs K. Lenaerts in Wahrnehmung der Aufgaben eines Richters",
+  "tenor": "für Recht erkannt:\n1.\nArt. 2 Nr. 11 der Verordnung (EU) 2015/751 des Europäischen Parlaments und des Rates vom 29. April 2015 über Interbankenentgelte für kartengebundene Zahlungsvorgänge ist dahin auszulegen, dass die Gesamtnettosumme der Zahlungen, Rabatte und Anreize, die ein Co-Branding-Partner von einem Drei-Parteien-Kartenzahlverfahren erhält, auch dann als „Nettovergütung“ im Sinne dieser Bestimmung betrachtet werden kann, wenn dieser Co-Branding-Partner selbst kein „Emittent“ im Sinne von Art. 2 Nr. 2 dieser Verordnung ist, sofern die Vergütungen, die Bestandteil dieser Summe sind, den gleichen Zweck oder die gleiche Wirkung wie ein Interbankenentgelt haben.\n2.\nDie Art. 4 und 5 in Verbindung mit Art. 2 Nrn. 10 und 11 der Verordnung 2015/751 sind dahin auszulegen, dass die Nettovergütung in den Anwendungsbereich des in Art. 5 dieser Verordnung vorgesehenen Umgehungsverbots fällt.\n3.\nArt. 5 der Verordnung 2015/751 ist dahin auszulegen, dass die Voraussetzung, nach der die vereinbarte Vergütung, einschließlich Nettovergütungen, „mit gleichem Zweck oder gleicher Wirkung wie ein Interbankenentgelt“ erfolgen muss, die Feststellung erfordert, ob eine Vergütung, die zwischen einem Co-Branding-Partner, der kein Emittent ist, und einem Drei-Parteien-Kartenzahlverfahren in Bezug auf Zahlungsvorgänge oder Tätigkeiten im Zusammenhang mit den betreffenden Karten vereinbart wurde, den gleichen Zweck oder aber die gleiche Anreizwirkung wie ein solches Interbankenentgelt hat, was bedeutet, dass der Zweck oder die Wirkung dieser Vergütung auf den Anreiz für den Verbraucher, die Karten zu nutzen, zu berücksichtigen ist.\n4.\nArt. 2 Nr. 11 der Verordnung 2015/751 ist dahin auszulegen, dass ein „Händlerentgelt“, das von einem Co-Branding-Partner an ein Drei-Parteien-Kartenzahlverfahren gezahlt wird, nicht von den Zahlungen, Rabatten und Anreizen abgezogen werden kann, die dieser Partner von diesem Kartenzahlverfahren in Bezug auf einen kartengebundenen Zahlungsvorgang oder damit verbundene Tätigkeiten erhält.\n5.\nArt. 2 Nr. 11 der Verordnung 2015/751 ist dahin auszulegen, dass er es erlaubt, bei der Berechnung der Nettovergütung von der Gesamtsumme, die der Co-Branding-Partner vom Drei-Parteien-Kartenzahlverfahren erhält, nicht nur die von diesem Partner gezahlten monetären Vergütungen abzuziehen, sondern auch die nicht monetären Leistungen, die dieser Partner an dieses Kartenzahlverfahren erbringt und die unter Berücksichtigung ihres tatsächlichen wirtschaftlichen Werts zu bewerten sind.\nUnterschriften\n(\n*1\n) Verfahrenssprache: Niederländisch.",
+  "volltext_laenge": 63783,
+  "weiter_ab": null,
+  "link": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62023CJ0549",
+  "ausgelegte_rechtsakte": [
+   {
+    "celex": "32015R0751",
+    "in_kraft": true
+   }
+  ],
+  "quellenangabe": "Quelle: Amt für Veröffentlichungen der EU (CELLAR). Massgeblich ist die in der Sammlung der Rechtsprechung veröffentlichte Fassung.",
+  "an_quelle_geprueft": true,
+  "existiert": true,
+  "pinpoint_gefunden": true,
+  "pinpoint": "Rn. 84",
+  "pinpoint_auszug": "84\nWas den Wert der nicht monetären Vergütungen anbelangt, so ist dieser anhand ihres wirtschaftlichen Werts zu bestimmen. Würde nämlich der Wert der nicht monetären Vergütungen vertraglich durch das Drei-Parteien-Kartenzahlverfahren und den Co-Branding-Partner bestimmt, könnte dieser Wert zu hoch angesetzt werden, um die vom Kartensystem an den Co-Branding-Partner gezahlte Vergütung auszugleichen. Dies würde aber das Ziel der Verordnung 2015/751 beeinträchtigen, gleiche Wettbewerbsbedingungen auf dem Markt zu gewährleisten und die Transaktionskosten für die Verbraucher bei kartengebundenen Zahlungsvorgängen zu verringern. Daher ist es Sache des vorlegenden Gerichts, den wirtschaftlichen We",
+  "format_gueltig": true,
+  "bestandteile": {
+   "art": "eugh",
+   "roh": "C-549/23 Rn. 84",
+   "position": 0,
+   "geschaeftsnummer": "C-549/23",
+   "erwaegung": "84",
+   "normalisiert": {
+    "de": "EuGH, Rs. C-549/23, Rn. 84",
+    "fr": "CJUE, aff. C-549/23, point 84",
+    "it": "CGUE, causa C-549/23, punto 84"
+   }
+  },
+  "grund": null,
+  "normalisiert": {
+   "de": "EuGH, Rs. C-549/23, Rn. 84",
+   "fr": "CJUE, aff. C-549/23, point 84",
+   "it": "CGUE, causa C-549/23, punto 84"
+  }
+ },
+ "eu_amlr_90": {
+  "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1624",
+  "abgerufen_am": "2026-12-02T13:51:25.745Z",
+  "aus_cache": false,
+  "verifiziert": true,
+  "rechtsordnung": "EU",
+  "erlass": "CELEX 32024R1624",
+  "celex": "32024R1624",
+  "in_kraft": true,
+  "stand_der_fassung": "Amtsblatt; konsolidierte Fassung 02024R1624-20240619 ohne Text in CELLAR",
+  "artikel": "Artikel 90",
+  "marginalie": "Inkrafttreten und Geltungsbeginn",
+  "absaetze": [
+   {
+    "nr": "",
+    "text": "Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der Europäischen Union in Kraft.\nSie gilt ab dem 10. Juli 2027 mit Ausnahme für in Artikel 3 Ziffer 3 Buchstaben n und o genannten Verpflichteten, für die sie ab dem 10. Juli 2029 gilt."
+   }
+  ],
+  "datei": "http://publications.europa.eu/resource/celex/32024R1624",
+  "hinweis": "Amtlicher EU-Wortlaut, unverändert (inklusive ß)."
+ },
+ "antwort_pruefen_test": {
+  "quelle": null,
+  "abgerufen_am": "2026-12-02T13:51:26.841Z",
+  "aus_cache": false,
+  "verifiziert": false,
+  "zitate_gefunden": 3,
+  "zitate_geprueft": 3,
+  "maengel": 2,
+  "zitate": [
+   {
+    "zitat": "Art. 100 Abs. 1 OR",
+    "existiert": true,
+    "verifiziert": true,
+    "link": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100"
+   },
+   {
+    "zitat": "BGE 135 III 1 E. 9.9",
+    "existiert": true,
+    "verifiziert": false,
+    "pinpoint": "E. 9.9",
+    "pinpoint_gefunden": false,
+    "befund": "Den Entscheid gibt es, aber E. 9.9 wurde im Volltext nicht gefunden. Pinpoint prüfen; so nicht zitieren.",
+    "link": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-135-III-1_2009.html"
+   },
+   {
+    "zitat": "Art. 9999 OR",
+    "existiert": false,
+    "verifiziert": false,
+    "befund": "Art. 9999 OR existiert in der Fassung vom 2026-10-01 nicht.",
+    "link": "https://fedlex.data.admin.ch/sparqlendpoint"
+   }
+  ],
+  "zeilen_ohne_marke": [
+   {
+    "zeile": 3,
+    "auszug": "Dazu Art. 9999 OR ohne Marke."
+   }
+  ]
  }
 }

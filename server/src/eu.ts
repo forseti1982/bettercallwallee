@@ -125,7 +125,9 @@ export function euArtikelHerausschneiden(html: string, artikel: string, sprache:
   const id = `art_${artikel.trim().toLowerCase()}`;
   const start = html.indexOf(`id="${id}"`);
   if (start < 0) return euArtikelFlach(html, artikel, sprache);
-  const naechster = html.slice(start + id.length + 4).search(/class="eli-subdivision" id="art_|id="anx_|class="eli-container"/);
+  // Ende: nächster Artikel, Anhang, oder Schlussteil des Amtsblatts (Unterschriften, Fussnoten).
+  // Sonst hängen beim letzten Artikel einer Verordnung die Fussnoten als «Absätze» an (Art. 90 AMLR).
+  const naechster = html.slice(start + id.length + 4).search(/class="eli-subdivision" id="art_|id="anx_|class="eli-container"|class="oj-final"|class="final"|class="oj-signatory"|class="signatory"|class="oj-note"|class="note"|id="ntr\d/);
   // Schnitt fällt in das Anfangs-Tag des nächsten Elements («<div class=…»): angeschnittenes Tag entfernen
   const block = html.slice(start, naechster < 0 ? undefined : start + id.length + 4 + naechster).replace(/<[^>]*$/, "");
   const titel = /class="(?:oj-sti-art|stitle-article-norm)"[^>]*>([\s\S]*?)<\/p>/.exec(block)?.[1];

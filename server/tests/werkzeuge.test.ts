@@ -596,3 +596,22 @@ describe("Testrunde 17: Luxemburg Geldwäsche und Finanzsektor", () => {
     assert.match(String(r.fehler), /keine Textdatei/);
   });
 });
+
+describe("Testrunden 19 bis 21: Pinpoints im ganzen Text, Fussnoten, Selbstkontrolle", () => {
+  test("C-549/23 Rn. 84 liegt hinter 50'000 Zeichen und wird trotzdem bestätigt", async () => {
+    const r = await w.zitat_pruefen({ zitat: "C-549/23 Rn. 84" });
+    assert.equal(r.verifiziert, true, String(r.fehler));
+  });
+  test("Art. 90 AMLR ohne Fussnoten des Amtsblatts", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "EU", gesetz: "AMLR", artikel: "90", stichtag: STICHTAG });
+    assert.ok((r.absaetze as unknown[]).length < 5);
+    assert.doesNotMatch(text(r), /ABl\. C 210/);
+  });
+  test("antwort_pruefen findet falschen Pinpoint, erfundenen Artikel und Zeile ohne Marke", async () => {
+    const r = await w.antwort_pruefen({ text: "Kurzantwort: Nichtig nach Art. 100 Abs. 1 OR [Fedlex](https://www.fedlex.admin.ch).\nGestützt auf BGE 135 III 1 E. 9.9 [BGer].\nDazu Art. 9999 OR ohne Marke." });
+    assert.equal(r.zitate_geprueft, 3);
+    assert.equal(r.maengel, 2);
+    assert.equal(r.verifiziert, false);
+    assert.deepEqual((r.zeilen_ohne_marke as { zeile: number }[]).map((z) => z.zeile), [3]);
+  });
+});
