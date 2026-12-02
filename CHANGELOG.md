@@ -1,6 +1,17 @@
 # Änderungen
 
-## 0.3.0 (02.12.2026, in Arbeit auf dem Weg zu 1.0)
+## 1.0.0 (02.12.2026)
+
+Ergebnis aus 27 Testrunden, drei Testzyklen mit unabhängiger Bewertung (7,8 → 9,1 → 9,3 von 10 Punkten) und drei Kontrollläufen. Abnahme in `docs/abnahme-v1.md`.
+
+**Neu gegenüber 0.3.0**
+- Randnummern bei BGH (Rn.) und Punkte bei OGH (Pkt.) werden am Volltext geprüft
+- Stop-Hook prüft die Form jeder Antwort technisch (Kurzantwort zuerst, höchstens zwei Sätze, keine Status- oder englischen Zeilen, keine Bemerkungen über Tests)
+- `antwort_pruefen` für die Selbstkontrolle der ganzen Antwort; Pinpoint-Prüfung über den ganzen Volltext
+- Anwälte suchen bei älteren BGE nach neuerer Praxis
+- 90 automatische Tests ohne Netz; Formprüfung von Testantworten (`tests/antworten-bewerten.ts`)
+
+## 0.3.0 (02.12.2026)
 
 Ergebnis aus 18 Testrunden und zwei Testzyklen mit unabhängiger Bewertung.
 

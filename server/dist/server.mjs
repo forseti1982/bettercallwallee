@@ -36773,7 +36773,7 @@ function artikelHerausschneiden(xml, artikel) {
 
 // src/http.ts
 import { appendFileSync } from "node:fs";
-var VERSION = "0.2.0";
+var VERSION = "1.0.0";
 var USER_AGENT = `bettercallwallee/${VERSION} (Claude-Plugin; Rechtsrecherche)`;
 var QuellenFehler = class extends Error {
 };

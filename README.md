@@ -1,4 +1,4 @@
-# BettercallWallee 0.2.0
+# BettercallWallee 1.0.0
 
 Rechtsrecherche und Vorprüfung für Claude Code nach Schweizer, EU-, deutschem, österreichischem und luxemburgischem Recht, mit Schwerpunkt Zahlungsverkehr. 27 Fachanwälte prüfen Rechtsfragen und Vertragsklauseln, ein Gegenanwalt greift jedes Ergebnis an. Jede Rechtsaussage wird am amtlichen Text belegt und gekennzeichnet.
 
@@ -15,7 +15,9 @@ Rechtsrecherche und Vorprüfung für Claude Code nach Schweizer, EU-, deutschem,
 
 Kennzeichnung jeder Rechtsaussage: `[Fedlex]`, `[EU]`, `[DE]`, `[AT]`, `[LU]` (Gesetz), `[BGer]`, `[EuGH]`, `[BGH]`, `[OGH]`, `[Entscheid]` (Rechtsprechung), je mit Link, oder `[nicht verifiziert]`. Was laut Quelle nicht existiert, heisst `[nicht existent]`.
 
-Vor jeder Ausgabe prüft `antwort_pruefen` die ganze Antwort: jedes Zitat an der Quelle, inklusive Erwägung (BGE, BGer) und Randnummer (EuGH), und jede Zeile mit Zitat ohne Marke.
+Vor jeder Ausgabe prüft `antwort_pruefen` die ganze Antwort: jedes Zitat an der Quelle, inklusive Erwägung (BGE, BGer), Randnummer (EuGH, BGH) und Punkt (OGH), und jede Zeile mit Zitat ohne Marke. Ein Stop-Hook prüft danach die Form (Kurzantwort zuerst, höchstens zwei Sätze, keine Statusmeldungen).
+
+Abnahme: [docs/abnahme-v1.md](docs/abnahme-v1.md).
 
 ## Rechtsordnungen und Quellen
 

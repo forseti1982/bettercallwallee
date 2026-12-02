@@ -4,7 +4,7 @@
 
 import { appendFileSync } from "node:fs";
 
-export const VERSION = "0.2.0";
+export const VERSION = "1.0.0";
 const USER_AGENT = `bettercallwallee/${VERSION} (Claude-Plugin; Rechtsrecherche)`;
 
 export interface HttpAntwort {
