@@ -5,7 +5,7 @@ import { cacheGroesse, cacheOrdner } from "./cache.ts";
 import { entscheideSuchen, entscheidHolen, QUELLENANGABE, SUCHE, type SuchParameter } from "./entscheide.ts";
 import { CELLAR_SPARQL, euArtikelHolen, euRechtsprechungZu, euUrteilHolen, type EuSprache } from "./eu.ts";
 import { artikelHolen, gesetzSuchen, SPARQL, type Sprache } from "./fedlex.ts";
-import { atArtikelHolen, deArtikelHolen } from "./national.ts";
+import { atArtikelHolen, deArtikelHolen, luArtikelHolen, LU_SPARQL } from "./national.ts";
 import { VERSION, type Abrufer } from "./http.ts";
 import { zitateExtrahieren, zitatFormat, type Zitat } from "./zitate.ts";
 
@@ -25,9 +25,9 @@ function fehler(e: unknown, quelle: string | null): Antwort {
   return { quelle, abgerufen_am: jetzt(), aus_cache: false, verifiziert: false, fehler: e instanceof Error ? e.message : String(e) };
 }
 
-export type Rechtsordnung = "CH" | "EU" | "DE" | "AT";
+export type Rechtsordnung = "CH" | "EU" | "DE" | "AT" | "LU";
 const QUELLE_JE_RO: Record<string, string> = {
-  CH: SPARQL, EU: CELLAR_SPARQL, DE: "https://www.gesetze-im-internet.de", AT: "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
+  CH: SPARQL, EU: CELLAR_SPARQL, DE: "https://www.gesetze-im-internet.de", AT: "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht", LU: LU_SPARQL,
 };
 
 /** «100 Abs. 1», «28 Abs. 3», «73(1)» → Artikel und Absatz */
@@ -65,9 +65,9 @@ export function werkzeuge(abruf: Abrufer) {
             hinweis: "Amtlicher EU-Wortlaut, unverändert (inklusive ß).",
           };
         }
-        if (ro === "DE" || ro === "AT") {
-          const { artikel, absatz } = artikelUndAbsatz(a.artikel);
-          const r = ro === "DE" ? await deArtikelHolen(abruf, a.gesetz, artikel) : await atArtikelHolen(abruf, a.gesetz, artikel, stichtag);
+        if (ro === "DE" || ro === "AT" || ro === "LU") {
+          const { artikel, absatz } = ro === "LU" ? { artikel: a.artikel.replace(/\s*(?:Abs\.|al\.|para\.?)\s*(\d+[a-z]?)$|\s*\((\d+[a-z]?)\)$/i, ""), absatz: /(?:Abs\.|al\.|para\.?)\s*(\d+[a-z]?)$|\((\d+[a-z]?)\)$/i.exec(a.artikel)?.slice(1).find(Boolean) } : artikelUndAbsatz(a.artikel);
+          const r = ro === "DE" ? await deArtikelHolen(abruf, a.gesetz, artikel) : ro === "AT" ? await atArtikelHolen(abruf, a.gesetz, artikel, stichtag) : await luArtikelHolen(abruf, a.gesetz, artikel, stichtag);
           const w = r.wert;
           let absaetze = w.artikel.absaetze;
           if (absatz) {
@@ -81,7 +81,7 @@ export function werkzeuge(abruf: Abrufer) {
             ...(ro === "DE" && { hinweis: "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt." }),
           };
         }
-        if (ro !== "CH") throw new Error(`Rechtsordnung «${ro}» ist noch nicht angebunden. Verfügbar: CH, EU, DE, AT.`);
+        if (ro !== "CH") throw new Error(`Rechtsordnung «${ro}» ist noch nicht angebunden. Verfügbar: CH, EU, DE, AT, LU. Litauen (LT): amtliche Portale blocken maschinelle Abrufe. Frankreich (FR): braucht ein Légifrance-Konto (PISTE).`);
         const r = await artikelHolen(abruf, a.gesetz, a.artikel, (a.sprache ?? "de") as Sprache, stichtag);
         const e = r.ergebnis;
         return {
@@ -190,6 +190,7 @@ export function werkzeuge(abruf: Abrufer) {
         await pruefe("EU CELLAR", CELLAR_SPARQL, { method: "POST", headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent("ASK { ?s ?p ?o }") }),
         await pruefe("DE gesetze-im-internet.de", "https://www.gesetze-im-internet.de/bgb/", { method: "HEAD" }),
         await pruefe("AT RIS", "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Titel=ABGB&Abschnitt.Von=1&Abschnitt.Bis=1&Abschnitt.Typ=Paragraph", { method: "GET" }),
+        await pruefe("LU Legilux", LU_SPARQL, { method: "POST", headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent("ASK { ?s ?p ?o }") }),
         await pruefe("entscheidsuche.ch", SUCHE, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"size":0,"query":{"match_all":{}}}' }),
       ];
       return {

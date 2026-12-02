@@ -10,7 +10,7 @@ import { QuellenFehler, type Abrufer } from "./http.ts";
 export const AT_API = "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht";
 
 export interface NationalerArtikel {
-  rechtsordnung: "DE" | "AT";
+  rechtsordnung: "DE" | "AT" | "LU";
   erlass: string;
   abkuerzung: string;
   stand: string | null;
@@ -168,5 +168,83 @@ export async function atArtikelHolen(abruf: Abrufer, gesetz: string, paragraph: 
       link: b.Eli ?? d.Data.Metadaten.Allgemein.DokumentUrl,
       datei: xmlUrl,
     } satisfies NationalerArtikel,
+  };
+}
+
+// ---------- Luxemburg ----------
+// Quelle: Legilux (Service central de législation), SPARQL mit JOLux und konsolidierte Fassungen als Akoma Ntoso.
+// Luxemburgische Gesetze haben kaum Abkürzungen: Auflösung über ELI-Pfad oder Stichworte im Titel.
+
+export const LU_SPARQL = "https://data.legilux.public.lu/sparqlendpoint";
+const LU_ELI = "http://data.legilux.public.lu/eli/etat/leg/";
+
+async function luSparql(abruf: Abrufer, abfrage: string): Promise<Record<string, { value: string }>[]> {
+  const res = await abruf(LU_SPARQL, {
+    method: "POST",
+    headers: { Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" },
+    body: "query=" + encodeURIComponent(`PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>\n${abfrage}`),
+  });
+  if (res.status !== 200) throw new QuellenFehler(`Legilux-SPARQL antwortet mit HTTP ${res.status}.`);
+  try { return (JSON.parse(res.text) as { results: { bindings: Record<string, { value: string }>[] } }).results.bindings; }
+  catch { throw new QuellenFehler("Legilux-SPARQL lieferte keine lesbare Antwort."); }
+}
+
+export async function luArtikelHolen(abruf: Abrufer, gesetz: string, artikel: string, stichtag: string) {
+  const g = gesetz.trim();
+  let werk: string;
+  let titel = "";
+  const eli = /((?:loi|rgd|code|agd|rmin)\/\d{4}\/\d{2}\/\d{2}\/[a-z]\d+)/i.exec(g);
+  if (eli) {
+    werk = LU_ELI + eli[1].toLowerCase();
+  } else {
+    const wort = nurStichwort(g).toLowerCase().replace(/'/g, "’");
+    const t = await gecacht(`lu:titel:${wort}`, TTL_GESETZ, () => luSparql(abruf, `SELECT DISTINCT ?werk ?titel WHERE {
+  ?akt jolux:isMemberOf ?werk ; jolux:isRealizedBy ?e ; jolux:typeDocument <http://data.legilux.public.lu/resource/authority/resource-type/LOI> .
+  ?e jolux:title ?titel . FILTER(STRSTARTS(STR(?akt), STR(?werk))) FILTER(CONTAINS(LCASE(STR(?titel)), "${wort}"))
+  FILTER(STRSTARTS(LCASE(STR(?titel)), "loi du"))
+  FILTER EXISTS { ?k jolux:isMemberOf ?werk ; a jolux:Consolidation }
+} LIMIT 10`));
+    if (t.wert.length === 0) throw new Error(`Kein luxemburgisches Gesetz mit konsolidierter Fassung zu «${g}» gefunden. Tipp: ELI-Pfad wie «loi/2009/11/10/n1» angeben.`);
+    if (t.wert.length > 1) throw new Error(`«${g}» ist mehrdeutig: ${t.wert.map((r) => `${r.werk.value.replace(LU_ELI, "")} (${r.titel.value.slice(0, 80)})`).join("; ")}. Bitte ELI-Pfad angeben.`);
+    werk = t.wert[0].werk.value;
+    titel = t.wert[0].titel.value;
+  }
+  const k = await gecacht(`lu:kons:${werk}:${stichtag}`, TTL_GESETZ, () => luSparql(abruf, `SELECT ?k ?f WHERE {
+  ?k jolux:isMemberOf <${werk}> ; a jolux:Consolidation .
+  FILTER(STRAFTER(STR(?k), "/consolide/") <= "${stichtag.replace(/-/g, "")}")
+  BIND(IRI(CONCAT(STR(?k), "/fr/xml")) AS ?man) ?man jolux:isExemplifiedBy ?f .
+} ORDER BY DESC(?k) LIMIT 1`));
+  if (k.wert.length === 0) throw new Error(`Zu ${werk.replace(LU_ELI, "")} gibt es per ${stichtag} keine konsolidierte Fassung.`);
+  const datei = k.wert[0].f.value.replace(/^http:/, "https:");
+  const stand = /\/consolide\/(\d{4})(\d{2})(\d{2})/.exec(k.wert[0].k.value)!;
+  const xml = await gecacht(`lu:xml:${datei}`, TTL_GESETZ, async () => {
+    const res = await abruf(datei);
+    if (res.status !== 200) throw new QuellenFehler(`Legilux-Datei antwortet mit HTTP ${res.status}.`);
+    return res.text;
+  });
+  const nr = artikel.trim().replace(/^(?:Art(?:icle)?\.?\s*)/i, "").toLowerCase();
+  const ids = nr === "1" || nr === "1er" ? ["article_1er", "article_1"] : [`article_${nr}`];
+  let block: string | null = null;
+  for (const id of ids) {
+    const i = xml.wert.indexOf(`<article id="${id}"`);
+    if (i >= 0) { block = xml.wert.slice(i, xml.wert.indexOf("</article>", i)); break; }
+  }
+  if (!block) throw new Error(`Article ${nr} existiert in der konsolidierten Fassung vom ${stand[1]}-${stand[2]}-${stand[3]} nicht.`);
+  const sauber = block.replace(/<scl:JOLUXWork>[\s\S]*?<\/scl:JOLUXWork>/g, "");
+  const nummer = zuText(/<num>([\s\S]*?)<\/num>/.exec(sauber)?.[1] ?? `Article ${nr}`).replace(/\.$/, "");
+  const ueberschrift = /<heading\b[^>]*>([\s\S]*?)<\/heading>/.exec(sauber)?.[1];
+  const teile = [...sauber.matchAll(/<paragraph\b[\s\S]*?<\/paragraph>/g)].map((p) => zuText(p[0].replace(/<\/(p|num)>/g, " </$1>\n")).replace(/\n\s*/g, "\n"));
+  if (!titel) {
+    const t = await gecacht(`lu:werktitel:${werk}`, TTL_GESETZ, () => luSparql(abruf, `SELECT ?titel WHERE { <${werk}/jo> jolux:isRealizedBy ?e . ?e jolux:title ?titel } LIMIT 1`));
+    titel = t.wert[0]?.titel.value ?? werk.replace(LU_ELI, "");
+  }
+  return {
+    abgerufen_am: xml.abgerufen_am, aus_cache: xml.aus_cache,
+    wert: {
+      rechtsordnung: "LU" as const, erlass: titel.replace(/\\n/g, " ").replace(/\s+/g, " ").trim(), abkuerzung: werk.replace(LU_ELI, ""), stand: `${stand[1]}-${stand[2]}-${stand[3]}`,
+      artikel: { nummer, marginalie: ueberschrift ? zuText(ueberschrift).replace(/\.$/, "") : null, absaetze: absaetzeAus(teile.length ? teile : [zuText(sauber.replace(/<num>[\s\S]*?<\/num>/, ""))]) },
+      link: `https://legilux.public.lu/eli/etat/leg/${werk.replace(LU_ELI, "")}/consolide/${stand[1]}${stand[2]}${stand[3]}/fr/html`,
+      datei,
+    },
   };
 }

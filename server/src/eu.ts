@@ -13,10 +13,21 @@ const CELLAR_CELEX = "http://publications.europa.eu/resource/celex/";
 const SPRACHE = { de: "deu", fr: "fra", it: "ita", en: "eng" } as const;
 export type EuSprache = keyof typeof SPRACHE;
 
-/** Gebräuchliche Kurzbezeichnungen. Jede CELEX ist am 02.12.2026 an CELLAR geprüft. */
+/**
+ * Gebräuchliche Kurzbezeichnungen. Jede CELEX ist am 02.12.2026 an CELLAR geprüft
+ * (Abruf 200, Titel stimmt). PSD3 und PSR fehlen: Endfassung im Amtsblatt nicht nachgewiesen.
+ */
 export const EU_KURZ: Record<string, string> = {
   DSGVO: "32016R0679", GDPR: "32016R0679", RGPD: "32016R0679",
-  PSD2: "32015L2366",
+  PSD2: "32015L2366", DSP2: "32015L2366", ZDRL: "32015L2366",
+  IFR: "32015R0751", "INTERCHANGE-VO": "32015R0751",
+  EMD2: "32009L0110", "E-GELD-RL": "32009L0110",
+  "INSTANT-PAYMENTS-VO": "32024R0886", IPR: "32024R0886",
+  "SEPA-VO": "32012R0260",
+  CBPR: "32021R1230",
+  AMLR: "32024R1624", "AMLA-VO": "32024R1620", AMLD6: "32024L1640",
+  TFR: "32023R1113", "GELDTRANSFER-VO": "32023R1113",
+  MICA: "32023R1114", DORA: "32022R2554",
 };
 
 /** «DSGVO», «32016R0679», «Verordnung (EU) 2016/679», «Richtlinie (EU) 2015/2366», «VO 2016/679» → CELEX */
@@ -54,21 +65,27 @@ async function sparql(abruf: Abrufer, abfrage: string): Promise<Zeile[]> {
 export async function euRechtsakt(abruf: Abrufer, celex: string, stichtag: string) {
   if (!/^[0-9A-Z-]+$/.test(celex)) throw new Error("Ungültige CELEX-Nummer.");
   return gecacht(`eu:akt:${celex}:${stichtag}`, TTL_GESETZ, async () => {
-    const z = await sparql(abruf, `SELECT ?inkraft ?kons ?datum WHERE {
+    // Alle Fassungen holen und das Datum im Code prüfen: Der Datumsvergleich in CELLAR-SPARQL
+    // schlug am 02.12.2026 bei der IFR still fehl (bei PSD2 nicht). Massgebend ist das CELEX-Suffix.
+    const z = await sparql(abruf, `SELECT ?inkraft ?kons WHERE {
   ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string .
   OPTIONAL { ?w cdm:resource_legal_in-force ?inkraft }
-  OPTIONAL { ?c cdm:act_consolidated_consolidates_resource_legal ?w ; cdm:resource_legal_id_celex ?kons ; cdm:act_consolidated_date ?datum .
-             FILTER(?datum <= "${stichtag}"^^xsd:date)
+  OPTIONAL { ?c cdm:act_consolidated_consolidates_resource_legal ?w ; cdm:resource_legal_id_celex ?kons .
              # Nur Fassungen genau dieses Akts (32016R0679 → 02016R0679-…); CELLAR verknüpft
              # sonst z. B. die DSGVO mit konsolidierten Fassungen der aufgehobenen Richtlinie 95/46.
              FILTER(STRSTARTS(STR(?kons), "0${celex.slice(1)}-")) }
-} ORDER BY DESC(?datum) LIMIT 1`);
+} LIMIT 200`);
     if (z.length === 0) throw new Error(`Rechtsakt CELEX ${celex} ist in CELLAR nicht bekannt.`);
+    const grenze = stichtag.replace(/-/g, "");
+    const fassungen = z.map((r) => r.kons?.value).filter((k): k is string => !!k && k.slice(-8) <= grenze).sort();
+    const neueste = fassungen.at(-1) ?? null;
+    const inkraft = z.find((r) => r.inkraft)?.inkraft?.value;
     return {
       celex,
-      in_kraft: z[0].inkraft ? z[0].inkraft.value === "1" || z[0].inkraft.value === "true" : null,
-      konsolidiert: z[0].kons?.value ?? null,
-      stand: z[0].datum?.value ?? null,
+      in_kraft: inkraft === undefined ? null : inkraft === "1" || inkraft === "true",
+      konsolidiert: neueste,
+      fassungen: [...fassungen].reverse(),
+      stand: neueste ? `${neueste.slice(-8, -4)}-${neueste.slice(-4, -2)}-${neueste.slice(-2)}` : null,
     };
   });
 }
@@ -112,8 +129,16 @@ export function euArtikelHerausschneiden(html: string, artikel: string, sprache:
 export async function euArtikelHolen(abruf: Abrufer, akt: string, artikel: string, sprache: EuSprache, stichtag: string, absatz?: string) {
   const basis = celexAus(akt);
   const meta = await euRechtsakt(abruf, basis.replace(/-\d{8}$/, ""), stichtag);
-  const celex = /-\d{8}$/.test(basis) ? basis : meta.wert.konsolidiert ?? basis;
-  const doc = await dokument(abruf, celex, sprache, TTL_GESETZ);
+  // Reihenfolge: ausdrücklich verlangte Fassung, sonst neueste konsolidierte mit Text, ältere, zuletzt Amtsblatt.
+  const kandidaten = /-\d{8}$/.test(basis) ? [basis] : [...meta.wert.fassungen.slice(0, 3), meta.wert.celex];
+  let doc: { wert: string; abgerufen_am: string; aus_cache: boolean } | null = null;
+  let celex = kandidaten[0];
+  const ohneText: string[] = [];
+  for (const k of kandidaten) {
+    try { doc = await dokument(abruf, k, sprache, TTL_GESETZ); celex = k; break; }
+    catch (e) { if (e instanceof QuellenFehler) throw e; ohneText.push(k); }
+  }
+  if (!doc) throw new Error(`Zu ${meta.wert.celex} gibt es in CELLAR keinen Text in «${sprache}» (geprüft: ${ohneText.join(", ")}).`);
   const art = euArtikelHerausschneiden(doc.wert, artikel, sprache);
   if (!art) throw new Error(`Artikel ${artikel} existiert in CELEX ${celex} nicht.`);
   if (absatz) {
@@ -125,7 +150,9 @@ export async function euArtikelHolen(abruf: Abrufer, akt: string, artikel: strin
     abgerufen_am: doc.abgerufen_am, aus_cache: doc.aus_cache,
     wert: {
       celex, basis_celex: meta.wert.celex, in_kraft: meta.wert.in_kraft,
-      fassung: celex === meta.wert.celex ? "Amtsblatt (keine konsolidierte Fassung bis Stichtag)" : `konsolidiert, Stand ${meta.wert.stand}`,
+      fassung: celex === meta.wert.celex
+        ? (meta.wert.konsolidiert ? `Amtsblatt; konsolidierte Fassung ${meta.wert.konsolidiert} ohne Text in CELLAR` : "Amtsblatt (keine konsolidierte Fassung bis Stichtag)")
+        : `konsolidiert, Stand ${celex.slice(-8, -4)}-${celex.slice(-4, -2)}-${celex.slice(-2)}${ohneText.length ? ` (neuere ohne Text: ${ohneText.join(", ")})` : ""}`,
       artikel: art,
       // Link zum Lesen im Browser (EUR-Lex); der Abruf selbst lief über CELLAR
       link: `https://eur-lex.europa.eu/legal-content/${sprache.toUpperCase()}/TXT/?uri=CELEX:${celex}`,

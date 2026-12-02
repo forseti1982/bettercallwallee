@@ -27,9 +27,9 @@ server.registerTool("gesetz_suchen", {
 
 server.registerTool("artikel_holen", {
   title: "Gesetzesartikel im Wortlaut (CH, EU, DE, AT)",
-  description: "Holt einen Artikel im amtlichen Wortlaut aus der am Stichtag geltenden Fassung, mit Absätzen, Titel, Stand und Link. rechtsordnung: CH (Fedlex, Standard), EU (CELLAR; gesetz = DSGVO, PSD2, CELEX oder «Verordnung (EU) 2016/679»), DE (gesetze-im-internet.de; Abkürzung wie BGB, ZAG, GwG), AT (RIS; Abkürzung wie ABGB, ZaDiG). Artikel z. B. «100», «100 Abs. 1», «675u».",
+  description: "Holt einen Artikel im amtlichen Wortlaut aus der am Stichtag geltenden Fassung, mit Absätzen, Titel, Stand und Link. rechtsordnung: CH (Fedlex, Standard), EU (CELLAR; gesetz = DSGVO, PSD2, CELEX oder «Verordnung (EU) 2016/679»), DE (gesetze-im-internet.de; Abkürzung wie BGB, ZAG, GwG), AT (RIS; Abkürzung wie ABGB, ZaDiG), LU (Legilux; ELI-Pfad wie «loi/2009/11/10/n1» oder Stichworte aus dem Titel; nur Französisch). LT und FR sind nicht angebunden. Artikel z. B. «100», «100 Abs. 1», «675u».",
   inputSchema: {
-    rechtsordnung: z.enum(["CH", "EU", "DE", "AT"]).optional().describe("Standard CH"),
+    rechtsordnung: z.enum(["CH", "EU", "DE", "AT", "LU"]).optional().describe("Standard CH"),
     gesetz: z.string().min(1).max(60).describe("Abkürzung, SR-Nummer oder EU-Bezeichnung"),
     artikel: z.string().min(1).max(40),
     sprache: z.enum(["de", "fr", "it", "en"]).optional().describe("Sprache der Fassung, Standard de; en nur EU"),

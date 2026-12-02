@@ -301,3 +301,25 @@ describe("Deutschland und Österreich", () => {
     assert.match(String(r.fehler), /noch nicht angebunden/);
   });
 });
+
+describe("Luxemburg und EU-Rückfall", () => {
+  test("LU Zahlungsdienstegesetz 2009, Art. 58 Abs. 1, konsolidiert", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "LU", gesetz: "loi/2009/11/10/n1", artikel: "58 Abs. 1", stichtag: STICHTAG });
+    assert.equal(r.verifiziert, true, String(r.fehler));
+    assert.match(text(r), /La CSSF veille/);
+    assert.equal(r.stand_der_fassung, "2025-04-11");
+    assert.doesNotMatch(String(r.erlass), /\\n/);
+  });
+
+  test("mehrdeutiger LU-Suchbegriff wird gemeldet, nicht geraten", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "LU", gesetz: "services de paiement", artikel: "1", stichtag: STICHTAG });
+    assert.match(String(r.fehler), /mehrdeutig.*loi\/2009\/11\/10\/n1/);
+  });
+
+  test("IFR: konsolidierte Fassung ohne Text → Amtsblatt mit Hinweis", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "EU", gesetz: "IFR", artikel: "3", stichtag: STICHTAG });
+    assert.equal(r.celex, "32015R0751");
+    assert.match(String(r.stand_der_fassung), /ohne Text in CELLAR/);
+    assert.match(String(r.marginalie), /Interbankenentgelte/);
+  });
+});

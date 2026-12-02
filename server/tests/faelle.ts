@@ -42,4 +42,9 @@ export const FALLE = [
   { name: "de_bgb_9999", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "BGB", artikel: "9999" } },
   { name: "at_abgb_1295", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "AT", gesetz: "ABGB", artikel: "1295", stichtag: STICHTAG } },
   { name: "at_zadig_56", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "AT", gesetz: "ZaDiG", artikel: "56", stichtag: STICHTAG } },
+  // Luxemburg und weiteres EU-Zahlungsrecht
+  { name: "lu_psd_58", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "LU", gesetz: "loi/2009/11/10/n1", artikel: "58 Abs. 1", stichtag: STICHTAG } },
+  { name: "lu_mehrdeutig", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "LU", gesetz: "services de paiement", artikel: "1", stichtag: STICHTAG } },
+  { name: "eu_ifr_3", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "IFR", artikel: "3", stichtag: STICHTAG } },
+  { name: "eu_ipr_1", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "IPR", artikel: "1", stichtag: STICHTAG } },
 ] as const;
