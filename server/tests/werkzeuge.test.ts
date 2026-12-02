@@ -502,3 +502,16 @@ describe("Testrunde 8 und 9: Artikelangaben und Textmenge", () => {
     assert.ok(Number(r.weiter_ab) > 0);
   });
 });
+
+describe("Testrunde 10: Kollisionsrecht in Zitaten", () => {
+  test("Rom I, Rom I-VO, Rom II und Brüssel Ia werden als EU-Zitate erkannt", () => {
+    const z = zitateExtrahieren("Art. 3 Abs. 1 Rom I, Art. 6 Rom I-VO, Art. 4 Rom II, Art. 25 Brüssel Ia; Art. 5 Romandie ist keines.");
+    assert.deepEqual(z.map((x) => `${(x as { rechtsordnung: string }).rechtsordnung}:${(x as { gesetz: string }).gesetz}`),
+      ["EU:Rom I", "EU:Rom I-VO", "EU:Rom II", "EU:Brüssel Ia"]);
+  });
+  test("«Rom I-VO» wird als CELEX 32008R0593 aufgelöst", async () => {
+    const { celexAus } = await import("../src/eu.ts");
+    assert.equal(celexAus("Rom I-VO"), "32008R0593");
+    assert.equal(celexAus("Brüssel Ia"), "32012R1215");
+  });
+});

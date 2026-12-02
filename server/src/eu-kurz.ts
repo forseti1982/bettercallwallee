@@ -26,3 +26,11 @@ export const EU_KURZ: Record<string, string> = {
   "DIGITALE-INHALTE-RL": "32019L0770",
   DSA: "32022R2065", DMA: "32022R1925",
 };
+
+/** Kurzbezeichnung nachschlagen, unabhängig von Gross-/Kleinschreibung, Leerzeichen, Bindestrich und «-VO»-Zusatz. */
+export function euKurz(name: string): string | undefined {
+  const k = name.trim().toUpperCase().replace(/\s+/g, " ");
+  const varianten = [k, k.replace(/[-\s]VO$/, ""), k.replace(/ /g, "-"), k.replace(/-/g, " "), k.replace(/[-\s]VO$/, "").replace(/ /g, "-")];
+  for (const v of varianten) if (EU_KURZ[v]) return EU_KURZ[v];
+  return undefined;
+}

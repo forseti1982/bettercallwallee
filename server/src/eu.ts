@@ -13,14 +13,14 @@ const CELLAR_CELEX = "http://publications.europa.eu/resource/celex/";
 const SPRACHE = { de: "deu", fr: "fra", it: "ita", en: "eng" } as const;
 export type EuSprache = keyof typeof SPRACHE;
 
-import { EU_KURZ } from "./eu-kurz.ts";
+import { EU_KURZ, euKurz } from "./eu-kurz.ts";
 export { EU_KURZ };
 
 /** «DSGVO», «32016R0679», «Verordnung (EU) 2016/679», «Richtlinie (EU) 2015/2366», «VO 2016/679» → CELEX */
 export function celexAus(eingabe: string): string {
   const e = eingabe.trim();
-  const kurz = e.toUpperCase().replace(/\s+/g, " ");
-  if (EU_KURZ[kurz]) return EU_KURZ[kurz];
+  const kurz = euKurz(e);
+  if (kurz) return kurz;
   if (/^[0-9][0-9]{4}[A-Z]{1,2}[0-9]{4}(-\d{8})?$/.test(e)) return e;
   const m = /(Verordnung|VO|Regulation|Règlement|Richtlinie|RL|Directive|Beschluss|Decision|Décision)\s*(?:\((?:EU|EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{4})\/(\d{1,4})/i.exec(e)
     ?? /(Verordnung|VO|Regulation|Règlement|Richtlinie|RL|Directive|Beschluss|Decision|Décision)\s*(?:\((?:EU|EG|EWG)\)\s*)?(?:Nr\.\s*)?(\d{1,4})\/(\d{4})/i.exec(e);
