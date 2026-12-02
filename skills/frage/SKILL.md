@@ -67,6 +67,8 @@ Geht es um eine EU-Regel und einen Anbieter mit Sitz in der Schweiz, sagst du au
 
 Gib jedem Anwalt: Sachverhalt, Rechtsordnung, genau seine Teilfrage, deine Annahmen und den Hinweis, dass jede Aussage nach seiner Arbeitsweise zu kennzeichnen ist.
 
+Starte die Anwälte im Vordergrund, nicht im Hintergrund, und schreibe nichts an den Nutzer, bis alle zurück sind. Übernimm ihre Belegliste unverändert.
+
 ## 5 Zusammenführen
 
 - Übernimm nur, was mit einer Quellenmarke (`[Fedlex]`, `[EU]`, `[DE]`, `[AT]`, `[LU]`, `[BGer]`, `[EuGH]`, `[Entscheid]`) belegt ist, als gesichert.
@@ -79,15 +81,16 @@ Pflicht bei hohem Risiko (Haftung, Aufsichtsrecht, Strafrecht, Fristen) und imme
 
 ## 7 Selbstkontrolle vor der Ausgabe
 
-1. Lass `zitate_extrahieren` über deine fertige Antwort laufen. Jedes erkannte Zitat braucht in der Antwort eine Marke mit Link oder `[nicht verifiziert]`.
-2. Jeden Pinpoint (E., Rn.) prüfst du mit `zitat_pruefen`. Was es nicht bestätigt, korrigierst du oder kennzeichnest es.
+1. Übergib die **ganze** fertige Antwort an `antwort_pruefen` (nicht nur einen Ausschnitt). Es prüft jedes Zitat an der Quelle, mit Erwägung und Randnummer, und meldet Zeilen mit Zitat ohne Marke.
+2. Jeden gemeldeten Mangel behebst du: Zitat korrigieren, Marke setzen, oder `[nicht verifiziert]` bzw. `[nicht existent]`. Dann gibst du aus; ein zweiter Lauf ist nur nötig, wenn du Zitate geändert hast.
 3. Jede Zeile der Tabelle: Trägt der Beleg genau diese Aussage? Sonst Beleg tauschen oder `[nicht verifiziert]`.
+4. Pinpoints immer vollständig («C-549/23 Rn. 84»), sonst kann sie niemand prüfen.
 
 ## 8 Ausgabe
 
 Die Ausgabe beginnt direkt mit der Kurzantwort, ohne Zwischen- oder Statusmeldungen («ich warte auf …»), immer auf Deutsch und ohne Bemerkungen über Tests oder den eigenen Ablauf. Was laut Werkzeug nicht existiert, kennzeichnest du mit `[nicht existent]` und der Meldung des Werkzeugs, nicht mit einer Belegmarke. Grenzen: Kurzantwort höchstens zwei Sätze, Tabelle höchstens acht Zeilen, Begründung höchstens 250 Wörter.
 
-1. **Kurzantwort** in zwei Sätzen
+1. **Kurzantwort**: genau zwei Sätze. Satz 1: das Ergebnis. Satz 2: die wichtigste Bedingung oder Einschränkung.
 2. **Anwendbares Recht** in einem Satz
 3. **Rechtsfragen** als Tabelle: Frage | Rechtsordnung | Ergebnis | Beleg (Marke und Link)
 4. **Begründung** im Gutachtenstil, knapp, mit der stärksten Gegenposition
