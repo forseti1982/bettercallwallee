@@ -1,6 +1,6 @@
 ---
 name: zitate-pruefen
-description: Findet alle Gesetzes- und Entscheidzitate in einem Text, prüft Format und Existenz an Fedlex und entscheidsuche.ch und ob der Wortlaut die Aussage stützt. Verwenden bei «Zitate prüfen», «stimmen die Artikel», «Quellen kontrollieren».
+description: Findet alle Gesetzes- und Entscheidzitate in einem Text (Schweiz, EU, Deutschland, Österreich, Luxemburg, EuGH, BGH, OGH), prüft Existenz, Erwägung und Randnummer an der amtlichen Quelle und ob der Wortlaut die Aussage stützt. Verwenden bei «Zitate prüfen», «stimmen die Artikel», «Quellen kontrollieren».
 argument-hint: "[Text oder Datei]"
 ---
 
