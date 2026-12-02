@@ -615,3 +615,20 @@ describe("Testrunden 19 bis 21: Pinpoints im ganzen Text, Fussnoten, Selbstkontr
     assert.deepEqual((r.zeilen_ohne_marke as { zeile: number }[]).map((z) => z.zeile), [3]);
   });
 });
+
+describe("Testrunde 26: Randnummern bei BGH und OGH (Auflage 1 für Version 1.0)", () => {
+  test("BGH XI ZR 26/20 Rn. 22 bestätigt, Rn. 999 nicht", async () => {
+    const a = await w.zitat_pruefen({ zitat: "XI ZR 26/20 Rn. 22" });
+    assert.equal(a.verifiziert, true, String(a.fehler));
+    assert.match(String(a.pinpoint_auszug), /^22\n/);
+    const b = await w.zitat_pruefen({ zitat: "XI ZR 26/20 Rn. 999" });
+    assert.equal(b.verifiziert, false);
+    assert.equal(b.existiert, true);
+  });
+  test("OGH 8 Ob 24/18i Pkt. 2.1 bestätigt, Pkt. 9.9 nicht", async () => {
+    const a = await w.zitat_pruefen({ zitat: "8 Ob 24/18i Pkt. 2.1" });
+    assert.equal(a.verifiziert, true, String(a.fehler));
+    const b = await w.zitat_pruefen({ zitat: "8 Ob 24/18i Pkt. 9.9" });
+    assert.equal(b.verifiziert, false);
+  });
+});

@@ -202,8 +202,8 @@ export function werkzeuge(abruf: Abrufer) {
       if (z.art === "eugh" || z.art === "bgh" || z.art === "ogh") {
         const r = z.art === "eugh"
           ? await this.euUrteilVoll(z.geschaeftsnummer!, Boolean(z.erwaegung))
-          : await this.entscheid_holen({ rechtsordnung: z.art === "bgh" ? "DE" : "AT", zitat_oder_nummer: z.geschaeftsnummer!, max_zeichen: 0 });
-        if (!r.fehler && z.art === "eugh" && z.erwaegung) return this.pinpointAntwort(r, z, basis, `Rn. ${z.erwaegung}`);
+          : await this.nationalEntscheidVoll(z.art === "bgh" ? "DE" : "AT", z.geschaeftsnummer!, Boolean(z.erwaegung));
+        if (!r.fehler && z.erwaegung) return this.pinpointAntwort(r, z, basis, z.art === "ogh" ? `Pkt. ${z.erwaegung}` : `Rn. ${z.erwaegung}`);
         return { ...r, volltext: undefined, an_quelle_geprueft: true, existiert: !r.fehler, ...basis, normalisiert: z.normalisiert };
       }
       if (z.art === "gesetz") {
@@ -236,6 +236,14 @@ export function werkzeuge(abruf: Abrufer) {
       } catch (e) {
         return { ...fehler(e, SUCHE), an_quelle_geprueft: true, existiert: false, ...basis, normalisiert: z.normalisiert };
       }
+    },
+
+    /** BGH- oder OGH-Entscheid für die Pinpoint-Prüfung: ganzer Volltext (Randnummer bzw. Punkt am Zeilenanfang). */
+    async nationalEntscheidVoll(ro: "DE" | "AT", nummer: string, mitText: boolean): Promise<Antwort> {
+      try {
+        const r = ro === "DE" ? await deEntscheidHolen(abruf, nummer, 0, mitText ? 2_000_000 : 0) : await atEntscheidHolen(abruf, nummer, 0, mitText ? 2_000_000 : 0);
+        return { quelle: r.wert.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, ...r.wert };
+      } catch (e) { return { ...fehler(e, ro === "DE" ? "https://www.rechtsprechung-im-internet.de" : "https://data.bka.gv.at/ris/api/v2.6/Judikatur"), rechtsordnung: ro }; }
     },
 
     /** EuGH-Urteil für die Pinpoint-Prüfung: ganzer Volltext, unabhängig von der 50'000-Zeichen-Grenze der Ausgabe. */

@@ -53,9 +53,9 @@ const PARA_RE = new RegExp(
 // EuGH und EuG: C-287/19, T-12/19
 const EUGH_RE = /\b(?:Rs\.\s?|Rechtssache\s|affaire\s|causa\s)?([CT])-(\d{1,4})\/(\d{2})\b(?:,?\s(?:Rn\.|Randnr\.|Randnummer|Rz\.|point|punto|para\.?)\s?(\d{1,4}))?/g;
 // BGH-Zivil- und Strafsenate: XI ZR 26/20, VIII ZB 3/21, 1 StR 123/20
-const BGH_RE = /\b((?:[IVX]{1,5}a?|[1-6])\s(?:ZR|ZB|ZA|StR|ARZ|AR)\s\d{1,4}\/\d{2})\b/g;
+const BGH_RE = /\b((?:[IVX]{1,5}a?|[1-6])\s(?:ZR|ZB|ZA|StR|ARZ|AR)\s\d{1,4}\/\d{2})\b(?:,?\s(?:Rn\.|Rz\.|Randnr\.)\s?(\d{1,4}))?/g;
 // OGH: 8 Ob 24/18i, 9 ObA 1/20b, 10 ObS 3/21x
-const OGH_RE = /\b(\d{1,2}\s?Ob[AS]?\s?\d{1,4}\/\d{2}[a-z])\b/g;
+const OGH_RE = /\b(\d{1,2}\s?Ob[AS]?\s?\d{1,4}\/\d{2}[a-z])\b(?:,?\s(?:Pkt\.|Punkt|E\.)\s?(\d+(?:\.\d+)*))?/g;
 const BGE_RE = /\b(BGE|ATF|DTF)\s(\d{1,3})\s(Ia|Ib|IA|IB|II|III|IV|V|VI|I)\s(\d{1,4})(?:\s(?:E\.|consid\.|cons\.)\s?(\d+(?:\.\d+)*))?/g;
 // 4A_123/2020, 2C_1/2019, ältere Form 4C.123/2003
 const BGER_RE = /\b(\d{1,2}[A-Z]{1,2}[_.]\d{1,4}\/\d{4})\b(?:,?\s(?:E\.|consid\.|cons\.)\s?(\d+(?:\.\d+)*))?/g;
@@ -102,11 +102,15 @@ export function zitateExtrahieren(text: string): Zitat[] {
       normalisiert: { de: `EuGH, Rs. ${nr}${rn ? `, Rn. ${rn}` : ""}`, fr: `CJUE, aff. ${nr}${rn ? `, point ${rn}` : ""}`, it: `CGUE, causa ${nr}${rn ? `, punto ${rn}` : ""}` } });
   }
   for (const m of text.matchAll(BGH_RE)) {
-    treffer.push({ art: "bgh", roh: m[0], position: m.index!, geschaeftsnummer: m[1], erwaegung: null, normalisiert: { de: `BGH, ${m[1]}`, fr: `BGH, ${m[1]}`, it: `BGH, ${m[1]}` } });
+    const rn = m[2] ?? null;
+    const de = `BGH, ${m[1]}${rn ? ` Rn. ${rn}` : ""}`;
+    treffer.push({ art: "bgh", roh: m[0], position: m.index!, geschaeftsnummer: m[1], erwaegung: rn, normalisiert: { de, fr: de, it: de } });
   }
   for (const m of text.matchAll(OGH_RE)) {
     const gz = m[1].replace(/^(\d+)\s?(Ob[AS]?)\s?/, "$1 $2 ");
-    treffer.push({ art: "ogh", roh: m[0], position: m.index!, geschaeftsnummer: gz, erwaegung: null, normalisiert: { de: `OGH ${gz}`, fr: `OGH ${gz}`, it: `OGH ${gz}` } });
+    const pkt = m[2] ?? null;
+    const de = `OGH ${gz}${pkt ? ` Pkt. ${pkt}` : ""}`;
+    treffer.push({ art: "ogh", roh: m[0], position: m.index!, geschaeftsnummer: gz, erwaegung: pkt, normalisiert: { de, fr: de, it: de } });
   }
   for (const m of text.matchAll(BGE_RE)) {
     const [, , band, teilRoh, seite, erw] = m;

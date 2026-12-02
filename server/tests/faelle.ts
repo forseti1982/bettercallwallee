@@ -101,4 +101,9 @@ export const FALLE = [
   { name: "pin_c549_rn84", werkzeug: "zitat_pruefen", eingabe: { zitat: "C-549/23 Rn. 84" } },
   { name: "eu_amlr_90", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "AMLR", artikel: "90", stichtag: STICHTAG } },
   { name: "antwort_pruefen_test", werkzeug: "antwort_pruefen", eingabe: { text: "Kurzantwort: Nichtig nach Art. 100 Abs. 1 OR [Fedlex](https://www.fedlex.admin.ch).\nGestützt auf BGE 135 III 1 E. 9.9 [BGer].\nDazu Art. 9999 OR ohne Marke." } },
+  // Testrunde 26: Randnummern BGH und OGH
+  { name: "pin_bgh_rn22", werkzeug: "zitat_pruefen", eingabe: { zitat: "XI ZR 26/20 Rn. 22" } },
+  { name: "pin_bgh_rn999", werkzeug: "zitat_pruefen", eingabe: { zitat: "XI ZR 26/20 Rn. 999" } },
+  { name: "pin_ogh_21", werkzeug: "zitat_pruefen", eingabe: { zitat: "8 Ob 24/18i Pkt. 2.1" } },
+  { name: "pin_ogh_99", werkzeug: "zitat_pruefen", eingabe: { zitat: "8 Ob 24/18i Pkt. 9.9" } },
 ] as const;
