@@ -194,3 +194,33 @@ describe("zitate_extrahieren", () => {
     assert.deepEqual(z.map((x) => [x.art, x.position]), [["gesetz", 7], ["gesetz", 22]]);
   });
 });
+
+describe("Befunde aus dem Probelauf (Phase 4)", () => {
+  test("ohne Treffer mit allen Begriffen sucht der Server mit ODER und sagt das", async () => {
+    const operatoren: string[] = [];
+    const fake: Abrufer = async (_url, init) => {
+      const op = JSON.parse(init!.body!).query.bool.must[0].simple_query_string.default_operator;
+      operatoren.push(op);
+      const hits = op === "or" ? [{ _source: { id: "x", reference: ["BGE 122 III 118"] } }] : [];
+      return { status: 200, text: JSON.stringify({ hits: { total: { value: hits.length }, hits } }) };
+    };
+    const r = await werkzeuge(fake).entscheide_suchen({ suchbegriffe: "Unklarheitenregel Freizeichnungsklausel" });
+    assert.deepEqual(operatoren, ["and", "or"]);
+    assert.equal(r.suchmodus, "oder");
+    assert.match(String(r.hinweis), /mindestens einen der Begriffe/);
+  });
+
+  test("gleichzeitige Abrufe derselben Datei laden nur einmal", async () => {
+    let aufrufe = 0;
+    const zaehler: Abrufer = async (url, init) => {
+      if (!url.includes("sparqlendpoint")) aufrufe++;
+      return fixtureAbrufer(url, init);
+    };
+    const z = werkzeuge(zaehler);
+    await Promise.all([
+      z.artikel_holen({ gesetz: "OR", artikel: "100", stichtag: STICHTAG }),
+      z.artikel_holen({ gesetz: "OR", artikel: "19", stichtag: STICHTAG }),
+    ]);
+    assert.equal(aufrufe, 1);
+  });
+});

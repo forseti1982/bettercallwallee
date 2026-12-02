@@ -26,8 +26,21 @@ function pfad(schluessel: string): string {
   return join(cacheOrdner(), createHash("sha256").update(schluessel).digest("hex") + ".json");
 }
 
+// Laufende Abrufe je Schlüssel: Gleichzeitige Anfragen (z. B. zwei Spezialisten
+// holen dasselbe Gesetz) teilen sich einen Abruf statt doppelt zu laden.
+const laufend = new Map<string, Promise<CacheTreffer<unknown>>>();
+
 /** Liefert den Cache-Wert, wenn jünger als ttl, sonst ruft holen() auf und speichert. */
-export async function gecacht<T>(schluessel: string, ttl: number, holen: () => Promise<T>): Promise<CacheTreffer<T>> {
+export function gecacht<T>(schluessel: string, ttl: number, holen: () => Promise<T>): Promise<CacheTreffer<T>> {
+  const k = `${cacheOrdner()}\u0000${schluessel}`;
+  const vorhanden = laufend.get(k);
+  if (vorhanden) return vorhanden as Promise<CacheTreffer<T>>;
+  const p = gecachtEinzeln(schluessel, ttl, holen).finally(() => laufend.delete(k));
+  laufend.set(k, p);
+  return p;
+}
+
+async function gecachtEinzeln<T>(schluessel: string, ttl: number, holen: () => Promise<T>): Promise<CacheTreffer<T>> {
   const datei = pfad(schluessel);
   try {
     const roh = JSON.parse(await readFile(datei, "utf8")) as { abgerufen_am: string; wert: T };

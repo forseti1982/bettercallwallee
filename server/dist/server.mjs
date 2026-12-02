@@ -36670,7 +36670,16 @@ function cacheOrdner() {
 function pfad(schluessel) {
   return join(cacheOrdner(), createHash("sha256").update(schluessel).digest("hex") + ".json");
 }
-async function gecacht(schluessel, ttl, holen) {
+var laufend = /* @__PURE__ */ new Map();
+function gecacht(schluessel, ttl, holen) {
+  const k = `${cacheOrdner()}\0${schluessel}`;
+  const vorhanden = laufend.get(k);
+  if (vorhanden) return vorhanden;
+  const p = gecachtEinzeln(schluessel, ttl, holen).finally(() => laufend.delete(k));
+  laufend.set(k, p);
+  return p;
+}
+async function gecachtEinzeln(schluessel, ttl, holen) {
   const datei = pfad(schluessel);
   try {
     const roh = JSON.parse(await readFile(datei, "utf8"));
@@ -36759,6 +36768,7 @@ function artikelHerausschneiden(xml, artikel) {
 }
 
 // src/http.ts
+import { appendFileSync } from "node:fs";
 var VERSION = "0.1.0";
 var USER_AGENT = `bettercallwallee/${VERSION} (Claude-Plugin; Rechtsrecherche)`;
 var QuellenFehler = class extends Error {
@@ -36774,8 +36784,14 @@ async function drosseln(host) {
   letzterAufruf.set(host, Math.max(jetzt2, frei));
   if (frei > jetzt2) await warte(frei - jetzt2);
 }
+function protokollieren(url2, init) {
+  const datei = process.env.BCW_NETZPROTOKOLL;
+  if (!datei) return;
+  appendFileSync(datei, JSON.stringify({ zeit: (/* @__PURE__ */ new Date()).toISOString(), methode: init.method ?? "GET", url: url2, inhalt: init.body ?? null }) + "\n");
+}
 var netzAbrufer = async (url2, init = {}) => {
   const host = new URL(url2).host;
+  protokollieren(url2, init);
   let letzterFehler = "";
   for (let versuch = 0; versuch <= WIEDERHOLUNGEN; versuch++) {
     if (versuch > 0) await warte(1e3 * 2 ** versuch);
@@ -36868,16 +36884,23 @@ async function entscheideSuchen(abruf, p) {
   if (p.jahr_von || p.jahr_bis) {
     filter.push({ range: { date: { ...p.jahr_von && { gte: `${p.jahr_von}-01-01` }, ...p.jahr_bis && { lte: `${p.jahr_bis}-12-31` } } } });
   }
-  const must = [{ simple_query_string: { query: p.suchbegriffe, fields: ["attachment.content", "abstract.*", "title.*", "reference"], default_operator: "and" } }];
-  if (p.artikel) must.push({ match_phrase: { "attachment.content": p.artikel } });
-  const body = {
-    size: anzahl,
-    from: Math.max(p.ab ?? 0, 0),
-    _source: ["id", "date", "reference", "title", "abstract", "attachment.content_url"],
-    query: { bool: { must, filter } }
+  const koerper = (operator) => {
+    const must = [{ simple_query_string: { query: p.suchbegriffe, fields: ["attachment.content", "abstract.*", "title.*", "reference"], default_operator: operator } }];
+    if (p.artikel) must.push({ match_phrase: { "attachment.content": p.artikel } });
+    return {
+      size: anzahl,
+      from: Math.max(p.ab ?? 0, 0),
+      _source: ["id", "date", "reference", "title", "abstract", "attachment.content_url"],
+      query: { bool: { must, filter } }
+    };
   };
-  const r = await gecacht(`es:suche:${JSON.stringify(body)}`, TTL_URTEIL, () => suchen(abruf, body));
-  return { ...r, wert: { gesamt: r.wert.total, treffer: r.wert.quellen.map((q) => zuTreffer(q)) } };
+  let suchmodus = "und";
+  let r = await gecacht(`es:suche:${JSON.stringify(koerper("and"))}`, TTL_URTEIL, () => suchen(abruf, koerper("and")));
+  if (r.wert.total === 0 && p.suchbegriffe.trim().split(/\s+/).length > 1) {
+    suchmodus = "oder";
+    r = await gecacht(`es:suche:${JSON.stringify(koerper("or"))}`, TTL_URTEIL, () => suchen(abruf, koerper("or")));
+  }
+  return { ...r, wert: { gesamt: r.wert.total, suchmodus, treffer: r.wert.quellen.map((q) => zuTreffer(q)) } };
 }
 function entscheidAngabe(s) {
   const t = s.trim();
@@ -37212,8 +37235,10 @@ function werkzeuge(abruf) {
           abgerufen_am: r.abgerufen_am,
           aus_cache: r.aus_cache,
           verifiziert: r.wert.treffer.length > 0,
-          ...r.wert.treffer.length === 0 && { fehler: "Keine Entscheide zu diesen Suchbegriffen gefunden." },
+          ...r.wert.treffer.length === 0 && { fehler: "Keine Entscheide zu diesen Suchbegriffen gefunden. Die Suche ist wortgenau: Varianten probieren (z. B. \xABUnklarheitsregel\xBB statt \xABUnklarheitenregel\xBB) oder weniger Begriffe verwenden." },
           gesamt: r.wert.gesamt,
+          suchmodus: r.wert.suchmodus,
+          ...r.wert.suchmodus === "oder" && { hinweis: "Mit allen Begriffen gab es keinen Treffer. Diese Treffer enthalten mindestens einen der Begriffe; Relevanz am Entscheid pr\xFCfen." },
           treffer: r.wert.treffer,
           quellenangabe: QUELLENANGABE
         };

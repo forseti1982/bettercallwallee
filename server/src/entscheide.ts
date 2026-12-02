@@ -102,15 +102,24 @@ export async function entscheideSuchen(abruf: Abrufer, p: SuchParameter) {
   if (p.jahr_von || p.jahr_bis) {
     filter.push({ range: { date: { ...(p.jahr_von && { gte: `${p.jahr_von}-01-01` }), ...(p.jahr_bis && { lte: `${p.jahr_bis}-12-31` }) } } });
   }
-  const must: object[] = [{ simple_query_string: { query: p.suchbegriffe, fields: ["attachment.content", "abstract.*", "title.*", "reference"], default_operator: "and" } }];
-  if (p.artikel) must.push({ match_phrase: { "attachment.content": p.artikel } });
-  const body = {
-    size: anzahl, from: Math.max(p.ab ?? 0, 0),
-    _source: ["id", "date", "reference", "title", "abstract", "attachment.content_url"],
-    query: { bool: { must, filter } },
+  const koerper = (operator: "and" | "or") => {
+    const must: object[] = [{ simple_query_string: { query: p.suchbegriffe, fields: ["attachment.content", "abstract.*", "title.*", "reference"], default_operator: operator } }];
+    if (p.artikel) must.push({ match_phrase: { "attachment.content": p.artikel } });
+    return {
+      size: anzahl, from: Math.max(p.ab ?? 0, 0),
+      _source: ["id", "date", "reference", "title", "abstract", "attachment.content_url"],
+      query: { bool: { must, filter } },
+    };
   };
-  const r = await gecacht(`es:suche:${JSON.stringify(body)}`, TTL_URTEIL, () => suchen(abruf, body));
-  return { ...r, wert: { gesamt: r.wert.total, treffer: r.wert.quellen.map((q) => zuTreffer(q)) } };
+  // Zuerst müssen alle Begriffe vorkommen. Ergibt das nichts und sind es mehrere
+  // Begriffe, genügt einer; die Antwort sagt das (suchmodus «oder»).
+  let suchmodus: "und" | "oder" = "und";
+  let r = await gecacht(`es:suche:${JSON.stringify(koerper("and"))}`, TTL_URTEIL, () => suchen(abruf, koerper("and")));
+  if (r.wert.total === 0 && p.suchbegriffe.trim().split(/\s+/).length > 1) {
+    suchmodus = "oder";
+    r = await gecacht(`es:suche:${JSON.stringify(koerper("or"))}`, TTL_URTEIL, () => suchen(abruf, koerper("or")));
+  }
+  return { ...r, wert: { gesamt: r.wert.total, suchmodus, treffer: r.wert.quellen.map((q) => zuTreffer(q)) } };
 }
 
 /** «BGE 145 III 225», «ATF 145 III 225» oder Geschäftsnummer «4A_123/2020». */

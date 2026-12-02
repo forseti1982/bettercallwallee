@@ -97,8 +97,10 @@ export function werkzeuge(abruf: Abrufer) {
         const r = await entscheideSuchen(abruf, a);
         return {
           quelle: SUCHE, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: r.wert.treffer.length > 0,
-          ...(r.wert.treffer.length === 0 && { fehler: "Keine Entscheide zu diesen Suchbegriffen gefunden." }),
-          gesamt: r.wert.gesamt, treffer: r.wert.treffer, quellenangabe: QUELLENANGABE,
+          ...(r.wert.treffer.length === 0 && { fehler: "Keine Entscheide zu diesen Suchbegriffen gefunden. Die Suche ist wortgenau: Varianten probieren (z. B. «Unklarheitsregel» statt «Unklarheitenregel») oder weniger Begriffe verwenden." }),
+          gesamt: r.wert.gesamt, suchmodus: r.wert.suchmodus,
+          ...(r.wert.suchmodus === "oder" && { hinweis: "Mit allen Begriffen gab es keinen Treffer. Diese Treffer enthalten mindestens einen der Begriffe; Relevanz am Entscheid prüfen." }),
+          treffer: r.wert.treffer, quellenangabe: QUELLENANGABE,
         };
       } catch (e) { return fehler(e, SUCHE); }
     },

@@ -2,6 +2,8 @@
 // höchstens 1 Anfrage pro Sekunde und Host. Kein Vertragstext geht hier durch:
 // Aufrufer übergeben nur SR-Nummern, Artikelnummern und geprüfte Suchbegriffe.
 
+import { appendFileSync } from "node:fs";
+
 export const VERSION = "0.1.0";
 const USER_AGENT = `bettercallwallee/${VERSION} (Claude-Plugin; Rechtsrecherche)`;
 
@@ -28,9 +30,20 @@ async function drosseln(host: string): Promise<void> {
   if (frei > jetzt) await warte(frei - jetzt);
 }
 
+/**
+ * Netzwerkprotokoll zum Nachweis, was hinausgeht: Ist BCW_NETZPROTOKOLL gesetzt,
+ * wird jede ausgehende Anfrage (Zeit, Methode, URL, Inhalt) als JSON-Zeile angehängt.
+ */
+function protokollieren(url: string, init: { method?: string; body?: string }): void {
+  const datei = process.env.BCW_NETZPROTOKOLL;
+  if (!datei) return;
+  appendFileSync(datei, JSON.stringify({ zeit: new Date().toISOString(), methode: init.method ?? "GET", url, inhalt: init.body ?? null }) + "\n");
+}
+
 /** Standard-Abrufer mit fetch. In Tests wird er durch Fixtures ersetzt. */
 export const netzAbrufer: Abrufer = async (url, init = {}) => {
   const host = new URL(url).host;
+  protokollieren(url, init);
   let letzterFehler = "";
   for (let versuch = 0; versuch <= WIEDERHOLUNGEN; versuch++) {
     if (versuch > 0) await warte(1000 * 2 ** versuch);
