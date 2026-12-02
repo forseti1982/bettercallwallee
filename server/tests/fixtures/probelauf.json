@@ -1,7 +1,7 @@
 {
  "or_100": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T12:50:05.842Z",
+  "abgerufen_am": "2026-12-02T12:52:19.227Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -29,7 +29,7 @@
  },
  "or_100_abs1": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T12:50:05.842Z",
+  "abgerufen_am": "2026-12-02T12:52:19.227Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -49,7 +49,7 @@
  },
  "zgb_2": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_2",
-  "abgerufen_am": "2026-12-02T12:50:10.191Z",
+  "abgerufen_am": "2026-12-02T12:52:23.252Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -73,7 +73,7 @@
  },
  "or_19": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_19",
-  "abgerufen_am": "2026-12-02T12:50:05.842Z",
+  "abgerufen_am": "2026-12-02T12:52:19.227Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -97,7 +97,7 @@
  },
  "or_119": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_119",
-  "abgerufen_am": "2026-12-02T12:50:05.842Z",
+  "abgerufen_am": "2026-12-02T12:52:19.227Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -125,7 +125,7 @@
  },
  "dsg_9": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9",
-  "abgerufen_am": "2026-12-02T12:50:14.867Z",
+  "abgerufen_am": "2026-12-02T12:52:28.066Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -157,7 +157,7 @@
  },
  "or_9999": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T12:50:15.755Z",
+  "abgerufen_am": "2026-12-02T12:52:29.060Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Art. 9999 OR existiert in der Fassung vom 2026-10-01 nicht.",
@@ -165,7 +165,7 @@
  },
  "co_100_fr": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_100",
-  "abgerufen_am": "2026-12-02T12:50:19.751Z",
+  "abgerufen_am": "2026-12-02T12:52:32.453Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -193,7 +193,7 @@
  },
  "suche_dsg": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T12:50:12.843Z",
+  "abgerufen_am": "2026-12-02T12:52:26.183Z",
   "aus_cache": true,
   "verifiziert": true,
   "treffer": [
@@ -208,7 +208,7 @@
  },
  "suche_220": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T12:50:19.881Z",
+  "abgerufen_am": "2026-12-02T12:52:33.152Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -223,7 +223,7 @@
  },
  "suche_datenschutz": {
   "quelle": "https://fedlex.data.admin.ch/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T12:50:21.979Z",
+  "abgerufen_am": "2026-12-02T12:52:35.164Z",
   "aus_cache": false,
   "verifiziert": true,
   "treffer": [
@@ -287,7 +287,7 @@
  },
  "zitat_or": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100",
-  "abgerufen_am": "2026-12-02T12:50:05.842Z",
+  "abgerufen_am": "2026-12-02T12:52:19.227Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -332,7 +332,7 @@
  },
  "zitat_uwg": {
   "quelle": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de#art_8_a",
-  "abgerufen_am": "2026-12-02T12:50:27.828Z",
+  "abgerufen_am": "2026-12-02T12:52:41.125Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "CH",
@@ -377,10 +377,10 @@
  },
  "zitat_bge_229": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T12:50:30.112Z",
+  "abgerufen_am": "2026-12-02T12:52:44.425Z",
   "aus_cache": false,
   "verifiziert": false,
-  "fehler": "BGE 145 III 229 wurde auf entscheidsuche.ch nicht gefunden. Das heisst nicht sicher, dass es den Entscheid nicht gibt; bei BGE kann es sich um eine Seitenangabe innerhalb eines anderen Entscheids handeln.",
+  "fehler": "BGE 145 III 229 wurde auf entscheidsuche.ch nicht als Entscheid gefunden. Seite 229 liegt vermutlich in BGE 145 III 225 (nächster Entscheid ab Seite 241). Als Pinpoint zitieren: «BGE 145 III 225 S. 229» und diesen Entscheid selbst prüfen.",
   "an_quelle_geprueft": true,
   "existiert": false,
   "format_gueltig": true,
@@ -407,7 +407,7 @@
  },
  "zitat_bge_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T12:50:31.061Z",
+  "abgerufen_am": "2026-12-02T12:52:45.286Z",
   "aus_cache": false,
   "verifiziert": true,
   "an_quelle_geprueft": true,
@@ -439,7 +439,7 @@
  },
  "zitat_falsch": {
   "quelle": null,
-  "abgerufen_am": "2026-12-02T12:50:32.006Z",
+  "abgerufen_am": "2026-12-02T12:52:46.208Z",
   "aus_cache": false,
   "verifiziert": false,
   "an_quelle_geprueft": false,
@@ -450,7 +450,7 @@
  },
  "suche_entscheide": {
   "quelle": "https://entscheidsuche.ch/_search.php",
-  "abgerufen_am": "2026-12-02T12:50:33.096Z",
+  "abgerufen_am": "2026-12-02T12:52:47.325Z",
   "aus_cache": false,
   "verifiziert": true,
   "gesamt": 4,
@@ -493,7 +493,7 @@
  },
  "entscheid_225": {
   "quelle": "https://entscheidsuche.ch/docs/CH_BGE/CH_BGE_005_BGE-145-III-225_2019.html",
-  "abgerufen_am": "2026-12-02T12:50:31.061Z",
+  "abgerufen_am": "2026-12-02T12:52:45.286Z",
   "aus_cache": true,
   "verifiziert": true,
   "zitat": "BGE 145 III 225",
@@ -509,7 +509,7 @@
  },
  "eu_psd2_73_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T12:50:34.471Z",
+  "abgerufen_am": "2026-12-02T12:52:48.720Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -530,7 +530,7 @@
  },
  "eu_dsgvo_28": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T12:50:36.306Z",
+  "abgerufen_am": "2026-12-02T12:52:50.578Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -587,7 +587,7 @@
  },
  "eu_dsgvo_999": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T12:50:36.319Z",
+  "abgerufen_am": "2026-12-02T12:52:50.592Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Artikel 999 existiert in CELEX 02016R0679-20160504 nicht.",
@@ -595,7 +595,7 @@
  },
  "eu_psd2_64_fr": {
   "quelle": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T12:50:37.321Z",
+  "abgerufen_am": "2026-12-02T12:52:51.670Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -628,7 +628,7 @@
  },
  "eu_auslegung_psd2": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T12:50:38.196Z",
+  "abgerufen_am": "2026-12-02T12:52:52.386Z",
   "aus_cache": false,
   "verifiziert": true,
   "urteile": [
@@ -671,7 +671,7 @@
  },
  "eu_urteil_c287_19": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T12:50:39.333Z",
+  "abgerufen_am": "2026-12-02T12:52:53.606Z",
   "aus_cache": false,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -686,7 +686,7 @@
  },
  "de_bgb_280": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__280.html",
-  "abgerufen_am": "2026-12-02T12:50:41.773Z",
+  "abgerufen_am": "2026-12-02T12:52:56.558Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -706,7 +706,7 @@
  },
  "de_bgb_675u": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__675u.html",
-  "abgerufen_am": "2026-12-02T12:50:41.773Z",
+  "abgerufen_am": "2026-12-02T12:52:56.558Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -726,7 +726,7 @@
  },
  "de_zag_10": {
   "quelle": "https://www.gesetze-im-internet.de/zag_2018/__10.html",
-  "abgerufen_am": "2026-12-02T12:50:43.429Z",
+  "abgerufen_am": "2026-12-02T12:52:57.808Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -778,7 +778,7 @@
  },
  "de_bgb_9999": {
   "quelle": "https://www.gesetze-im-internet.de",
-  "abgerufen_am": "2026-12-02T12:50:43.463Z",
+  "abgerufen_am": "2026-12-02T12:52:57.837Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "§ 9999 BGB existiert in der geltenden Fassung nicht.",
@@ -786,7 +786,7 @@
  },
  "at_abgb_1295": {
   "quelle": "https://www.ris.bka.gv.at/eli/jgs/1811/946/P1295/NOR12019037",
-  "abgerufen_am": "2026-12-02T12:50:43.708Z",
+  "abgerufen_am": "2026-12-02T12:52:58.171Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -809,7 +809,7 @@
  },
  "at_zadig_56": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P56/NOR40201199",
-  "abgerufen_am": "2026-12-02T12:50:44.661Z",
+  "abgerufen_am": "2026-12-02T12:52:59.031Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -840,7 +840,7 @@
  },
  "lu_psd_58": {
   "quelle": "https://legilux.public.lu/eli/etat/leg/loi/2009/11/10/n1/consolide/20250411/fr/html",
-  "abgerufen_am": "2026-12-02T12:50:45.889Z",
+  "abgerufen_am": "2026-12-02T12:53:00.415Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "LU",
@@ -859,7 +859,7 @@
  },
  "lu_mehrdeutig": {
   "quelle": "https://data.legilux.public.lu/sparqlendpoint",
-  "abgerufen_am": "2026-12-02T12:50:47.973Z",
+  "abgerufen_am": "2026-12-02T12:53:02.344Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "«services de paiement» ist mehrdeutig: loi/2009/11/10/n1 (Loi du 10 novembre 2009 relative aux services de paiement, à l'activité d'établi); loi/2016/03/15/n3 (Loi du 15 mars 2016 relative aux produits dérivés de gré à gré, aux contrepartie). Bitte ELI-Pfad angeben.",
@@ -867,7 +867,7 @@
  },
  "eu_ifr_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32015R0751",
-  "abgerufen_am": "2026-12-02T12:50:50.241Z",
+  "abgerufen_am": "2026-12-02T12:53:04.585Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -904,7 +904,7 @@
  },
  "eu_ipr_1": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R0886",
-  "abgerufen_am": "2026-12-02T12:50:52.171Z",
+  "abgerufen_am": "2026-12-02T12:53:06.546Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1094,7 +1094,7 @@
  },
  "de_kwg_1": {
   "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
-  "abgerufen_am": "2026-12-02T12:50:53.552Z",
+  "abgerufen_am": "2026-12-02T12:53:07.742Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1362,7 +1362,7 @@
  },
  "at_ugb_1": {
   "quelle": "https://www.ris.bka.gv.at/eli/drgbl/1897/219/P1/NOR40069773",
-  "abgerufen_am": "2026-12-02T12:50:53.822Z",
+  "abgerufen_am": "2026-12-02T12:53:08.014Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1389,7 +1389,7 @@
  },
  "at_dsg_4": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/1999/165/A2P4/NOR40212006",
-  "abgerufen_am": "2026-12-02T12:50:54.789Z",
+  "abgerufen_am": "2026-12-02T12:53:08.976Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1428,7 +1428,7 @@
  },
  "at_zadig_50": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P50/NOR40201193",
-  "abgerufen_am": "2026-12-02T12:50:55.786Z",
+  "abgerufen_am": "2026-12-02T12:53:09.974Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1447,7 +1447,7 @@
  },
  "eu_rom1_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02008R0593-20080724",
-  "abgerufen_am": "2026-12-02T12:50:57.113Z",
+  "abgerufen_am": "2026-12-02T12:53:11.271Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1484,7 +1484,7 @@
  },
  "eu_klausel_3": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:01993L0013-20220528",
-  "abgerufen_am": "2026-12-02T12:50:59.066Z",
+  "abgerufen_am": "2026-12-02T12:53:13.230Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1513,7 +1513,7 @@
  },
  "eu_bruessel_25": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02012R1215-20150226",
-  "abgerufen_am": "2026-12-02T12:51:01.004Z",
+  "abgerufen_am": "2026-12-02T12:53:15.207Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1550,7 +1550,7 @@
  },
  "de_bgh_xizr26_20": {
   "quelle": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
-  "abgerufen_am": "2026-12-02T12:51:02.049Z",
+  "abgerufen_am": "2026-12-02T12:53:16.243Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1570,7 +1570,7 @@
  },
  "de_bgh_erfunden": {
   "quelle": "https://www.rechtsprechung-im-internet.de",
-  "abgerufen_am": "2026-12-02T12:51:02.145Z",
+  "abgerufen_am": "2026-12-02T12:53:16.328Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Aktenzeichen «XI ZR 999/19» ist auf rechtsprechung-im-internet.de nicht verzeichnet. Dort stehen nur Entscheide der obersten Bundesgerichte, nicht der Land- und Oberlandesgerichte.",
@@ -1578,7 +1578,7 @@
  },
  "at_ogh_8ob24_18i": {
   "quelle": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
-  "abgerufen_am": "2026-12-02T12:51:02.560Z",
+  "abgerufen_am": "2026-12-02T12:53:16.740Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1617,7 +1617,7 @@
  },
  "at_ogh_erfunden": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Judikatur",
-  "abgerufen_am": "2026-12-02T12:51:03.226Z",
+  "abgerufen_am": "2026-12-02T12:53:17.406Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Geschäftszahl «8 Ob 999/18z» ist im RIS (Justiz) nicht auffindbar.",
@@ -1625,7 +1625,7 @@
  },
  "zitat_psd2": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02015L2366-20250117",
-  "abgerufen_am": "2026-12-02T12:50:34.471Z",
+  "abgerufen_am": "2026-12-02T12:52:48.720Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1679,7 +1679,7 @@
  },
  "zitat_dsgvo_buchst": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504",
-  "abgerufen_am": "2026-12-02T12:50:36.306Z",
+  "abgerufen_am": "2026-12-02T12:52:50.578Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -1725,7 +1725,7 @@
  },
  "zitat_bgb_307": {
   "quelle": "https://www.gesetze-im-internet.de/bgb/__307.html",
-  "abgerufen_am": "2026-12-02T12:50:41.773Z",
+  "abgerufen_am": "2026-12-02T12:52:56.558Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1778,7 +1778,7 @@
  },
  "zitat_zadig_50": {
   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P50/NOR40201193",
-  "abgerufen_am": "2026-12-02T12:50:55.786Z",
+  "abgerufen_am": "2026-12-02T12:53:09.974Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -1830,7 +1830,7 @@
  },
  "zitat_bgb_9999": {
   "quelle": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
-  "abgerufen_am": "2026-12-02T12:51:04.235Z",
+  "abgerufen_am": "2026-12-02T12:53:18.408Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "DE: § 9999 BGB existiert in der geltenden Fassung nicht. | AT: § 9999 BGB wurde im RIS per 2026-12-02 nicht gefunden.",
@@ -1863,7 +1863,7 @@
  },
  "zitat_eugh": {
   "quelle": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62019CJ0287",
-  "abgerufen_am": "2026-12-02T12:50:39.333Z",
+  "abgerufen_am": "2026-12-02T12:52:53.606Z",
   "aus_cache": true,
   "verifiziert": true,
   "celex": "62019CJ0287",
@@ -1899,7 +1899,7 @@
  },
  "zitat_eugh_erfunden": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T12:51:04.283Z",
+  "abgerufen_am": "2026-12-02T12:53:18.466Z",
   "aus_cache": false,
   "verifiziert": false,
   "fehler": "Rechtssache C-999/19 (CELEX 62019CJ0999) ist in CELLAR nicht als Urteil in «de» vorhanden. Möglich: Es gibt sie nicht, sie endete ohne Urteil (z. B. Beschluss), oder sie liegt nur in anderen Sprachen vor.",
@@ -1927,7 +1927,7 @@
  },
  "zitat_bgh": {
   "quelle": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=jb-KORE304152021",
-  "abgerufen_am": "2026-12-02T12:51:02.049Z",
+  "abgerufen_am": "2026-12-02T12:53:16.243Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -1968,7 +1968,7 @@
  },
  "zitat_ogh": {
   "quelle": "https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20190125_OGH0002_0080OB00024_18I0000_000",
-  "abgerufen_am": "2026-12-02T12:51:02.560Z",
+  "abgerufen_am": "2026-12-02T12:53:16.740Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "AT",
@@ -2028,7 +2028,7 @@
  },
  "suche_eu_zahlungskonten": {
   "quelle": "https://publications.europa.eu/webapi/rdf/sparql",
-  "abgerufen_am": "2026-12-02T12:51:05.419Z",
+  "abgerufen_am": "2026-12-02T12:53:19.615Z",
   "aus_cache": false,
   "verifiziert": true,
   "rechtsordnung": "EU",
@@ -2046,7 +2046,7 @@
  },
  "suche_de_zahlungsdienste": {
   "quelle": "https://www.gesetze-im-internet.de/gii-toc.xml",
-  "abgerufen_am": "2026-12-02T12:50:40.534Z",
+  "abgerufen_am": "2026-12-02T12:52:55.067Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2076,7 +2076,7 @@
  },
  "de_pfad_kredwg": {
   "quelle": "https://www.gesetze-im-internet.de/kredwg/__1.html",
-  "abgerufen_am": "2026-12-02T12:50:53.552Z",
+  "abgerufen_am": "2026-12-02T12:53:07.742Z",
   "aus_cache": true,
   "verifiziert": true,
   "rechtsordnung": "DE",
@@ -2341,5 +2341,35 @@
   ],
   "datei": "https://www.gesetze-im-internet.de/kredwg/xml.zip",
   "hinweis": "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt."
+ },
+ "zitat_bge_150_999": {
+  "quelle": "https://entscheidsuche.ch/_search.php",
+  "abgerufen_am": "2026-12-02T12:53:22.017Z",
+  "aus_cache": false,
+  "verifiziert": false,
+  "fehler": "BGE 150 III 999 wurde auf entscheidsuche.ch nicht als Entscheid gefunden. Seite 999 liegt weit hinter dem letzten bekannten Entscheid dieses Bandes (ab Seite 423). Vermutlich ist das Zitat falsch.",
+  "an_quelle_geprueft": true,
+  "existiert": false,
+  "format_gueltig": true,
+  "bestandteile": {
+   "art": "bge",
+   "roh": "BGE 150 III 999",
+   "position": 0,
+   "band": "150",
+   "teil": "III",
+   "seite": "999",
+   "erwaegung": null,
+   "normalisiert": {
+    "de": "BGE 150 III 999",
+    "fr": "ATF 150 III 999",
+    "it": "DTF 150 III 999"
+   }
+  },
+  "grund": null,
+  "normalisiert": {
+   "de": "BGE 150 III 999",
+   "fr": "ATF 150 III 999",
+   "it": "DTF 150 III 999"
+  }
  }
 }

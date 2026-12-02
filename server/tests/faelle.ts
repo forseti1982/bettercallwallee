@@ -74,4 +74,6 @@ export const FALLE = [
   { name: "suche_eu_zahlungskonten", werkzeug: "gesetz_suchen", eingabe: { rechtsordnung: "EU", suchbegriff: "Zahlungskonten" } },
   { name: "suche_de_zahlungsdienste", werkzeug: "gesetz_suchen", eingabe: { rechtsordnung: "DE", suchbegriff: "Zahlungsdienste" } },
   { name: "de_pfad_kredwg", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "kredwg", artikel: "1" } },
+  // Testrunde 4: Seitenzitate
+  { name: "zitat_bge_150_999", werkzeug: "zitat_pruefen", eingabe: { zitat: "BGE 150 III 999" } },
 ] as const;

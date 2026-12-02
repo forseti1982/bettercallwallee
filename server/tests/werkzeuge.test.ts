@@ -444,3 +444,17 @@ describe("Testrunde 3: Suche über Rechtsordnungen", () => {
     assert.equal(abgefragt.length, 0);
   });
 });
+
+describe("Testrunde 4: Seitenzitate bei BGE", () => {
+  test("BGE 145 III 229 wird als Seite in BGE 145 III 225 erkannt, bleibt aber «nicht gefunden»", async () => {
+    const r = await w.zitat_pruefen({ zitat: "BGE 145 III 229" });
+    assert.equal(r.existiert, false);
+    assert.match(String(r.fehler), /vermutlich in BGE 145 III 225/);
+  });
+  test("erfundenes BGE 150 III 999 bekommt keinen falschen Vorschlag", async () => {
+    const r = await w.zitat_pruefen({ zitat: "BGE 150 III 999" });
+    assert.equal(r.existiert, false);
+    assert.match(String(r.fehler), /Vermutlich ist das Zitat falsch/);
+    assert.doesNotMatch(String(r.fehler), /liegt vermutlich in/);
+  });
+});

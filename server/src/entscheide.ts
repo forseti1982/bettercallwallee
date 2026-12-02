@@ -140,7 +140,10 @@ export async function entscheidHolen(abruf: Abrufer, angabe: string, ab = 0, max
   };
   const such = await gecacht(`es:entscheid:${referenz}`, TTL_URTEIL, () => suchen(abruf, body));
   const q = such.wert.quellen.find((x) => x.reference?.some((r) => r === referenz)) ?? null;
-  if (!q) throw new Error(`${referenz} wurde auf entscheidsuche.ch nicht gefunden. Das heisst nicht sicher, dass es den Entscheid nicht gibt; bei BGE kann es sich um eine Seitenangabe innerhalb eines anderen Entscheids handeln.`);
+  if (!q) {
+    const hinweis = bge ? await bgeSeiteZuordnen(abruf, referenz).catch(() => null) : null;
+    throw new Error(`${referenz} wurde auf entscheidsuche.ch nicht als Entscheid gefunden.${hinweis ?? " Das heisst nicht sicher, dass es den Entscheid nicht gibt."}`);
+  }
   const url = q.attachment?.content_url ?? "";
   let text: string | null = null;
   let hinweis: string | null = null;
@@ -167,4 +170,29 @@ export async function entscheidHolen(abruf: Abrufer, angabe: string, ab = 0, max
       quellenangabe: QUELLENANGABE,
     },
   };
+}
+
+/**
+ * Seitenzitat («BGE 145 III 229») einem Entscheid zuordnen: der letzte Entscheid des Bandes,
+ * der auf oder vor dieser Seite beginnt. Nur ein Hinweis; der Entscheid ist danach selbst zu prüfen.
+ */
+async function bgeSeiteZuordnen(abruf: Abrufer, referenz: string): Promise<string | null> {
+  const m = /^BGE (\d{1,3}) (Ia|Ib|II|III|IV|V|VI|I) (\d{1,4})$/.exec(referenz);
+  if (!m) return null;
+  const [, band, teil, seiteText] = m;
+  const seite = parseInt(seiteText, 10);
+  const body = { size: 200, _source: ["reference"], query: { wildcard: { id: `*BGE-${band}-${teil}-*` } } };
+  const r = await gecacht(`es:band:${band}:${teil}`, TTL_URTEIL, () => suchen(abruf, body));
+  const starts = [...new Set(r.wert.quellen.flatMap((q) => q.reference ?? [])
+    .map((x) => new RegExp(`^BGE ${band} ${teil} (\\d+)$`).exec(x)?.[1]).filter((x): x is string => !!x).map(Number))].sort((x, y) => x - y);
+  if (!starts.length) return null;
+  const vorher = starts.filter((x) => x <= seite).at(-1);
+  const nachher = starts.find((x) => x > seite);
+  if (vorher === undefined) return ` Band ${band} ${teil} beginnt erst auf Seite ${starts[0]}.`;
+  // Kein Folgeentscheid und weit hinter dem letzten Beginn: kein Vorschlag, sondern Warnung.
+  // Ein BGE umfasst selten mehr als 50 Seiten; «BGE 150 III 999» ergäbe sonst einen falschen Vorschlag.
+  if (nachher === undefined && seite - vorher > 50) {
+    return ` Seite ${seite} liegt weit hinter dem letzten bekannten Entscheid dieses Bandes (ab Seite ${vorher}). Vermutlich ist das Zitat falsch.`;
+  }
+  return ` Seite ${seite} liegt vermutlich in BGE ${band} ${teil} ${vorher}${nachher ? ` (nächster Entscheid ab Seite ${nachher})` : ""}. Als Pinpoint zitieren: «BGE ${band} ${teil} ${vorher} S. ${seite}» und diesen Entscheid selbst prüfen.`;
 }
