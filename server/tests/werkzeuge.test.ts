@@ -458,3 +458,23 @@ describe("Testrunde 4: Seitenzitate bei BGE", () => {
     assert.doesNotMatch(String(r.fehler), /liegt vermutlich in/);
   });
 });
+
+describe("Testrunde 5: Zeit und Fassung", () => {
+  test("CH: bevorstehende neue Fassung wird gemeldet", async () => {
+    const r = await w.artikel_holen({ gesetz: "OR", artikel: "100", stichtag: STICHTAG });
+    assert.match(String(r.naechste_fassung), /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(String(r.naechste_fassung) > STICHTAG);
+    assert.match(String(r.hinweis), /neue Fassung/);
+  });
+  test("DE: Stichtag wird nicht still ignoriert", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "DE", gesetz: "BGB", artikel: "280", stichtag: "2020-01-01" });
+    assert.match(String(r.warnung), /nur die aktuelle Fassung/);
+  });
+  test("EU: aufgehobene Richtlinie 95/46 liefert Art. 17 aus der letzten Fassung mit Text und warnt", async () => {
+    const r = await w.artikel_holen({ rechtsordnung: "EU", gesetz: "Richtlinie 95/46/EG", artikel: "17", stichtag: STICHTAG });
+    assert.equal(r.verifiziert, true, String(r.fehler));
+    assert.equal(r.in_kraft, false);
+    assert.match(String(r.warnung), /nicht mehr in Kraft/);
+    assert.equal(r.marginalie, "Sicherheit der Verarbeitung");
+  });
+});

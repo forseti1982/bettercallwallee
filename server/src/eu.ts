@@ -149,18 +149,28 @@ export function euArtikelHerausschneiden(html: string, artikel: string, sprache:
 export async function euArtikelHolen(abruf: Abrufer, akt: string, artikel: string, sprache: EuSprache, stichtag: string, absatz?: string) {
   const basis = celexAus(akt);
   const meta = await euRechtsakt(abruf, basis.replace(/-\d{8}$/, ""), stichtag);
-  // Reihenfolge: ausdrücklich verlangte Fassung, sonst neueste konsolidierte mit Text, ältere, zuletzt Amtsblatt.
-  const kandidaten = /-\d{8}$/.test(basis) ? [basis] : [...meta.wert.fassungen.slice(0, 3), meta.wert.celex];
-  let doc: { wert: string; abgerufen_am: string; aus_cache: boolean } | null = null;
+  // Reihenfolge: ausdrücklich verlangte Fassung, sonst neueste konsolidierte, ältere, zuletzt Amtsblatt.
+  // Genommen wird die neueste Fassung, die Text hat UND den Artikel enthält (bei aufgehobenen Rechtsakten
+  // enthält die letzte konsolidierte Fassung oft keinen Volltext mehr, z. B. Richtlinie 95/46/EG).
+  const kandidaten = /-\d{8}$/.test(basis) ? [basis] : [...meta.wert.fassungen.slice(0, 4), meta.wert.celex];
+  type Dok = { wert: string; abgerufen_am: string; aus_cache: boolean };
+  let doc = null as Dok | null;
+  let art = null as ReturnType<typeof euArtikelHerausschneiden>;
   let celex = kandidaten[0];
   const ohneText: string[] = [];
+  const ohneArtikel: string[] = [];
   for (const k of kandidaten) {
-    try { doc = await dokument(abruf, k, sprache, TTL_GESETZ); celex = k; break; }
-    catch (e) { if (e instanceof QuellenFehler) throw e; ohneText.push(k); }
+    let d: Dok;
+    try { d = await dokument(abruf, k, sprache, TTL_GESETZ); }
+    catch (e) { if (e instanceof QuellenFehler) throw e; ohneText.push(k); continue; }
+    const a = euArtikelHerausschneiden(d.wert, artikel, sprache);
+    if (a) { doc = d; art = a; celex = k; break; }
+    ohneArtikel.push(k);
   }
-  if (!doc) throw new Error(`Zu ${meta.wert.celex} gibt es in CELLAR keinen Text in «${sprache}» (geprüft: ${ohneText.join(", ")}).`);
-  const art = euArtikelHerausschneiden(doc.wert, artikel, sprache);
-  if (!art) throw new Error(`Artikel ${artikel} existiert in CELEX ${celex} nicht.`);
+  if (!doc || !art) {
+    if (ohneArtikel.length === 0) throw new Error(`Zu ${meta.wert.celex} gibt es in CELLAR keinen Text in «${sprache}» (geprüft: ${ohneText.join(", ")}).`);
+    throw new Error(`Artikel ${artikel} existiert in CELEX ${ohneArtikel.join(", ")} nicht.`);
+  }
   if (absatz) {
     const a = art.absaetze.filter((x) => x.nr === absatz);
     if (!a.length) throw new Error(`Artikel ${artikel} (CELEX ${celex}) hat keinen Absatz ${absatz}.`);
@@ -172,7 +182,7 @@ export async function euArtikelHolen(abruf: Abrufer, akt: string, artikel: strin
       celex, basis_celex: meta.wert.celex, in_kraft: meta.wert.in_kraft,
       fassung: celex === meta.wert.celex
         ? (meta.wert.konsolidiert ? `Amtsblatt; konsolidierte Fassung ${meta.wert.konsolidiert} ohne Text in CELLAR` : "Amtsblatt (keine konsolidierte Fassung bis Stichtag)")
-        : `konsolidiert, Stand ${celex.slice(-8, -4)}-${celex.slice(-4, -2)}-${celex.slice(-2)}${ohneText.length ? ` (neuere ohne Text: ${ohneText.join(", ")})` : ""}`,
+        : `konsolidiert, Stand ${celex.slice(-8, -4)}-${celex.slice(-4, -2)}-${celex.slice(-2)}${ohneText.length || ohneArtikel.length ? ` (neuere Fassungen ohne Text oder ohne diesen Artikel: ${[...ohneText, ...ohneArtikel].join(", ")})` : ""}`,
       artikel: art,
       // Link zum Lesen im Browser (EUR-Lex); der Abruf selbst lief über CELLAR
       link: `https://eur-lex.europa.eu/legal-content/${sprache.toUpperCase()}/TXT/?uri=CELEX:${celex}`,

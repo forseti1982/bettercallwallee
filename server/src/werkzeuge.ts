@@ -94,6 +94,7 @@ export function werkzeuge(abruf: Abrufer) {
           return {
             quelle: w.link, abgerufen_am: r.abgerufen_am, aus_cache: r.aus_cache, verifiziert: true, rechtsordnung: "EU",
             erlass: `CELEX ${w.basis_celex}`, celex: w.celex, in_kraft: w.in_kraft, stand_der_fassung: w.fassung,
+            ...(w.in_kraft === false && { warnung: "Dieser Rechtsakt ist laut CELLAR nicht mehr in Kraft. Nachfolgeregelung prüfen (gesetz_suchen mit rechtsordnung EU)." }),
             artikel: w.artikel.nummer, marginalie: w.artikel.marginalie, absaetze: w.artikel.absaetze, datei: w.datei,
             hinweis: "Amtlicher EU-Wortlaut, unverändert (inklusive ß).",
           };
@@ -112,6 +113,7 @@ export function werkzeuge(abruf: Abrufer) {
             erlass: w.erlass, abkuerzung: w.abkuerzung, stand_der_fassung: w.stand,
             artikel: w.artikel.nummer, marginalie: w.artikel.marginalie, absaetze, datei: w.datei,
             ...(ro === "DE" && { hinweis: "Stand = Datum der Datenbereitstellung auf gesetze-im-internet.de; massgeblich ist das Bundesgesetzblatt." }),
+            ...(ro === "DE" && a.stichtag && a.stichtag !== heute() && { warnung: `gesetze-im-internet.de führt nur die aktuelle Fassung. Der Stichtag ${a.stichtag} wurde nicht berücksichtigt; für frühere oder künftige Fassungen das Bundesgesetzblatt prüfen.` }),
           };
         }
         if (ro !== "CH") throw new Error(`Rechtsordnung «${ro}» ist noch nicht angebunden. Verfügbar: CH, EU, DE, AT, LU. Litauen (LT): amtliche Portale blocken maschinelle Abrufe. Frankreich (FR): braucht ein Légifrance-Konto (PISTE).`);
@@ -122,6 +124,7 @@ export function werkzeuge(abruf: Abrufer) {
           erlass: `${e.erlass.titel} (SR ${e.erlass.sr})`, abkuerzung: e.erlass.abkuerzung, sr: e.erlass.sr,
           stand_der_fassung: e.stand, artikel: e.artikel.nummer, marginalie: e.artikel.marginalie,
           absaetze: e.artikel.absaetze, datei: e.datei,
+          ...(e.naechste_fassung && { naechste_fassung: e.naechste_fassung, hinweis: `Ab ${e.naechste_fassung} gilt eine neue Fassung dieses Erlasses. Ob sich dieser Artikel ändert, mit stichtag «${e.naechste_fassung}» prüfen.` }),
         };
       } catch (e) { return { ...fehler(e, QUELLE_JE_RO[ro] ?? SPARQL), rechtsordnung: ro }; }
     },

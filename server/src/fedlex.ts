@@ -119,9 +119,22 @@ export async function geltendeFassung(abruf: Abrufer, eli: string, sprache: Spra
   return { fassung: z.cons.value, stand: z.datum.value, xml: z.datei.value };
 }
 
+/** Datum der nächsten, schon publizierten Fassung nach dem Stichtag (z. B. beschlossene Änderung), sonst null. */
+export async function naechsteFassung(abruf: Abrufer, eli: string, stichtag: string): Promise<string | null> {
+  const r = await gecacht(`fedlex:naechste:${eli}:${stichtag}`, TTL_GESETZ, async () => {
+    const z = await sparql(abruf, `SELECT (MIN(?datum) AS ?d) WHERE {
+  ?cons jolux:isMemberOf <${eli}> ; jolux:dateApplicability ?datum .
+  FILTER(?datum > "${stichtag}"^^xsd:date)
+}`);
+    return z[0]?.d?.value ?? null;
+  });
+  return r.wert;
+}
+
 export interface ArtikelErgebnis {
   erlass: Erlass;
   stand: string;
+  naechste_fassung?: string | null;
   artikel: Artikel;
   link: string;
   datei: string;
@@ -152,7 +165,10 @@ export async function artikelHolen(abruf: Abrufer, gesetz: string, artikelText: 
     art.absaetze = abs;
   }
   return {
-    ergebnis: { erlass, stand: fassung.stand, artikel: art, link: `${erlass.link}#${artikelEid(artikel)}`, datei: fassung.xml } satisfies ArtikelErgebnis,
+    ergebnis: {
+      erlass, stand: fassung.stand, artikel: art, link: `${erlass.link}#${artikelEid(artikel)}`, datei: fassung.xml,
+      naechste_fassung: await naechsteFassung(abruf, erlass.eli, stichtag).catch(() => null),
+    } satisfies ArtikelErgebnis,
     abgerufen_am: datei.abgerufen_am,
     aus_cache: datei.aus_cache,
   };

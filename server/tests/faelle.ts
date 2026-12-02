@@ -76,4 +76,8 @@ export const FALLE = [
   { name: "de_pfad_kredwg", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "kredwg", artikel: "1" } },
   // Testrunde 4: Seitenzitate
   { name: "zitat_bge_150_999", werkzeug: "zitat_pruefen", eingabe: { zitat: "BGE 150 III 999" } },
+  // Testrunde 5: Zeit und Fassung
+  { name: "or_100_naechste", werkzeug: "artikel_holen", eingabe: { gesetz: "OR", artikel: "100", stichtag: STICHTAG } },
+  { name: "de_bgb_stichtag", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "DE", gesetz: "BGB", artikel: "280", stichtag: "2020-01-01" } },
+  { name: "eu_9546_17", werkzeug: "artikel_holen", eingabe: { rechtsordnung: "EU", gesetz: "Richtlinie 95/46/EG", artikel: "17", stichtag: STICHTAG } },
 ] as const;
